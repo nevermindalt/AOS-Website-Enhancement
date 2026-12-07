@@ -39,7 +39,7 @@ public/
   assets/images/  Images du site (arborescence WordPress conservée)
   assets/fonts/   Polices locales
   robots.txt, sitemap.xml
-legacy/           Ancienne version statique archivée (référence)
+legacy/           Ancienne version statique + site WordPress téléchargé (référence)
 ```
 
 ## Routes
