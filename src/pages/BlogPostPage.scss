@@ -1,0 +1,312 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.blog-post__body {
+  background: var(--color-bg);
+}
+
+.blog-post__grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  align-items: start;
+  gap: clamp(2.5rem, 5vw, 5rem);
+}
+
+.blog-article {
+  max-width: 780px;
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-4;
+    padding-bottom: $space-5;
+    margin-bottom: $space-6;
+    border-bottom: 1px solid var(--color-border);
+
+    span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--color-text-subtle);
+      font-size: 0.72rem;
+      font-weight: 500;
+    }
+  }
+
+  &__content {
+    > p {
+      margin-bottom: $space-5;
+      color: var(--color-text-muted);
+      font-size: 0.98rem;
+      line-height: 1.9;
+    }
+
+    h2 {
+      margin: $space-8 0 $space-4;
+      font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+      color: var(--color-heading);
+    }
+
+    blockquote {
+      position: relative;
+      margin: $space-8 0;
+      padding: $space-6 $space-6 $space-6 $space-16;
+      border-left: 3px solid var(--color-gold);
+      border-radius: 0 $radius-sm $radius-sm 0;
+      background: var(--color-surface);
+
+      svg {
+        position: absolute;
+        top: $space-5;
+        left: $space-5;
+        color: var(--color-gold);
+      }
+
+      p {
+        margin: 0;
+        font-family: $font-display;
+        font-size: 1.1rem;
+        line-height: 1.6;
+        letter-spacing: -0.02em;
+        color: var(--color-heading);
+      }
+    }
+  }
+
+  &__lead {
+    color: var(--color-text) !important;
+    font-size: 1.1rem !important;
+    line-height: 1.8 !important;
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-5;
+    margin-top: $space-8;
+    padding-top: $space-5;
+    border-top: 1px solid var(--color-border);
+  }
+}
+
+.blog-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+
+  span {
+    padding: 0.35rem 0.65rem;
+    border: 1px solid var(--color-border);
+    border-radius: $radius-pill;
+    color: var(--color-text-muted);
+    font-size: 0.66rem;
+    font-weight: 600;
+  }
+}
+
+.blog-share {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+
+  > span {
+    margin-right: 0.3rem;
+    color: var(--color-text-subtle);
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    color: var(--color-text-muted);
+    transition:
+      background-color $transition-fast,
+      border-color $transition-fast,
+      color $transition-fast;
+
+    &:hover {
+      background: var(--color-espresso);
+      border-color: var(--color-espresso);
+      color: var(--color-white);
+    }
+  }
+}
+
+.blog-post__aside {
+  position: sticky;
+  top: calc(#{$header-height-compact} + 2rem);
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+}
+
+.blog-side-card {
+  padding: $space-6;
+  border: 1px solid var(--color-border);
+  border-radius: $radius-md;
+  background:
+    radial-gradient(circle at 100% 0%, var(--color-gold-soft), transparent 48%),
+    var(--color-bg-elevated);
+  box-shadow: var(--shadow-soft);
+
+  .eyebrow {
+    font-size: 0.62rem;
+  }
+
+  h2 {
+    margin-bottom: $space-3;
+    font-size: 1.25rem;
+    line-height: 1.32;
+    color: var(--color-heading);
+  }
+
+  p {
+    margin-bottom: $space-5;
+    color: var(--color-text-muted);
+    font-size: 0.82rem;
+    line-height: 1.65;
+  }
+}
+
+.blog-related {
+  h2 {
+    margin-bottom: $space-4;
+    font-size: 1rem;
+    color: var(--color-heading);
+  }
+
+  &__item {
+    display: flex;
+    gap: $space-3;
+    padding-block: $space-3;
+    border-bottom: 1px solid var(--color-border);
+    transition: opacity $transition-fast;
+
+    img {
+      flex: 0 0 auto;
+      width: 74px;
+      height: 58px;
+      border-radius: $radius-xs;
+      object-fit: cover;
+    }
+
+    div {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      min-width: 0;
+    }
+
+    span {
+      color: var(--color-accent);
+      font-size: 0.6rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    strong {
+      color: var(--color-heading);
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1.4;
+      transition: color $transition-fast;
+    }
+
+    &:hover strong {
+      color: var(--color-accent);
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+}
+
+.blog-post-nav {
+  border-block: 1px solid var(--color-border);
+  background: var(--color-surface);
+
+  &__next {
+    display: flex;
+    align-items: center;
+    gap: $space-4;
+    padding-block: $space-6;
+
+    > span {
+      color: var(--color-text-subtle);
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    strong {
+      flex: 1;
+      color: var(--color-heading);
+      font-family: $font-display;
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      font-weight: 600;
+      transition: color $transition-fast;
+    }
+
+    svg {
+      color: var(--color-accent);
+    }
+
+    &:hover strong {
+      color: var(--color-accent);
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+}
+
+@include respond(lg) {
+  .blog-post__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .blog-post__aside {
+    position: static;
+    max-width: 620px;
+  }
+}
+
+@include respond(sm) {
+  .blog-article {
+    &__footer {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    &__content blockquote {
+      padding: $space-5 $space-5 $space-5 $space-12;
+
+      svg {
+        top: $space-4;
+        left: $space-4;
+      }
+    }
+  }
+
+  .blog-post-nav__next {
+    flex-wrap: wrap;
+
+    strong {
+      flex-basis: 100%;
+      order: 3;
+    }
+  }
+}

@@ -1,0 +1,41 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.section-header {
+  max-width: 680px;
+  margin-bottom: $space-12;
+
+  &__main {
+    min-width: 0;
+  }
+
+  &--center {
+    margin-inline: auto;
+    text-align: center;
+
+    .eyebrow::before {
+      display: none;
+    }
+  }
+
+  &--split {
+    max-width: none;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: $space-8;
+    align-items: end;
+
+    @include respond(md) {
+      grid-template-columns: 1fr;
+      gap: $space-4;
+    }
+
+    .section-title {
+      margin-bottom: 0;
+    }
+  }
+
+  .section-title:last-child {
+    margin-bottom: 0;
+  }
+}

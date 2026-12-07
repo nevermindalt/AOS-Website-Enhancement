@@ -1,0 +1,143 @@
+// =========================================================
+// AOS AFRICA — THEME TOKENS
+// Every variable prefixed with "--" is consumed as a CSS custom
+// property and changes when [data-theme="dark"] is active.
+// =========================================================
+
+:root {
+  color-scheme: light;
+
+  // Brand palette (constant across themes)
+  --color-espresso: #3c1d0b;
+  --color-espresso-deep: #241005;
+  --color-espresso-soft: #4f2710;
+  --color-black: #040405;
+  --color-obsidian: #090909;
+  --color-charcoal: #1e2128;
+  --color-slate-dark: #32353e;
+  --color-gold: #c3ac7e;
+  --color-copper: #ca865f;
+  --color-white: #ffffff;
+
+  // Semantic surfaces
+  --color-bg: #ffffff;
+  --color-bg-alt: #f8f8f9;
+  --color-bg-elevated: #ffffff;
+  --color-surface: #f8f8f9;
+  --color-surface-strong: #f0f0f2;
+  --color-surface-inverse: #1e2128;
+
+  // Semantic text
+  --color-text: #1e2128;
+  --color-text-muted: #6c6c70;
+  --color-text-subtle: #8b8ca4;
+  --color-heading: #040405;
+  --color-text-inverse: #ffffff;
+
+  // Semantic accents
+  --color-accent: #ca865f;
+  --color-accent-strong: #b06d45;
+  --color-accent-soft: rgba(202, 134, 95, 0.14);
+  --color-gold-soft: rgba(195, 172, 126, 0.16);
+  --color-success: #2f8f5b;
+  --color-error: #c24545;
+  --color-warning: #b7791f;
+
+  // Borders and separators
+  --color-border: #d3d3dc;
+  --color-border-strong: #b9b9c4;
+  --color-border-subtle: rgba(4, 4, 5, 0.08);
+
+  // Header, overlays, glass
+  --color-header-bg: rgba(255, 255, 255, 0.86);
+  --color-header-border: rgba(4, 4, 5, 0.08);
+  --color-overlay: rgba(4, 4, 5, 0.56);
+  --color-overlay-strong: rgba(4, 4, 5, 0.74);
+  --color-image-overlay: rgba(4, 4, 5, 0.5);
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.72);
+
+  // Gradients
+  --gradient-espresso: radial-gradient(circle at 18% 12%, #4f2710 0%, #3c1d0b 42%, #241005 100%);
+  --gradient-gold: linear-gradient(135deg, var(--color-copper), var(--color-gold));
+  --gradient-hero: linear-gradient(180deg, rgba(4, 4, 5, 0.2) 0%, rgba(4, 4, 5, 0.62) 68%, rgba(4, 4, 5, 0.92) 100%);
+
+  // Shadows
+  --shadow-soft: 0 20px 60px rgba(4, 4, 5, 0.08);
+  --shadow-deep: 0 30px 70px rgba(4, 4, 5, 0.24);
+  --shadow-card: 0 14px 40px rgba(4, 4, 5, 0.1);
+  --shadow-header: 0 10px 30px rgba(4, 4, 5, 0.08);
+
+  // Scrollbar and selection
+  --scrollbar-track: #f0f0f2;
+  --scrollbar-thumb: #c3ac7e;
+  --selection-bg: rgba(195, 172, 126, 0.34);
+  --selection-text: #040405;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  // Brand palette stays recognisable in dark mode
+  --color-espresso: #3c1d0b;
+  --color-espresso-deep: #160a03;
+  --color-espresso-soft: #4f2710;
+  --color-black: #040405;
+  --color-charcoal: #e7e2d9;
+  --color-slate-dark: #d8d2c9;
+
+  // Semantic surfaces
+  --color-bg: #0b0a09;
+  --color-bg-alt: #11100e;
+  --color-bg-elevated: #171512;
+  --color-surface: #151310;
+  --color-surface-strong: #1e1b17;
+  --color-surface-inverse: #f5f1e9;
+
+  // Semantic text
+  --color-text: #e7e2d9;
+  --color-text-muted: #a7a099;
+  --color-text-subtle: #7f7870;
+  --color-heading: #fbf8f3;
+  --color-text-inverse: #0b0a09;
+
+  // Semantic accents
+  --color-accent: #d49a73;
+  --color-accent-strong: #e0ad8b;
+  --color-accent-soft: rgba(212, 154, 115, 0.16);
+  --color-gold-soft: rgba(195, 172, 126, 0.18);
+  --color-success: #63c28b;
+  --color-error: #f07d7d;
+  --color-warning: #e6b35b;
+
+  // Borders and separators
+  --color-border: #2f2b26;
+  --color-border-strong: #4a443c;
+  --color-border-subtle: rgba(255, 255, 255, 0.09);
+
+  // Header, overlays, glass
+  --color-header-bg: rgba(11, 10, 9, 0.84);
+  --color-header-border: rgba(255, 255, 255, 0.09);
+  --color-overlay: rgba(4, 4, 5, 0.68);
+  --color-overlay-strong: rgba(4, 4, 5, 0.82);
+  --color-image-overlay: rgba(4, 4, 5, 0.58);
+  --glass-bg: rgba(20, 18, 16, 0.74);
+  --glass-border: rgba(255, 255, 255, 0.1);
+
+  // Gradients
+  --gradient-espresso: radial-gradient(circle at 18% 12%, #3a1c0a 0%, #241005 46%, #100702 100%);
+  --gradient-gold: linear-gradient(135deg, #d49a73, #c3ac7e);
+  --gradient-hero: linear-gradient(180deg, rgba(4, 4, 5, 0.38) 0%, rgba(4, 4, 5, 0.72) 68%, rgba(4, 4, 5, 0.96) 100%);
+
+  // Shadows
+  --shadow-soft: 0 20px 60px rgba(0, 0, 0, 0.42);
+  --shadow-deep: 0 30px 80px rgba(0, 0, 0, 0.6);
+  --shadow-card: 0 14px 40px rgba(0, 0, 0, 0.46);
+  --shadow-header: 0 10px 30px rgba(0, 0, 0, 0.4);
+
+  // Scrollbar and selection
+  --scrollbar-track: #151310;
+  --scrollbar-thumb: #5b5248;
+  --selection-bg: rgba(212, 154, 115, 0.34);
+  --selection-text: #fbf8f3;
+}

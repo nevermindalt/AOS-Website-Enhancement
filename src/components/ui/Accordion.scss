@@ -1,0 +1,117 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.accordion {
+  border-top: 1px solid var(--color-border);
+
+  &__item {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  &__heading {
+    margin: 0;
+  }
+
+  &__trigger {
+    display: flex;
+    align-items: flex-start;
+    gap: $space-4;
+    width: 100%;
+    padding: $space-5 0;
+    text-align: left;
+    color: var(--color-heading);
+    transition: color $transition-fast;
+
+    &:hover {
+      color: var(--color-accent);
+
+      .accordion__icon {
+        border-color: var(--color-accent);
+        color: var(--color-accent);
+      }
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+      border-radius: $radius-xs;
+    }
+  }
+
+  &__number {
+    flex: 0 0 auto;
+    padding-top: 0.22rem;
+    font-family: $font-body;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--color-accent);
+  }
+
+  &__question {
+    flex: 1;
+    font-family: $font-display;
+    font-size: clamp(1rem, 1.8vw, 1.18rem);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+  }
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    color: var(--color-text-muted);
+    transition:
+      transform $transition-base,
+      border-color $transition-fast,
+      color $transition-fast;
+  }
+
+  &__panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 420ms $ease-out-expo;
+  }
+
+  &__panel-inner {
+    overflow: hidden;
+
+    p {
+      max-width: 76ch;
+      margin: 0;
+      padding: 0 0 $space-5 calc(2ch + #{$space-4});
+      color: var(--color-text-muted);
+      font-size: 0.92rem;
+      line-height: 1.75;
+    }
+  }
+
+  &__item.is-open {
+    .accordion__panel {
+      grid-template-rows: 1fr;
+    }
+
+    .accordion__icon {
+      transform: rotate(180deg);
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
+  }
+
+  @include respond(sm) {
+    &__trigger {
+      gap: $space-3;
+      padding: $space-4 0;
+    }
+
+    &__panel-inner p {
+      padding-left: 0;
+      padding-bottom: $space-4;
+    }
+  }
+}

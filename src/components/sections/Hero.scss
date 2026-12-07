@@ -1,0 +1,330 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  padding-top: calc(#{$header-height} + 3rem);
+  padding-bottom: $space-16;
+  background: var(--color-obsidian);
+  color: var(--color-white);
+  overflow: hidden;
+
+  &__media {
+    position: absolute;
+    inset: -12% 0;
+    z-index: 0;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 38%;
+      filter: saturate(0.86) contrast(1.06);
+      opacity: 0.58;
+    }
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background:
+      linear-gradient(90deg, rgba(4, 4, 5, 0.82) 0%, rgba(4, 4, 5, 0.42) 55%, rgba(4, 4, 5, 0.16) 100%),
+      linear-gradient(180deg, rgba(4, 4, 5, 0.32) 0%, rgba(4, 4, 5, 0.08) 38%, rgba(4, 4, 5, 0.82) 100%);
+  }
+
+  &__glow {
+    position: absolute;
+    z-index: 0;
+    border-radius: 50%;
+    filter: blur(70px);
+    pointer-events: none;
+    opacity: 0.55;
+
+    &--one {
+      top: 8%;
+      right: 4%;
+      width: 34vw;
+      height: 34vw;
+      background: radial-gradient(circle, rgba(195, 172, 126, 0.42), transparent 68%);
+    }
+
+    &--two {
+      bottom: -12%;
+      left: -6%;
+      width: 38vw;
+      height: 38vw;
+      background: radial-gradient(circle, rgba(202, 134, 95, 0.32), transparent 70%);
+    }
+  }
+
+  &__grid-pattern {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(circle at 65% 40%, black 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+    padding-top: $space-10;
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.55rem 0.9rem;
+    margin-bottom: $space-6;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: $radius-pill;
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    backdrop-filter: blur(10px);
+  }
+
+  &__title {
+    max-width: 1100px;
+    margin-bottom: $space-6;
+    font-size: clamp(2.75rem, 6.7vw, 5.75rem);
+    font-weight: 700;
+    line-height: 0.98;
+    letter-spacing: -0.055em;
+    color: var(--color-white);
+  }
+
+  &__subtitle {
+    max-width: 650px;
+    margin-bottom: $space-8;
+    color: rgba(255, 255, 255, 0.76);
+    font-size: clamp(1rem, 1.7vw, 1.18rem);
+    line-height: 1.72;
+  }
+
+  &__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-3;
+    margin-bottom: $space-16;
+  }
+
+  &__highlights {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $space-4;
+    max-width: 880px;
+  }
+}
+
+.pulse-dot {
+  position: relative;
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-gold);
+  box-shadow: 0 0 0 0 rgba(195, 172, 126, 0.7);
+  animation: pulse-dot 2.2s infinite;
+}
+
+@keyframes pulse-dot {
+  70% {
+    box-shadow: 0 0 0 8px rgba(195, 172, 126, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(195, 172, 126, 0);
+  }
+}
+
+.line-wrap {
+  display: block;
+  overflow: hidden;
+}
+
+.line-reveal {
+  display: block;
+  transform: translateY(110%);
+  animation: line-reveal 1000ms $ease-out-expo forwards;
+  animation-delay: var(--delay, 0s);
+}
+
+.reveal-hero {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: hero-fade 900ms $ease-out-expo forwards;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes line-reveal {
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-fade {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-highlight-card {
+  display: flex;
+  gap: $space-4;
+  padding: $space-5;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: $radius-md;
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(14px);
+  transition: background-color $transition-base, border-color $transition-base, transform $transition-base;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.11);
+    border-color: rgba(195, 172, 126, 0.42);
+    transform: translateY(-4px);
+  }
+
+  &__num {
+    font-family: $font-display;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--color-gold);
+  }
+
+  h2 {
+    margin: 0 0 0.35rem;
+    font-family: $font-body;
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--color-white);
+  }
+
+  p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.66);
+    font-size: 0.82rem;
+    line-height: 1.6;
+  }
+}
+
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 1.75rem;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  transform: translateX(-50%);
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: var(--color-gold);
+  }
+
+  &__mouse {
+    display: flex;
+    justify-content: center;
+    width: 22px;
+    height: 34px;
+    padding-top: 6px;
+    border: 1.5px solid currentColor;
+    border-radius: $radius-pill;
+
+    span {
+      width: 3px;
+      height: 7px;
+      border-radius: $radius-pill;
+      background: currentColor;
+      animation: scroll-cue 1.8s infinite;
+    }
+  }
+}
+
+@keyframes scroll-cue {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  70% {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}
+
+@include respond(lg) {
+  .hero {
+    &__content {
+      padding-top: 0;
+    }
+
+    &__ctas {
+      margin-bottom: $space-12;
+    }
+  }
+}
+
+@include respond(md) {
+  .hero {
+    min-height: auto;
+    padding-top: calc(#{$header-height-sm} + 4.5rem);
+    padding-bottom: $space-20;
+
+    &__title {
+      font-size: clamp(2.5rem, 10vw, 4rem);
+    }
+
+    &__highlights {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .scroll-cue {
+    display: none;
+  }
+}
+
+@include respond(sm) {
+  .hero {
+    &__badge {
+      font-size: 0.62rem;
+    }
+
+    &__ctas {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+
+  .hero-highlight-card {
+    padding: $space-4;
+  }
+}

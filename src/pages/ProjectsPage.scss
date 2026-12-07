@@ -1,0 +1,47 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.projects-listing {
+  overflow: hidden;
+}
+
+.projects-toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: $space-8;
+  margin-bottom: $space-10;
+
+  > div:first-child {
+    max-width: 660px;
+  }
+
+  .body-text {
+    margin-bottom: 0;
+  }
+
+  @include respond(lg) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $space-5;
+  }
+}
+
+.projects-page-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $space-5;
+
+  > .reveal {
+    min-width: 0;
+    height: 100%;
+  }
+
+  @include respond(lg) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include respond(sm) {
+    grid-template-columns: 1fr;
+  }
+}

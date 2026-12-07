@@ -1,0 +1,147 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.team-awards-section {
+  overflow: hidden;
+}
+
+.awards-block {
+  padding-bottom: $section-pad-sm;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.awards-header {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: end;
+  gap: $space-8;
+  margin-bottom: $space-8;
+
+  .section-title {
+    margin-bottom: 0;
+  }
+
+  @include respond(md) {
+    grid-template-columns: 1fr;
+    gap: $space-4;
+  }
+}
+
+.awards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: $space-3;
+}
+
+.award-item {
+  display: flex;
+  flex-direction: column;
+  min-height: 146px;
+  padding: $space-5;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: $radius-sm;
+  background: rgba(255, 255, 255, 0.045);
+  transition:
+    background-color $transition-base,
+    border-color $transition-base;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(195, 172, 126, 0.4);
+  }
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin-bottom: $space-4;
+    border-radius: 50%;
+    background: rgba(195, 172, 126, 0.14);
+    color: var(--color-gold);
+  }
+
+  &__year {
+    margin-bottom: 0.35rem;
+    font-family: $font-display;
+    font-size: 0.84rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--color-gold);
+  }
+
+  p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 0.76rem;
+    line-height: 1.55;
+  }
+}
+
+.team-block {
+  padding-top: $section-pad-sm;
+
+  &__header {
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    align-items: end;
+    gap: $space-8;
+    margin-bottom: $space-8;
+  }
+
+  &__aside {
+    .btn {
+      margin-top: $space-4;
+    }
+  }
+
+  @include respond(md) {
+    &__header {
+      grid-template-columns: 1fr;
+      gap: $space-4;
+    }
+  }
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: $space-4;
+
+  @include respond(lg) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: $space-8;
+  }
+
+  @include respond(sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include respond(xs) {
+    grid-template-columns: 1fr;
+  }
+}
+
+@include respond(lg) {
+  .awards-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@include respond(sm) {
+  .awards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .award-item {
+    min-height: 132px;
+    padding: $space-4;
+  }
+}
+
+@include respond(xs) {
+  .awards-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,108 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.team-page-intro {
+  overflow: hidden;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: clamp(2.5rem, 6vw, 6rem);
+  }
+}
+
+.team-page-quote {
+  padding: clamp(2rem, 4vw, 3.5rem);
+  border-radius: $radius-lg;
+  background: var(--gradient-espresso);
+  color: rgba(255, 255, 255, 0.72);
+  box-shadow: var(--shadow-deep);
+
+  &__mark {
+    display: inline-flex;
+    margin-bottom: $space-4;
+    color: var(--color-gold);
+  }
+
+  p {
+    margin: 0 0 $space-5;
+    font-family: $font-display;
+    font-size: clamp(1.15rem, 2vw, 1.45rem);
+    line-height: 1.55;
+    letter-spacing: -0.02em;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  &__signature {
+    color: var(--color-gold);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+}
+
+.team-values {
+  overflow: hidden;
+
+  &__header {
+    max-width: 760px;
+    margin-bottom: $space-8;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: $space-5;
+  }
+}
+
+.team-value-card {
+  padding: $space-6;
+  border: 1px solid var(--color-border);
+  border-radius: $radius-md;
+  background: var(--color-bg-elevated);
+  transition:
+    transform $transition-base,
+    border-color $transition-base,
+    box-shadow $transition-base;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-border-strong);
+    box-shadow: var(--shadow-card);
+  }
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: $space-4;
+    border-radius: 50%;
+    background: var(--color-gold-soft);
+    color: var(--color-accent);
+  }
+
+  h3 {
+    margin-bottom: $space-2;
+    font-size: 1.12rem;
+    color: var(--color-heading);
+  }
+
+  p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.86rem;
+    line-height: 1.7;
+  }
+}
+
+@include respond(md) {
+  .team-page-intro__grid,
+  .team-values__grid {
+    grid-template-columns: 1fr;
+  }
+}

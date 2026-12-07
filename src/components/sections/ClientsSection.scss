@@ -1,0 +1,22 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.clients-section {
+  padding-block: $section-pad;
+  background:
+    radial-gradient(circle at 50% 0%, var(--color-gold-soft), transparent 32%),
+    var(--color-surface);
+  overflow: hidden;
+
+  .section-header {
+    margin-bottom: $space-10;
+  }
+
+  .logo-marquee__item {
+    background: var(--color-bg);
+  }
+
+  &--compact {
+    padding-block: $section-pad-sm;
+  }
+}

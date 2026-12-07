@@ -1,0 +1,111 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.faq-layout {
+  display: grid;
+  grid-template-columns: 1.45fr 0.55fr;
+  align-items: start;
+  gap: clamp(2.5rem, 5vw, 5rem);
+}
+
+.faq-main {
+  min-width: 0;
+
+  &__more {
+    margin-top: $space-6;
+  }
+
+  @include respond(sm) {
+    .accordion__item:first-child {
+      border-top: 0;
+    }
+  }
+}
+
+.faq-aside {
+  position: sticky;
+  top: calc(#{$header-height-compact} + 2rem);
+  padding: $space-6;
+  border: 1px solid var(--color-border);
+  border-radius: $radius-md;
+  background:
+    radial-gradient(circle at 100% 0%, var(--color-gold-soft), transparent 48%),
+    var(--color-bg-elevated);
+  box-shadow: var(--shadow-soft);
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    margin-bottom: $space-5;
+    border-radius: 50%;
+    background: var(--color-gold-soft);
+    color: var(--color-accent);
+  }
+
+  .eyebrow {
+    font-size: 0.65rem;
+  }
+
+  h3 {
+    margin-bottom: $space-3;
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--color-heading);
+  }
+
+  p {
+    margin-bottom: $space-5;
+    color: var(--color-text-muted);
+    font-size: 0.84rem;
+    line-height: 1.68;
+  }
+
+  &__phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: $space-4;
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: color $transition-fast;
+
+    &:hover {
+      color: var(--color-accent);
+    }
+  }
+}
+
+.faq-section {
+  &--page {
+    background:
+      radial-gradient(circle at 10% 8%, var(--color-gold-soft), transparent 25%),
+      var(--color-surface);
+  }
+
+  &--page .faq-layout {
+    grid-template-columns: 1.65fr 0.35fr;
+  }
+}
+
+@include respond(lg) {
+  .faq-layout,
+  .faq-section--page .faq-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .faq-aside {
+    position: static;
+    max-width: 560px;
+  }
+}
+
+@include respond(sm) {
+  .faq-aside {
+    padding: $space-5;
+  }
+}

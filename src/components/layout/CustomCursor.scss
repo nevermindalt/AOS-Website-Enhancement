@@ -1,0 +1,57 @@
+@use '../../styles/variables' as *;
+
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: $z-cursor;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: $cursor-size;
+  height: $cursor-size;
+  border-radius: 50%;
+  background: rgba(202, 134, 95, 0.92);
+  color: #fff;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
+  transition:
+    width 0.28s $ease-out-expo,
+    height 0.28s $ease-out-expo,
+    background-color 0.28s ease,
+    opacity 0.2s ease;
+  will-change: transform;
+
+  &.is-visible {
+    opacity: 1;
+  }
+
+  &.is-expanded {
+    width: 66px;
+    height: 66px;
+    background: rgba(60, 29, 11, 0.94);
+  }
+
+  &__label {
+    max-width: 80%;
+    font-family: $font-body;
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-align: center;
+    text-transform: uppercase;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  &.is-expanded &__label {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .custom-cursor {
+    display: flex;
+  }
+}

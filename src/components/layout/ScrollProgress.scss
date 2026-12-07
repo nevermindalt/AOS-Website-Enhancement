@@ -1,0 +1,17 @@
+@use '../../styles/variables' as *;
+
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: $scroll-progress-height;
+  z-index: $z-progress;
+  pointer-events: none;
+  background: var(--color-border-subtle);
+
+  &__bar {
+    height: 100%;
+    width: 0;
+    background: var(--gradient-gold);
+    transition: width 0.08s linear;
+  }
+}

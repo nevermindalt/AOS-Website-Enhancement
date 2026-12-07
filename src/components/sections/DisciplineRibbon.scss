@@ -1,0 +1,41 @@
+@use '../../styles/variables' as *;
+
+.discipline-ribbon {
+  position: relative;
+  z-index: 1;
+  padding-block: 1.1rem;
+  border-block: 1px solid var(--color-border);
+  background: var(--color-bg);
+  overflow: hidden;
+
+  &__track {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+    width: max-content;
+    font-family: $font-body;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    animation: marquee-left 48s linear infinite;
+
+    .sep {
+      color: var(--color-gold);
+      font-size: 0.55rem;
+    }
+  }
+
+  &:hover &__track {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    overflow-x: auto;
+
+    &__track {
+      animation: none;
+    }
+  }
+}
