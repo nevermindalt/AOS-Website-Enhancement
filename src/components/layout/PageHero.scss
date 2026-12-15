@@ -4,10 +4,11 @@
 .page-hero {
   position: relative;
   display: flex;
-  align-items: flex-end;
-  min-height: 52vh;
-  padding-top: calc(#{$header-height} + 4.5rem);
-  padding-bottom: $space-16;
+  align-items: center;
+  width: 100vw;
+  min-height: 100vh;
+  padding-top: calc(#{$header-height} + clamp(2rem, 5vw, 4.5rem));
+  padding-bottom: clamp(2rem, 5vw, 4.5rem);
   background:
     radial-gradient(circle at 82% 16%, var(--color-gold-soft), transparent 30%),
     var(--color-surface);
@@ -28,7 +29,7 @@
 
   &__media {
     position: absolute;
-    inset: -14% 0;
+    inset: 0;
     z-index: 0;
 
     img {
@@ -43,6 +44,24 @@
     inset: 0;
     z-index: 0;
     background: var(--gradient-hero);
+  }
+
+  /* Progressive fade of the whole hero image into the site background. */
+  &__fade {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 0;
+    height: 30%;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(var(--test8-bg-rgb), 0) 0%,
+      rgba(var(--test8-bg-rgb), 0.25) 45%,
+      rgba(var(--test8-bg-rgb), 0.68) 75%,
+      rgb(var(--test8-bg-rgb)) 100%
+    );
   }
 
   &--image {
@@ -138,9 +157,9 @@
   }
 
   @include respond(md) {
-    min-height: auto;
-    padding-top: calc(#{$header-height-sm} + 3rem);
-    padding-bottom: $space-12;
+    min-height: 100vh;
+    padding-top: calc(#{$header-height-sm} + clamp(2rem, 6vw, 3rem));
+    padding-bottom: clamp(2rem, 6vw, 3rem);
   }
 
   @include respond(sm) {

@@ -1,0 +1,353 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+/* =========================================================
+   RÉALISATIONS — DOT-MATRIX MAP ⇄ PROJECT GRID
+   ========================================================= */
+
+// The dot field is fixed to the viewport but scoped to this section's
+// stacking context, so it can rise before the map itself is on screen
+// without ever painting over the hero or the listing.
+.af-canvas-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.projects-morph {
+  position: relative;
+  padding: 0;
+
+  .dk-box {
+    width: 100%;
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 0 clamp(18px, 4.5vw, 64px);
+  }
+}
+
+.af-mapzone,
+.af-gridzone {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------------------------------------------
+   Map zone
+   --------------------------------------------- */
+
+.af-mapzone {
+  position: relative;
+  min-height: 130vh;
+  padding: calc(#{$header-height} + clamp(1.5rem, 4vh, 3rem))
+    clamp(18px, 4.5vw, 64px) 0;
+}
+
+@supports (height: 100svh) {
+  .af-mapzone {
+    min-height: 130svh;
+  }
+}
+
+.morph-head {
+  position: sticky;
+  top: calc(#{$header-height} + 14px);
+  z-index: 2;
+  max-width: min(474px, 100%);
+  padding: clamp(13px, 1.5vw, 18px) clamp(15px, 1.7vw, 21px);
+  border-radius: clamp(14px, 1.6vw, 20px);
+  background: rgba(var(--test8-bg-rgb), 0.86);
+  box-shadow: 0 16px 44px rgba(4, 4, 5, 0.05);
+  text-align: left;
+  opacity: var(--head-cv, 1);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  .eyebrow {
+    justify-content: flex-start;
+  }
+
+  .section-title {
+    margin: 0.3rem 0 0;
+    font-size: clamp(1.75rem, 3.1vw, 2.5rem);
+    line-height: 1.08;
+  }
+
+  .body-text {
+    margin: 12px 0 0;
+    max-width: 430px;
+    font-size: clamp(0.84rem, 1vw, 0.94rem);
+    line-height: 1.6;
+  }
+}
+
+/* ---------------------------------------------
+   Card grid
+   --------------------------------------------- */
+
+.af-gridzone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: clamp(40px, 8vh, 88px) 0;
+}
+
+@supports (height: 100svh) {
+  .af-gridzone {
+    min-height: 100svh;
+  }
+}
+
+.morph-cardgrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, clamp(112px, 21vh, 190px));
+  gap: clamp(8px, 1.2vw, 14px);
+  width: min(1100px, 100%);
+  opacity: var(--cv, 0);
+
+  &:not([inert]) .morph-card:hover img {
+    transform: scale(1.045);
+  }
+}
+
+.morph-card {
+  position: relative;
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: clamp(12px, 1.6vw, 20px);
+  background: var(--color-bg-elevated);
+  box-shadow: var(--shadow-soft);
+  isolation: isolate;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 900ms $ease-out-expo;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 66%;
+    background: linear-gradient(180deg, transparent, rgba(10, 6, 3, 0.84));
+    pointer-events: none;
+  }
+}
+
+.morph-card__body {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: clamp(10px, 1.4vw, 18px);
+  color: #fff;
+
+  strong {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-family: $font-display;
+    font-size: clamp(0.74rem, 1.05vw, 1rem);
+    font-weight: 600;
+    line-height: 1.2;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
+  }
+}
+
+.morph-card__meta {
+  overflow: hidden;
+  color: var(--test8-copper, #ca865f);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.morph-card__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 0.2rem;
+  font-size: 0.64rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+/* ---------------------------------------------
+   Reduced motion: still map
+   --------------------------------------------- */
+
+.projects-morph.is-static {
+  padding: clamp(48px, 6vw, 92px) 0;
+
+  .morph-head {
+    position: static;
+    top: auto;
+    max-width: 760px;
+    margin: 0 auto clamp(24px, 3.4vw, 44px);
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    opacity: 1;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    text-align: center;
+
+    .eyebrow {
+      justify-content: center;
+    }
+
+    .body-text {
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+}
+
+.af-static-map {
+  width: min(100%, 560px);
+  margin: 0 auto;
+  aspect-ratio: 0.96;
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.morph-caption {
+  margin: clamp(16px, 2.4vw, 24px) 0 0;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+/* ---------------------------------------------
+   Responsive
+   --------------------------------------------- */
+
+@include respond(lg) {
+  .morph-cardgrid {
+    width: 100%;
+    gap: 10px;
+  }
+}
+
+@include respond(md) {
+  .af-mapzone {
+    padding-top: calc(#{$header-height-sm} + 12px);
+  }
+
+  .morph-head {
+    top: calc(#{$header-height-sm} + 10px);
+
+    .body-text {
+      display: none;
+    }
+  }
+
+  .morph-cardgrid {
+    grid-template-rows: repeat(3, clamp(108px, 19vh, 170px));
+    gap: 8px;
+  }
+
+  .morph-card__body {
+    padding: 9px;
+
+    strong {
+      font-size: 0.68rem;
+      line-height: 1.16;
+    }
+  }
+
+  .morph-card__meta,
+  .morph-card__more {
+    display: none;
+  }
+}
+
+@include respond(sm) {
+  .af-gridzone {
+    padding: 36px 0;
+  }
+
+  .morph-cardgrid {
+    gap: 7px;
+  }
+
+  .morph-card {
+    border-radius: 11px;
+  }
+
+  .morph-card__body {
+    padding: 7px;
+
+    strong {
+      font-size: 0.62rem;
+    }
+  }
+}
+
+@media (max-height: 620px) {
+  .af-mapzone {
+    padding-top: calc(#{$header-height-compact} + 10px);
+  }
+
+  .morph-head {
+    top: calc(#{$header-height-compact} + 8px);
+
+    .eyebrow,
+    .body-text {
+      display: none;
+    }
+
+    .section-title {
+      font-size: clamp(1.25rem, 3vw, 1.6rem);
+    }
+  }
+
+  .af-gridzone {
+    align-items: flex-start;
+    padding: calc(#{$header-height-compact} + 10px) 0 16px;
+  }
+
+  .morph-cardgrid {
+    grid-template-rows: repeat(3, clamp(74px, 17vh, 120px));
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .morph-card img {
+    transition: none;
+  }
+}

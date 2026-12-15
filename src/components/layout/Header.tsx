@@ -5,6 +5,7 @@ import { cn } from '../../utils/cn';
 import { Button } from '../ui/Button';
 import { ThemeToggle } from './ThemeToggle';
 import { MobileDrawer } from './MobileDrawer';
+import { LanguageSwitcher } from './LanguageSwitcher';
 import { useLockBodyScroll } from '../../hooks/useLockBodyScroll';
 import './Header.scss';
 
@@ -63,6 +64,7 @@ export function Header() {
           </nav>
 
           <div className="header-actions">
+            <LanguageSwitcher />
             <ThemeToggle />
             <Button
               to="/contact"

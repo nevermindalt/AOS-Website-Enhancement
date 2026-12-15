@@ -38,6 +38,7 @@ export function PageHero({
         </div>
       )}
       {image && <div className="page-hero__overlay" aria-hidden="true" />}
+      {image && <div className="page-hero__fade" aria-hidden="true" />}
 
       <div className="container page-hero__inner">
         <nav className="page-hero__breadcrumb" aria-label="Fil d’Ariane">

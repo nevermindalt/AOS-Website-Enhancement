@@ -1,36 +1,117 @@
 @use '../styles/variables' as *;
 @use '../styles/mixins' as *;
 
-.projects-listing {
-  overflow: hidden;
+/* Portfolio header card that sits above the Africa map. */
+.projects-intro {
+  padding: clamp(40px, 5vw, 72px) 0 0;
 }
 
-.projects-toolbar {
+.af-morph-card {
+  position: relative;
+  z-index: 1;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: $space-8;
-  margin-bottom: $space-10;
+  gap: clamp(18px, 3vw, 40px);
+  min-height: 190px;
+  padding: clamp(24px, 3.4vw, 44px) clamp(22px, 3.6vw, 52px);
+  border: 0;
+  border-radius: 28px;
+  background: rgba(var(--test8-bg-rgb), 0.82);
+  transition: background-color 0.35s ease;
 
-  > div:first-child {
-    max-width: 660px;
+  &__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
   }
 
-  .body-text {
-    margin-bottom: 0;
+  &__label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-accent);
   }
 
-  @include respond(lg) {
+  &__title {
+    margin: 0;
+    font-size: clamp(20px, 2vw, 30px);
+    line-height: 1.14;
+    letter-spacing: -0.02em;
+    color: var(--color-heading);
+
+    em {
+      font-style: italic;
+    }
+  }
+
+  &__count {
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+  }
+}
+
+/* Softer filter pills inside the portfolio header card. */
+.app-main .af-morph-card .filter-bar {
+  gap: 0.4rem;
+  flex: none;
+  justify-content: flex-end;
+}
+
+.app-main .af-morph-card .filter-btn {
+  min-height: 38px;
+  padding: 0.45rem 0.95rem;
+  border-color: var(--color-border);
+  background: transparent;
+  color: var(--color-text-muted);
+
+  &:hover {
+    background: transparent;
+    border-color: var(--color-gold);
+    color: var(--color-heading);
+  }
+
+  &.active {
+    background: var(--test8-orange);
+    border-color: var(--test8-orange);
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(247, 122, 11, 0.22);
+  }
+}
+
+@include respond(lg) {
+  .af-morph-card {
     flex-direction: column;
     align-items: flex-start;
-    gap: $space-5;
+    justify-content: center;
   }
+
+  .app-main .af-morph-card .filter-bar {
+    justify-content: flex-start;
+  }
+}
+
+@include respond(sm) {
+  .af-morph-card {
+    min-height: 0;
+    padding: 22px 18px;
+    border-radius: 22px;
+  }
+}
+
+.projects-listing {
+  overflow: visible;
 }
 
 .projects-page-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: $space-5;
+  /* The dots morph into the cards: scroll choreography fades them in as the
+     dots land (defaults to visible for reduced-motion / low-end paths). */
+  opacity: var(--grid-cv, 1);
 
   > .reveal {
     min-width: 0;

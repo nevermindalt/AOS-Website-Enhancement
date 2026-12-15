@@ -4,11 +4,10 @@ import { FaqSection } from '../components/sections/FaqSection';
 import { CtaBanner } from '../components/sections/CtaBanner';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { Reveal } from '../components/ui/Reveal';
-import { Icon } from '../components/ui/Icon';
 import { Button } from '../components/ui/Button';
-import { services } from '../data/services';
 import { heroImages } from '../data/site';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { ServicesOrbit } from '../components/sections/ServicesOrbit';
 import './ServicesPage.scss';
 
 const serviceStats = [
@@ -84,21 +83,7 @@ export default function ServicesPage() {
             subtitle="Chaque expertise peut être mobilisée seule ou combinée dans un dispositif intégré, selon vos objectifs et votre maturité."
           />
 
-          <div className="service-catalog">
-            {services.map((service, index) => (
-              <Reveal as="article" className="service-catalog__item" delay={index * 45} key={service.id}>
-                <span className="service-catalog__number">{service.number}</span>
-                <span className="service-catalog__icon" aria-hidden="true">
-                  <Icon name={service.icon} size={23} />
-                </span>
-                <div className="service-catalog__body">
-                  <h3>{service.title}</h3>
-                  <p>{service.description}</p>
-                </div>
-                <Icon name="arrow-up-right" size={18} className="service-catalog__arrow" />
-              </Reveal>
-            ))}
-          </div>
+          <ServicesOrbit />
         </div>
       </section>
 

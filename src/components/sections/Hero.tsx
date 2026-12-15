@@ -15,11 +15,6 @@ export function Hero() {
       <div className="hero__grid-pattern" data-parallax="0.08" aria-hidden="true" />
 
       <div className="container hero__content">
-        <div className="hero__badge reveal-hero" style={{ '--delay': '0.05s' } as CSSProperties}>
-          <span className="pulse-dot" />
-          <span>Une agence locale de calibre international</span>
-        </div>
-
         <h1 className="hero__title">
           <span className="line-wrap">
             <span className="line-reveal" style={{ '--delay': '0.14s' } as CSSProperties}>

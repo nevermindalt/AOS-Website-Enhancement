@@ -8,14 +8,12 @@
   padding: 0.35rem 0.55rem 0.35rem 0.35rem;
   border: 1px solid var(--color-border);
   border-radius: $radius-pill;
-  background: var(--color-bg-elevated);
   color: var(--color-text-muted);
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   transition:
     border-color $transition-base,
-    background-color $transition-base,
     color $transition-base;
 
   &:hover {
@@ -34,7 +32,6 @@
     width: 42px;
     height: 24px;
     border-radius: $radius-pill;
-    background: var(--color-surface-strong);
     transition: background-color $transition-base;
   }
 
@@ -53,7 +50,7 @@
   }
 
   &__label {
-    @include respond(lg) {
+    @include respond(xl) {
       display: none;
     }
   }

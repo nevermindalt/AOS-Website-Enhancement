@@ -26,11 +26,20 @@ export function Reveal({ as, children, className, delay = 0, style, id }: Reveal
     }
 
     const observer = new IntersectionObserver(
-      (entries, currentObserver) => {
+      (entries) => {
         entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-revealed');
-          currentObserver.unobserve(entry.target);
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            return;
+          }
+
+          // Replay the reveal when the element has fully left the viewport,
+          // whichever direction it was scrolled.
+          const rect = entry.boundingClientRect;
+          const outOfView = rect.bottom <= 0 || rect.top >= window.innerHeight;
+          if (outOfView) {
+            entry.target.classList.remove('is-revealed');
+          }
         });
       },
       { threshold: 0.14, rootMargin: '0px 0px -40px 0px' }

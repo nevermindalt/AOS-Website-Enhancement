@@ -26,8 +26,11 @@ export function Counter({ target, decimals = 0, prefix, suffix, duration = 1600,
     }
 
     let frame = 0;
+    let running = false;
 
     const animate = () => {
+      cancelAnimationFrame(frame);
+      running = true;
       const start = performance.now();
 
       const step = (now: number) => {
@@ -38,6 +41,7 @@ export function Counter({ target, decimals = 0, prefix, suffix, duration = 1600,
         if (elapsed < 1) {
           frame = requestAnimationFrame(step);
         } else {
+          running = false;
           element.textContent = format(target);
         }
       };
@@ -45,12 +49,22 @@ export function Counter({ target, decimals = 0, prefix, suffix, duration = 1600,
       frame = requestAnimationFrame(step);
     };
 
+    // Replays every time the counter enters the viewport, from either direction.
     const observer = new IntersectionObserver(
-      (entries, currentObserver) => {
+      (entries) => {
         entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          animate();
-          currentObserver.unobserve(entry.target);
+          if (entry.isIntersecting) {
+            if (!running) animate();
+            return;
+          }
+
+          const rect = entry.boundingClientRect;
+          const outOfView = rect.bottom <= 0 || rect.top >= window.innerHeight;
+          if (outOfView) {
+            cancelAnimationFrame(frame);
+            running = false;
+            element.textContent = format(0);
+          }
         });
       },
       { threshold: 0.4 }

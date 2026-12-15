@@ -4,7 +4,7 @@ import { AgencySection } from '../components/sections/AgencySection';
 import { ImpactBand } from '../components/sections/ImpactBand';
 import { PolesSection } from '../components/sections/PolesSection';
 import { ServicesSection } from '../components/sections/ServicesSection';
-import { PortfolioSection } from '../components/sections/PortfolioSection';
+import { ProjectRing } from '../components/sections/ProjectRing';
 import { TeamAwardsSection } from '../components/sections/TeamAwardsSection';
 import { ClientsSection } from '../components/sections/ClientsSection';
 import { TestimonialSlider } from '../components/sections/TestimonialSlider';
@@ -27,7 +27,7 @@ export default function HomePage() {
       <ImpactBand />
       <PolesSection />
       <ServicesSection />
-      <PortfolioSection />
+      <ProjectRing />
       <TeamAwardsSection />
       <ClientsSection />
       <TestimonialSlider />

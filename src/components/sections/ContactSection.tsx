@@ -78,6 +78,16 @@ export function ContactSection({ id = 'contact', variant = 'default', className 
       return;
     }
 
+    const mailBody = [
+      `Nom : ${values.name}`,
+      `Email : ${values.email}`,
+      `Téléphone : ${values.phone || 'Non renseigné'}`,
+      `Besoin : ${values.subject}`,
+      '',
+      values.message
+    ].join('\n');
+
+    window.location.href = `mailto:${site.emails[0]}?subject=${encodeURIComponent(`Contact depuis le site — ${values.subject}`)}&body=${encodeURIComponent(mailBody)}`;
     setSubmitted(true);
   };
 

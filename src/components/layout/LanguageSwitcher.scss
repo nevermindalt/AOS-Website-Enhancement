@@ -1,0 +1,120 @@
+.language-switcher {
+  position: relative;
+  z-index: 2;
+
+  &__trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 0.72rem;
+    font-weight: 700;
+
+    &:hover,
+    &[aria-expanded='true'] {
+      background: rgba(255, 255, 255, 0.14);
+    }
+  }
+
+  &__menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 158px;
+    padding: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    background: rgba(21, 12, 6, 0.98);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.32);
+
+    button {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      min-height: 38px;
+      padding: 7px 9px;
+      border-radius: 10px;
+      color: #efe6db;
+      text-align: left;
+
+      &:hover,
+      &[aria-selected='true'] {
+        background: rgba(255, 255, 255, 0.08);
+      }
+    }
+  }
+
+  &__flag {
+    display: inline-block;
+    width: 20px;
+    height: 14px;
+    flex: none;
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+
+    &--fr {
+      background: linear-gradient(90deg, #1f3f94 33%, #fff 33% 66%, #e1293a 66%);
+    }
+
+    &--en {
+      background: linear-gradient(135deg, #1b3a8a 0 42%, #fff 42% 48%, #d1202f 48% 54%, #fff 54% 60%, #1b3a8a 60%);
+    }
+
+    &--es {
+      background: linear-gradient(180deg, #c8202f 25%, #f5c518 25% 75%, #c8202f 75%);
+    }
+
+    &--pt {
+      background: linear-gradient(90deg, #0b7a3b 38%, #d2202f 38%);
+      position: relative;
+
+      &::after {
+        content: '';
+        position: absolute;
+        left: 7px;
+        top: 4px;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #f5c518;
+      }
+    }
+  }
+
+  &--compact {
+    .language-switcher__trigger {
+      border-color: var(--color-border);
+      background: var(--color-bg-elevated);
+      color: var(--color-heading);
+    }
+
+    .language-switcher__menu {
+      border-color: var(--color-border);
+      background: var(--color-bg-elevated);
+
+      button {
+        color: var(--color-heading);
+
+        &:hover,
+        &[aria-selected='true'] {
+          background: var(--color-surface);
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 1100px) {
+  .language-switcher {
+    &__trigger {
+      min-height: 40px;
+      padding-inline: 9px;
+    }
+  }
+}

@@ -10,6 +10,7 @@ import { heroImages } from '../data/site';
 import type { ProjectCategory } from '../types';
 import { cn } from '../utils/cn';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { ProjectShowcase } from '../components/sections/ProjectShowcase';
 import './ProjectsPage.scss';
 
 export default function ProjectsPage() {
@@ -37,12 +38,14 @@ export default function ProjectsPage() {
         }
       />
 
+      <ProjectShowcase />
+
       <section className="section projects-listing">
         <div className="container">
           <Reveal className="projects-toolbar">
             <div>
               <span className="eyebrow">Études de cas</span>
-              <h2 className="section-title">Unleashing Africa’s Potential</h2>
+              <h2 className="section-title">Unleashing Africa’s <em>Potential</em></h2>
               <p className="body-text">
                 Une sélection de projets qui illustrent notre capacité à conjuguer ancrage culturel,
                 exigence stratégique et qualité d’exécution.

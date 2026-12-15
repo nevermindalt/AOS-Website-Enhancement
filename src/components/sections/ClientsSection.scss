@@ -1,22 +1,91 @@
 @use '../../styles/variables' as *;
-@use '../../styles/mixins' as *;
 
-.clients-section {
-  padding-block: $section-pad;
-  background:
-    radial-gradient(circle at 50% 0%, var(--color-gold-soft), transparent 32%),
-    var(--color-surface);
-  overflow: hidden;
-
-  .section-header {
-    margin-bottom: $space-10;
-  }
-
-  .logo-marquee__item {
-    background: var(--color-bg);
-  }
+.dk-brands {
+  padding: clamp(24px, 3vw, 48px) clamp(12px, 3vw, 40px);
 
   &--compact {
-    padding-block: $section-pad-sm;
+    padding-block: clamp(16px, 2vw, 28px);
+  }
+}
+
+.brands {
+  position: relative;
+  border-radius: 32px;
+  margin: 0 auto;
+  max-width: 1360px;
+  padding: clamp(44px, 5vw, 72px) 0;
+  overflow: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
+
+  &__header {
+    text-align: center;
+    max-width: 860px;
+    margin: 0 auto clamp(30px, 4vw, 52px);
+    padding: 0 20px;
+
+    .eyebrow {
+      justify-content: center;
+      margin-bottom: 14px;
+
+      &::before {
+        display: none;
+      }
+    }
+
+    h2 {
+      font-size: clamp(24px, 2.8vw, 40px);
+      line-height: 1.2;
+      margin: 0;
+    }
+
+    p {
+      margin: 14px auto 0;
+      max-width: 640px;
+      font-size: 0.96rem;
+      line-height: 1.65;
+    }
+  }
+}
+
+/* Light theme: dark brown Test-8 brand banner */
+[data-theme='light'] .brands {
+  background:
+    url('/test-8/img/motif-dark.png') 0 0 / 780px,
+    linear-gradient(165deg, #3c1d0b, #2b1407);
+  box-shadow: 0 24px 50px -24px rgba(60, 29, 11, 0.48);
+
+  .eyebrow {
+    color: var(--color-gold);
+  }
+
+  h2 {
+    color: #ffffff;
+  }
+
+  p {
+    color: rgba(255, 255, 255, 0.74);
+  }
+}
+
+/* Dark theme: warm cream Test-8 brand panel */
+[data-theme='dark'] .brands {
+  background:
+    url('/test-8/img/motif-light.png') 0 0 / 780px,
+    #f9f7f5;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+
+  .eyebrow {
+    color: #a5603c;
+  }
+
+  h2 {
+    background: linear-gradient(180deg, #2a1206, #5a2a0e);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  p {
+    color: #6f5f53;
   }
 }

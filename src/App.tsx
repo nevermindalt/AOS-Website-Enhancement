@@ -11,6 +11,7 @@ import BlogPostPage from './pages/BlogPostPage';
 import ContactPage from './pages/ContactPage';
 import FaqPage from './pages/FaqPage';
 import NotFoundPage from './pages/NotFoundPage';
+import './styles/test8-adapt.scss';
 
 export default function App() {
   return (

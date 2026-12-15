@@ -10,7 +10,7 @@ import './AppLayout.scss';
 
 export function AppLayout() {
   return (
-    <div className="app-shell">
+    <div className="app-shell test8-adapt">
       <ScrollProgress />
       <ScrollToTop />
       <CustomCursor />

@@ -4,8 +4,8 @@
 .site-header {
   position: fixed;
   inset: 0 0 auto;
-  width: 80%;
-  max-width: 900px;
+  width: min(97%, 1240px);
+  max-width: 1240px;
   justify-self: center;
   border-radius: $radius-lg;
   z-index: $z-header;
@@ -53,7 +53,6 @@
     }
 
     .theme-toggle {
-      background: rgba(255, 255, 255, 0.1);
       border-color: rgba(255, 255, 255, 0.24);
       color: rgba(255, 255, 255, 0.86);
 
@@ -82,7 +81,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: $space-6;
+  gap: $space-4;
   min-height: $header-height;
   transition: min-height $transition-base;
 
@@ -155,14 +154,14 @@
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 1.45rem;
+  gap: 1.1rem;
   margin-inline: auto;
 
   @include respond(xl) {
-    gap: 1.05rem;
+    gap: 1rem;
   }
 
-  @include respond(lg) {
+  @media (max-width: 1140px) {
     display: none;
   }
 }
@@ -247,12 +246,12 @@
     @include focus-ring;
   }
 
-  @include respond(lg) {
+  @media (max-width: 1140px) {
     display: inline-flex;
   }
 }
 
-@include respond(md) {
+@include respond(lg) {
   .header-cta {
     display: none;
   }
@@ -262,6 +261,10 @@
   .header-inner {
     min-height: $header-height-sm;
     gap: $space-3;
+  }
+
+  .header-actions .language-switcher {
+    display: none;
   }
 
   .brand-logo img {
@@ -275,5 +278,30 @@
 
   .header-actions {
     gap: 0.45rem;
+  }
+}
+
+@include respond(xs) {
+  .brand-logo {
+    gap: 0.5rem;
+
+    img {
+      width: 38px;
+      height: 38px;
+    }
+
+    &__text strong {
+      font-size: 0.82rem;
+      letter-spacing: 0.05em;
+    }
+  }
+
+  .nav-toggle {
+    width: 40px;
+    height: 40px;
+  }
+
+  .header-actions {
+    gap: 0.35rem;
   }
 }

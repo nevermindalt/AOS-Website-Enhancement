@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { navigation, site } from '../../data/site';
 import { cn } from '../../utils/cn';
 import { Button } from '../ui/Button';
+import { LanguageSwitcher } from './LanguageSwitcher';
 import './MobileDrawer.scss';
 
 interface MobileDrawerProps {
@@ -50,6 +51,10 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
             Contact
           </Link>
         </nav>
+
+        <div className="mobile-drawer__language">
+          <LanguageSwitcher compact />
+        </div>
 
         <div className="mobile-drawer__footer">
           <p>

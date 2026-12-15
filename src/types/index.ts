@@ -122,6 +122,7 @@ export interface BlogPost {
 export interface ClientLogo {
   name: string;
   image: string;
+  opaque?: boolean;
 }
 
 export interface FooterColumn {

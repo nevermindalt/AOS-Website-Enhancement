@@ -1,9 +1,11 @@
+import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { PageHero } from '../components/layout/PageHero';
 import { ProjectCard } from '../components/ui/ProjectCard';
 import { Button } from '../components/ui/Button';
 import { Icon } from '../components/ui/Icon';
 import { Reveal } from '../components/ui/Reveal';
+import { Lightbox } from '../components/ui/Lightbox';
 import { CtaBanner } from '../components/sections/CtaBanner';
 import { getProjectBySlug, projects } from '../data/projects';
 import { site } from '../data/site';
@@ -12,6 +14,7 @@ import NotFoundPage from './NotFoundPage';
 import './ProjectDetailPage.scss';
 
 export default function ProjectDetailPage() {
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const { slug } = useParams<{ slug: string }>();
   const project = slug ? getProjectBySlug(slug) : undefined;
 
@@ -85,7 +88,14 @@ export default function ProjectDetailPage() {
               <div className="project-gallery">
                 {project.gallery.map((image, index) => (
                   <Reveal className="project-gallery__item" delay={index * 70} key={image}>
-                    <img src={image} alt={`${project.title} — visuel ${index + 1}`} loading="lazy" />
+                    <button
+                      type="button"
+                      className="project-gallery__open"
+                      onClick={() => setLightboxIndex(index)}
+                      aria-label={`Ouvrir ${project.title}, visuel ${index + 1}`}
+                    >
+                      <img src={image} alt={`${project.title} — visuel ${index + 1}`} loading="lazy" />
+                    </button>
                   </Reveal>
                 ))}
               </div>
@@ -148,6 +158,15 @@ export default function ProjectDetailPage() {
           </div>
         </div>
       </section>
+
+      {lightboxIndex !== null && (
+        <Lightbox
+          images={project.gallery}
+          initialIndex={lightboxIndex}
+          title={project.title}
+          onClose={() => setLightboxIndex(null)}
+        />
+      )}
 
       <CtaBanner
         eyebrow="Consultation gratuite"

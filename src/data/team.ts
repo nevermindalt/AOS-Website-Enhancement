@@ -12,18 +12,8 @@ export const team: TeamMember[] = [
     image: '/assets/images/2023/12/1557779226664.jpeg'
   },
   {
-    name: 'Nadine Kouamouo',
-    role: 'Directrice de Clientèle',
-    image: '/assets/images/2024/03/Kouamo-AOS.jpg'
-  },
-  {
     name: 'Christelle Kouakou epse Yao',
     role: 'Directrice Administrative & Financière',
     image: '/assets/images/2024/03/Yao-AOS.jpg'
   },
-  {
-    name: 'Bini Kouame',
-    role: 'Directeur de Création',
-    image: '/assets/images/2024/03/Bini-Nazaire-AOS.jpg'
-  }
 ];

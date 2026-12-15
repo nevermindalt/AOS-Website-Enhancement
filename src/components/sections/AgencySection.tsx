@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { heroImages } from '../../data/site';
 import { Reveal } from '../ui/Reveal';
 import { Icon } from '../ui/Icon';
 import { cn } from '../../utils/cn';
@@ -19,10 +18,10 @@ const pillars = [
       'Révéler le potentiel de l’Afrique en mettant notre créativité et notre audace au service de la croissance de nos clients, avec une rigueur d’exécution internationale.'
   },
   {
-    id: 'approche',
-    label: 'Notre Approche',
+    id: 'devise',
+    label: 'Notre Devise',
     copy:
-      'Là où la créativité rencontre la stratégie : une fusion stratégique et créative percutante, centrée consommateur/client/utilisateur, couvrant média, hors-média et terrain.'
+      'Unleashing Africa’s Potential — là où la créativité rencontre la stratégie, centrée sur vos publics, couvrant média, hors-média et terrain.'
   }
 ];
 
@@ -31,93 +30,92 @@ export function AgencySection() {
   const active = pillars.find((pillar) => pillar.id === activePillar) ?? pillars[0];
 
   return (
-    <section id="agence" className="section section--light agency-section">
-      <div className="container agency-grid">
-        <Reveal className="agency-visuals">
-          <div className="agency-photo-main parallax-frame">
-            <img
-              src={heroImages.agencyMain}
-              alt="Collaboration stratégique chez AOS Africa"
-              data-parallax="0.08"
-              loading="lazy"
-            />
-          </div>
-          <div className="agency-photo-secondary parallax-frame" data-parallax="-0.09">
-            <img src={heroImages.agencySecondary} alt="Studio créatif AOS Africa" loading="lazy" />
-          </div>
-          <div className="agency-quote-badge" data-parallax="-0.05">
-            <div className="agency-quote-badge__icon" aria-hidden="true">
-              <Icon name="sparkles" size={22} />
+    <section id="agence" className="section agency-section">
+      <div className="container">
+        <div className="xsplit agency-xsplit">
+          <Reveal className="agency-copy">
+            <div className="sh">
+              <span className="eyebrow">Nos Valeurs — Donner du pouvoir aux marques</span>
+              <h2 className="section-title">
+                L’Engagement d’Excellence chez <em>AOS Africa</em>
+              </h2>
             </div>
-            <strong>Le client est roi… mais l’agence est conseil</strong>
-            <p>
-              Notre vrai métier, c’est de trouver les idées qui apportent des solutions concrètes à
-              nos clients.
+
+            <p className="lead-text">
+              Notre valeur repose sur notre engagement à offrir l’excellence dans chaque aspect de
+              notre travail, grâce à des solutions innovantes, des approches personnalisées et une
+              recherche incessante de la qualité.
             </p>
-          </div>
-        </Reveal>
+            <p className="body-text">
+              Nous maîtrisons tous les supports de communication pour créer un contact inédit et une
+              mise en scène créative dans chaque territoire d’expression pertinent.
+            </p>
 
-        <Reveal className="agency-copy" delay={100}>
-          <span className="eyebrow">À Propos — Donner du pouvoir aux marques</span>
-          <h2 className="section-title">
-            Faire le lien entre les clients du monde entier et une expertise fiable.
-          </h2>
-          <p className="lead-text">
-            Nous maîtrisons tous les supports de communication et répondons à l’ensemble des
-            problématiques : notoriété, fidélisation, acquisition, trade marketing et communautés.
-          </p>
-          <p className="body-text">
-            La force d’AOS Africa réside dans sa capacité à créer un contact inédit et une mise en
-            scène créative dans un territoire d’expression pertinent : lieux de vie, d’achat, de
-            consommation, de loisirs et de travail.
-          </p>
-
-          <div className="pillar-tabs" role="tablist" aria-label="Valeurs d’AOS Africa">
-            {pillars.map((pillar) => (
-              <button
-                key={pillar.id}
-                className={cn('pillar-tab', activePillar === pillar.id && 'active')}
-                role="tab"
-                type="button"
-                aria-selected={activePillar === pillar.id}
-                onClick={() => setActivePillar(pillar.id)}
-              >
-                {pillar.label}
-              </button>
-            ))}
-          </div>
-          <div className="pillar-panels">
-            <div className="pillar-panel active" key={active.id}>
-              <p>{active.copy}</p>
+            <div className="pillar-tabs" role="tablist" aria-label="Valeurs d’AOS Africa">
+              {pillars.map((pillar) => (
+                <button
+                  key={pillar.id}
+                  className={cn('pillar-tab', activePillar === pillar.id && 'active')}
+                  role="tab"
+                  type="button"
+                  aria-selected={activePillar === pillar.id}
+                  onClick={() => setActivePillar(pillar.id)}
+                >
+                  {pillar.label}
+                </button>
+              ))}
             </div>
-          </div>
-
-          <div className="why-cards">
-            <div className="why-card">
-              <div className="why-card__icon" aria-hidden="true">
-                <Icon name="star" size={20} />
+            <div className="pillar-panels">
+              <div className="pillar-panel active" key={active.id}>
+                <p>{active.copy}</p>
               </div>
-              <div>
-                <h3>Excellence Créative</h3>
+            </div>
+
+            <div className="why-cards">
+              <div className="why-card">
+                <div className="why-card__icon" aria-hidden="true">
+                  <Icon name="star" size={20} />
+                </div>
+                <div>
+                  <h3>Excellence Créative</h3>
+                  <p>
+                    Des solutions visuelles et conceptuelles qui captivent, inspirent et
+                    différencient durablement.
+                  </p>
+                </div>
+              </div>
+              <div className="why-card">
+                <div className="why-card__icon" aria-hidden="true">
+                  <Icon name="check" size={20} />
+                </div>
+                <div>
+                  <h3>Engagement &amp; Rigueur</h3>
+                  <p>
+                    Chaque projet est piloté avec un dévouement inébranlable pour dépasser vos
+                    attentes.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal delay={100}>
+            <figure className="rimg">
+              <img
+                src="/test-8/img/equipe.jpg"
+                alt="Équipe AOS Africa au travail"
+                loading="lazy"
+              />
+              <figcaption>
+                <h3>Là où la Créativité Rencontre la Stratégie</h3>
                 <p>
-                  Des solutions visuelles et conceptuelles qui captivent, inspirent et différencient
-                  durablement.
+                  Chez AOS Africa, nous avons créé un espace où la créativité se fond harmonieusement
+                  avec la stratégie.
                 </p>
-              </div>
-            </div>
-            <div className="why-card">
-              <div className="why-card__icon" aria-hidden="true">
-                <Icon name="check" size={20} />
-              </div>
-              <div>
-                <h3>Engagement &amp; Rigueur</h3>
-                <p>
-                  Chaque projet est piloté avec un dévouement inébranlable pour dépasser vos attentes.
-                </p>
-              </div>
-            </div>
-          </div>
-        </Reveal>
+              </figcaption>
+            </figure>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

@@ -1,0 +1,141 @@
+@use '../../styles/variables' as *;
+
+.services-orbit {
+  position: relative;
+  height: 580px;
+  margin-top: 24px;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+  cursor: grab;
+  touch-action: pan-y;
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  &__card {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 260px;
+    height: 180px;
+    margin: -90px 0 0 -130px;
+    display: flex;
+    flex-direction: column;
+    padding: 22px;
+    border: 1px solid rgba(60, 29, 11, 0.11);
+    border-radius: 18px;
+    background: var(--color-bg-elevated);
+    box-shadow: 0 18px 44px rgba(60, 29, 11, 0.12);
+    transform: translate3d(var(--orbit-x), 0, var(--orbit-z)) rotateY(var(--orbit-rotate));
+    transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.6s ease;
+    backface-visibility: hidden;
+  }
+
+  &__number {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    color: rgba(60, 29, 11, 0.14);
+    font-size: 1.8rem;
+    font-weight: 700;
+  }
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--color-gold-soft);
+    color: var(--color-accent);
+  }
+
+  h3 {
+    margin: 16px 44px 6px 0;
+    color: var(--color-heading);
+    font-size: 1rem;
+    line-height: 1.25;
+  }
+
+  p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.76rem;
+    line-height: 1.45;
+  }
+
+  &__arrow {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #f77a0b;
+    color: #fff;
+  }
+
+  &.is-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    height: auto;
+    min-height: 580px;
+    perspective: none;
+
+    .services-orbit__card {
+      position: relative;
+      left: auto;
+      top: auto;
+      width: auto;
+      height: 180px;
+      margin: 0;
+      transform: none;
+    }
+  }
+}
+
+[data-theme='dark'] .services-orbit__card {
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+@media (max-width: 899px) {
+  .services-orbit {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    height: auto;
+    min-height: 0;
+    perspective: none;
+
+    &__card {
+      position: relative;
+      left: auto;
+      top: auto;
+      width: auto;
+      height: 180px;
+      margin: 0;
+      transform: none;
+    }
+  }
+}
+
+@media (max-width: 560px) {
+  .services-orbit {
+    grid-template-columns: 1fr;
+
+    &__card {
+      height: auto;
+      min-height: 180px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services-orbit__card {
+    transition: none;
+  }
+}

@@ -1,5 +1,6 @@
 import { LogoMarquee } from '../ui/LogoMarquee';
-import { SectionHeader } from '../ui/SectionHeader';
+import { Reveal } from '../ui/Reveal';
+import { cn } from '../../utils/cn';
 import './ClientsSection.scss';
 
 interface ClientsSectionProps {
@@ -7,20 +8,30 @@ interface ClientsSectionProps {
   title?: string;
   subtitle?: string;
   compact?: boolean;
+  /** Removes the panel background and border (used on the portfolio page). */
+  plain?: boolean;
 }
 
 export function ClientsSection({
   eyebrow = 'Ils nous font confiance',
-  title = 'Plus de 150 marques et organisations de renommée',
+  title = 'Plus de 150 marques et organisations de renommée nous font confiance',
   subtitle = 'Des institutions publiques aux marques internationales, nous construisons des partenariats durables fondés sur la confiance et les résultats.',
-  compact = false
+  compact = false,
+  plain = false
 }: ClientsSectionProps) {
   return (
-    <section className={compact ? 'clients-section clients-section--compact' : 'clients-section'}>
-      <div className="container">
-        <SectionHeader align="center" eyebrow={eyebrow} title={title} subtitle={subtitle} />
-      </div>
-      <LogoMarquee />
-    </section>
+    <div className={compact ? 'dk-brands dk-brands--compact' : 'dk-brands'}>
+      <section
+        className={cn('brands', 'clients-section', plain && 'brands--plain')}
+        aria-label="Marques partenaires"
+      >
+        <Reveal className="brands__header">
+          {eyebrow && <span className="eyebrow">{eyebrow}</span>}
+          <h2>{title}</h2>
+          {subtitle && !compact && <p>{subtitle}</p>}
+        </Reveal>
+        <LogoMarquee />
+      </section>
+    </div>
   );
 }

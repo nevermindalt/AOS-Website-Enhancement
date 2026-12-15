@@ -1,0 +1,239 @@
+.project-ring-section {
+  padding: clamp(48px, 6vw, 92px) clamp(18px, 4.5vw, 64px) clamp(36px, 5vw, 64px);
+  overflow: hidden;
+
+  .dk-box {
+    max-width: 1360px;
+    margin: 0 auto;
+  }
+
+  .dk-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px 48px;
+    flex-wrap: wrap;
+    margin-bottom: clamp(28px, 3.4vw, 48px);
+
+    .section-title {
+      margin: 0;
+    }
+  }
+
+  .dk-side {
+    max-width: 420px;
+
+    p {
+      margin: 0;
+      line-height: 1.7;
+    }
+  }
+
+  .dk-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+    color: var(--color-accent);
+    font-weight: 500;
+    font-size: 0.92rem;
+    min-height: 44px;
+
+    svg {
+      transition: transform 0.3s ease;
+    }
+
+    &:hover svg {
+      transform: translateX(5px);
+    }
+  }
+}
+
+.ring {
+  --R: 780px;
+  --s: 91px;
+  --H: 455px;
+  --k: 1;
+  position: relative;
+  height: calc(var(--H) * var(--k) + 120px);
+  margin-top: -6px;
+  perspective: 2200px;
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+
+  &.drag,
+  &.drag .sl {
+    cursor: grabbing;
+  }
+}
+
+.ring-spin {
+  will-change: transform;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: var(--H);
+  margin-top: calc(var(--H) / -2);
+  transform-style: preserve-3d;
+  transform: scale3d(var(--k), var(--k), var(--k)) translateZ(calc(var(--R) * -1)) rotateY(-20deg);
+}
+
+.rp {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  display: block;
+  outline: none;
+}
+
+.sl {
+  position: absolute;
+  left: calc(var(--s) / -2);
+  top: 0;
+  width: calc(var(--s) + 1px);
+  height: var(--H);
+  pointer-events: auto;
+  cursor: pointer;
+  background: var(--gimg) calc(var(--j) * var(--s) * -1) 0 / calc(var(--s) * 5) 100% no-repeat;
+  transform: rotateY(var(--a)) translateZ(var(--R));
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: box-shadow 0.45s ease;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.45s ease;
+    background: inherit;
+    background-image: var(--img);
+  }
+
+  &:first-child {
+    border-radius: 16px 0 0 16px;
+  }
+
+  &:last-child {
+    border-radius: 0 16px 16px 0;
+  }
+}
+
+.rp:hover .sl::before,
+.rp:focus-visible .sl::before {
+  opacity: 1;
+}
+
+.rp:hover .sl,
+.rp:focus-visible .sl {
+  box-shadow: 0 34px 30px -20px rgba(202, 134, 95, 0.7);
+}
+
+.rp:focus-visible .sl {
+  box-shadow: inset 0 0 0 3px var(--color-accent);
+}
+
+.ring-cap {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 18px 20px 0;
+  color: var(--color-heading);
+  text-align: center;
+  min-height: 30px;
+
+  b {
+    font-weight: 500;
+    font-size: clamp(16px, 1.6vw, 20px);
+  }
+
+  span {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    color: var(--color-accent);
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.rp-list {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  .ring {
+    --k: 0.72;
+  }
+}
+
+@media (max-width: 700px) {
+  .ring {
+    --k: 0.52;
+  }
+}
+
+@media (hover: none) {
+  .sl::before {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring {
+    display: none;
+  }
+
+  .rp-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+    list-style: none;
+    padding: 0 clamp(16px, 4vw, 56px);
+    max-width: 1300px;
+    margin: 0 auto;
+
+    a {
+      display: block;
+      color: var(--color-heading);
+    }
+
+    img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 16px;
+      filter: grayscale(1);
+      transition: filter 0.3s ease;
+    }
+
+    a:hover img {
+      filter: none;
+    }
+
+    span {
+      display: block;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+  }
+
+  .ring-cap {
+    display: none;
+  }
+}

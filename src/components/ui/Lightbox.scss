@@ -1,0 +1,118 @@
+html.lightbox-open {
+  overflow: hidden;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 64px;
+  align-items: center;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(9, 7, 5, 0.94);
+  backdrop-filter: blur(18px);
+  touch-action: pan-y;
+
+  &__figure {
+    min-width: 0;
+    margin: 0;
+    text-align: center;
+
+    img {
+      width: auto;
+      max-width: 100%;
+      max-height: calc(100vh - 100px);
+      margin: 0 auto;
+      border-radius: 8px;
+      object-fit: contain;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.48);
+      user-select: none;
+    }
+
+    figcaption {
+      margin-top: 12px;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+    }
+  }
+
+  &__close,
+  &__nav {
+    display: inline-grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+
+    &:hover {
+      background: #f77a0b;
+      border-color: #f77a0b;
+      transform: scale(1.06);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #f77a0b;
+      outline-offset: 3px;
+    }
+  }
+
+  &__close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+  }
+
+  &__nav {
+    justify-self: center;
+  }
+}
+
+.project-gallery__open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  cursor: zoom-in;
+
+  img {
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  &:hover img {
+    transform: scale(1.025);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+  }
+}
+
+@media (max-width: 620px) {
+  .lightbox {
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    gap: 6px;
+    padding: 12px;
+
+    &__close {
+      top: 12px;
+      right: 12px;
+    }
+
+    &__nav,
+    &__close {
+      width: 40px;
+      height: 40px;
+    }
+
+    &__figure img {
+      max-height: calc(100vh - 120px);
+    }
+  }
+}

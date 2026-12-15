@@ -1,0 +1,441 @@
+/* =========================================================
+   TEST-8 ADAPTATION — MOTIF LAYER, THEME HARMONY & SHARED POLISH
+   ========================================================= */
+
+:root {
+  --test8-brown: #3c1d0b;
+  --test8-brown-deep: #150c06;
+  --test8-orange: #f77a0b;
+  --test8-copper: #ca865f;
+  --test8-gold: #c3ac7e;
+  --test8-cream: #fdf6f1;
+  --test8-bg-rgb: 253, 246, 241;
+  --test8-text: #2a201b;
+  --test8-muted: #6f5f53;
+}
+
+[data-theme='dark'] {
+  --test8-bg-rgb: 21, 12, 6;
+  --test8-text: #efe6db;
+  --test8-muted: #c2b2a3;
+}
+
+/* Global motif background + B&W ::before layer across ALL pages */
+.app-shell .app-main {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--test8-cream);
+  color: var(--test8-text);
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+[data-theme='dark'] .app-shell .app-main {
+  background-color: var(--test8-brown-deep);
+}
+
+.app-shell .app-main::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image: url('/test-8/img/motif-light.png');
+  background-size: 780px auto;
+  background-repeat: repeat;
+  background-position: 0 0;
+  filter: grayscale(1) contrast(1.1);
+  opacity: 0.22;
+  pointer-events: none;
+  transition: opacity 0.35s ease, filter 0.35s ease;
+}
+
+[data-theme='dark'] .app-shell .app-main::before {
+  background-image: url('/test-8/img/motif-dark.png');
+  filter: grayscale(1) brightness(1.85);
+  opacity: 0.16;
+}
+
+.app-main > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Transparent content sections so the motif ::before layer shines through on every page */
+.app-main .section,
+.app-main .section--light,
+.app-main .section--surface,
+.app-main .projects-listing,
+.app-main .blog-listing,
+.app-main .project-detail,
+.app-main .project-detail__body,
+.app-main .project-related,
+.app-main .blog-post,
+.app-main .contact-location,
+.app-main .contact-section--page,
+.app-main .testimonials-section,
+.app-main .services-page-intro,
+.app-main .services-page-list,
+.app-main .team-page-intro,
+.app-main .team-page-quote,
+.app-main .faq-section {
+  background: transparent;
+}
+
+/* Dark signature sections stay rich espresso with subtle B&W motif texture */
+.app-main .section--espresso,
+.app-main .impact-band,
+.app-main .poles-section,
+.app-main .team-awards-section {
+  position: relative;
+  background:
+    radial-gradient(700px 520px at 88% 8%, rgba(202, 134, 95, 0.14), transparent 65%),
+    var(--test8-brown-deep);
+  color: #efe6db;
+}
+
+.app-main .section--espresso::before,
+.app-main .poles-section::before,
+.app-main .team-awards-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url('/test-8/img/motif-dark.png');
+  background-size: 780px auto;
+  background-repeat: repeat;
+  filter: grayscale(1) brightness(1.85);
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.app-main .section--espresso > *,
+.app-main .poles-section > *,
+.app-main .team-awards-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Typography & Eyebrows */
+.app-main .section-title,
+.app-main h1,
+.app-main h2,
+.app-main h3 {
+  letter-spacing: -0.015em;
+}
+
+.app-main .section-title {
+  font-size: clamp(1.75rem, 3.1vw, 3.1rem);
+  line-height: 1.12;
+}
+
+.app-main .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.app-main .eyebrow::before {
+  content: '';
+  width: 34px;
+  height: 2px;
+  background: var(--test8-copper);
+}
+
+.app-main .text-accent,
+.app-main em {
+  color: var(--test8-copper);
+  font-style: italic;
+}
+
+.app-main .section--espresso p,
+.app-main .section--espresso .section-subtitle,
+.app-main .impact-band p,
+.app-main .poles-section p,
+.app-main .team-awards-section p {
+  color: #c2b2a3;
+}
+
+.app-main .section--espresso h1,
+.app-main .section--espresso h2,
+.app-main .section--espresso h3,
+.app-main .impact-band h1,
+.app-main .impact-band h2,
+.app-main .impact-band h3,
+.app-main .poles-section h1,
+.app-main .poles-section h2,
+.app-main .poles-section h3,
+.app-main .team-awards-section h1,
+.app-main .team-awards-section h2,
+.app-main .team-awards-section h3 {
+  color: #ffffff;
+}
+
+/* Buttons & Pills */
+.app-main .btn,
+.app-main button[type='submit'],
+.app-main .filter-btn.active,
+.app-main .testimonial-dot.is-active {
+  border-radius: 999px;
+}
+
+/* Page Hero — full-viewport (matches the home hero) */
+.app-main .page-hero {
+  width: 100vw;
+  min-height: 100vh;
+  margin: 0;
+  border-radius: 0;
+  align-items: center;
+  background: var(--test8-brown-deep);
+  padding-top: calc(88px + clamp(24px, 4.6vw, 64px));
+  padding-bottom: clamp(24px, 4.6vw, 64px);
+}
+
+.app-main .page-hero::after {
+  display: none;
+}
+
+.app-main .page-hero__media {
+  inset: 0;
+}
+
+.app-main .page-hero__media img {
+  width: 68%;
+  margin-left: auto;
+  object-position: center;
+}
+
+.app-main .page-hero__overlay {
+  background: linear-gradient(
+    90deg,
+    #150b05 0%,
+    #150b05 30%,
+    rgba(21, 11, 5, 0.82) 46%,
+    rgba(21, 11, 5, 0) 78%
+  );
+}
+
+.app-main .page-hero__inner {
+  padding-inline: clamp(28px, 4.6vw, 72px);
+}
+
+.app-main .page-hero__title {
+  max-width: 12.5em;
+  font-size: clamp(2rem, 3.9vw, 3.5rem);
+  line-height: 1.1;
+  font-weight: 500;
+}
+
+.app-main .page-hero__subtitle {
+  max-width: 30em;
+  color: #c2b2a3;
+  font-size: clamp(15px, 1.35vw, 20px);
+  line-height: 1.55;
+}
+
+.app-main .page-hero__breadcrumb {
+  color: #cbbcae;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+}
+
+/* Elevated Theme-Aware Cards */
+.app-main .why-card,
+.app-main .pillar-panel,
+.app-main .strength-item,
+.app-main .process-step,
+.app-main .team-value-card,
+.app-main .tcard,
+.app-main .glass,
+.app-main .service-catalog__item,
+.app-main .services-page-stat,
+.app-main .contact-form-wrap,
+.app-main .contact-location__details,
+.app-main .project-facts,
+.app-main .project-side-card,
+.app-main .blog-side-card,
+.app-main .newsletter {
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 22px;
+  background: var(--color-bg-elevated);
+  box-shadow: var(--shadow-soft);
+}
+
+[data-theme='dark'] .app-main .why-card,
+[data-theme='dark'] .app-main .pillar-panel,
+[data-theme='dark'] .app-main .strength-item,
+[data-theme='dark'] .app-main .process-step,
+[data-theme='dark'] .app-main .team-value-card,
+[data-theme='dark'] .app-main .glass,
+[data-theme='dark'] .app-main .service-catalog__item,
+[data-theme='dark'] .app-main .services-page-stat,
+[data-theme='dark'] .app-main .contact-form-wrap,
+[data-theme='dark'] .app-main .contact-location__details,
+[data-theme='dark'] .app-main .project-facts,
+[data-theme='dark'] .app-main .project-side-card,
+[data-theme='dark'] .app-main .blog-side-card {
+  background: rgba(42, 22, 10, 0.88);
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+.app-main .service-card,
+.app-main .pole-card,
+.app-main .project-card,
+.app-main .blog-card,
+.app-main .award-item,
+.app-main .testimonial-shell,
+.app-main .kpi-card {
+  border-radius: 22px;
+}
+
+.app-main .service-card:hover,
+.app-main .pole-card:hover,
+.app-main .project-card:hover,
+.app-main .blog-card:hover,
+.app-main .service-catalog__item:hover,
+.app-main .team-value-card:hover {
+  transform: translateY(-6px);
+}
+
+/* Soft blur backdrop on unframed headings over motif (Test-8 readability polish) */
+.app-main .sh,
+.app-main .xsplit > div:not(.glass):not(.xmap) {
+  position: relative;
+  isolation: isolate;
+}
+
+.app-main .sh::before {
+  content: '';
+  position: absolute;
+  inset: -20px -28px;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 36px;
+  background: rgba(var(--test8-bg-rgb), 0.72);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent),
+    linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent),
+    linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
+  mask-composite: intersect;
+}
+
+.app-main .glass .sh::before,
+.app-main .page-hero .sh::before,
+.app-main .dk-cta .sh::before {
+  display: none;
+}
+
+/* FAQ Cards */
+.app-main .faq-item,
+.app-main .faq-list details {
+  border-radius: 18px;
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-subtle);
+}
+
+/* Filter Bar */
+.app-main .filter-bar {
+  border: 0;
+  background: transparent;
+}
+
+.app-main .filter-btn {
+  min-height: 42px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-elevated);
+  color: var(--color-heading);
+}
+
+.app-main .filter-btn.active {
+  background: var(--test8-orange);
+  border-color: var(--test8-orange);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(247, 122, 11, 0.22);
+}
+
+/* Team Photos */
+.app-main .team-card__photo {
+  border-radius: 18px;
+  aspect-ratio: 1;
+}
+
+/* Contact Map & Cards */
+.app-main .contact-card {
+  border: 0;
+  border-radius: 24px;
+  background: var(--color-bg-elevated);
+  box-shadow: var(--shadow-deep);
+}
+
+.app-main .contact-location__grid {
+  grid-template-columns: 1fr 1fr;
+}
+
+.app-main .contact-map {
+  min-height: 420px;
+  border-radius: 28px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+
+/* 404 */
+.app-main .not-found {
+  background:
+    radial-gradient(700px 520px at 85% 10%, rgba(202, 134, 95, 0.14), transparent 62%),
+    var(--test8-brown-deep);
+}
+
+.app-main .not-found h1,
+.app-main .not-found h2,
+.app-main .not-found h3,
+.app-main .not-found p,
+.app-main .not-found a {
+  color: #efe6db;
+}
+
+@media (max-width: 800px) {
+  .app-main .page-hero {
+    min-height: 100vh;
+    align-items: flex-end;
+    border-radius: 0;
+    padding-top: calc(76px + 24px);
+    padding-bottom: 56px;
+  }
+
+  .app-main .page-hero__media,
+  .app-main .page-hero__overlay {
+    border-radius: 0;
+  }
+
+  .app-main .page-hero__media img {
+    width: 100%;
+    height: 62%;
+  }
+
+  .app-main .page-hero__overlay {
+    background: linear-gradient(180deg, rgba(21, 11, 5, 0.1) 0%, rgba(21, 11, 5, 0.7) 40%, #150b05 70%);
+  }
+
+  .app-main .page-hero__inner {
+    padding-inline: 24px;
+  }
+
+  .app-main .page-hero__actions,
+  .app-main .page-hero__actions .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 620px) {
+  .app-main .page-hero {
+    width: 100vw;
+  }
+}

@@ -68,6 +68,11 @@
     border-block: 1px solid var(--color-border);
   }
 
+  &__language {
+    display: flex;
+    align-items: center;
+  }
+
   &__footer {
     display: flex;
     flex-direction: column;
