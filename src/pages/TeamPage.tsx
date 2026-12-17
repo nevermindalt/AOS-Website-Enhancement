@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { PageHero } from '../components/layout/PageHero';
 import { TeamAwardsSection } from '../components/sections/TeamAwardsSection';
 import { CtaBanner } from '../components/sections/CtaBanner';
@@ -5,6 +6,8 @@ import { Button } from '../components/ui/Button';
 import { Icon } from '../components/ui/Icon';
 import { Reveal } from '../components/ui/Reveal';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
+import { useScrollFrame } from '../hooks/useScrollFrame';
 import './TeamPage.scss';
 
 const values = [
@@ -25,7 +28,52 @@ const values = [
   }
 ];
 
+const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
+const smoothstep = (value: number) => value * value * (3 - 2 * value);
+
 export default function TeamPage() {
+  const valuesGridRef = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = usePrefersReducedMotion();
+
+  useScrollFrame(() => {
+    const grid = valuesGridRef.current;
+    if (!grid) return;
+
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>('.team-value-card'));
+    cards.forEach((card) => {
+      card.style.transform = '';
+      card.style.opacity = '';
+    });
+    if (!cards.length) return;
+
+    const vh = window.innerHeight;
+    const start = vh * 0.97;
+    const end = vh * 0.5;
+    const travel = Math.max(1, start - end);
+    const fromY = Math.min(190, vh * 0.25);
+    const stagger = 0.16;
+    const denom = Math.max(0.1, 1 - (cards.length - 1) * stagger);
+
+    cards.forEach((card, index) => {
+      const rect = card.getBoundingClientRect();
+      const raw = clamp01((start - rect.top) / travel);
+      const progress = clamp01((raw - index * stagger) / denom);
+      const eased = smoothstep(progress);
+      const y = (1 - eased) * fromY;
+
+      card.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
+      card.style.opacity = (0.14 + 0.86 * eased).toFixed(3);
+    });
+  }, !prefersReducedMotion);
+
+  useEffect(() => {
+    if (!prefersReducedMotion) return;
+    valuesGridRef.current?.querySelectorAll<HTMLElement>('.team-value-card').forEach((card) => {
+      card.style.removeProperty('transform');
+      card.style.removeProperty('opacity');
+    });
+  }, [prefersReducedMotion]);
+
   usePageMeta(
     'Équipe & Distinctions',
     'Rencontrez les dirigeants d’AOS Africa et découvrez les valeurs qui guident notre agence de communication intégrée à Abidjan.'
@@ -88,15 +136,17 @@ export default function TeamPage() {
             </p>
           </div>
 
-          <div className="team-values__grid">
-            {values.map((value, index) => (
-              <Reveal className="team-value-card" delay={index * 70} key={value.title}>
-                <span className="team-value-card__icon" aria-hidden="true">
-                  <Icon name={value.icon} size={22} />
-                </span>
-                <h3>{value.title}</h3>
+          <div className="team-values__grid" ref={valuesGridRef}>
+            {values.map((value) => (
+              <article className="team-value-card" key={value.title}>
+                <div className="team-value-card__head">
+                  <span className="team-value-card__icon" aria-hidden="true">
+                    <Icon name={value.icon} size={20} />
+                  </span>
+                  <h3>{value.title}</h3>
+                </div>
                 <p>{value.copy}</p>
-              </Reveal>
+              </article>
             ))}
           </div>
         </div>

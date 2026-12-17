@@ -17,7 +17,6 @@
   border-radius: $radius-lg;
   background: var(--gradient-espresso);
   color: rgba(255, 255, 255, 0.72);
-  box-shadow: var(--shadow-deep);
 
   &__mark {
     display: inline-flex;
@@ -63,31 +62,34 @@
   border: 1px solid var(--color-border);
   border-radius: $radius-md;
   background: var(--color-bg-elevated);
-  transition:
-    transform $transition-base,
-    border-color $transition-base,
-    box-shadow $transition-base;
+  will-change: transform, opacity;
+  transition: border-color $transition-base;
 
   &:hover {
-    transform: translateY(-4px);
     border-color: var(--color-border-strong);
-    box-shadow: var(--shadow-card);
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: $space-3;
   }
 
   &__icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 48px;
-    height: 48px;
-    margin-bottom: $space-4;
+    flex: none;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
     background: var(--color-gold-soft);
     color: var(--color-accent);
   }
 
   h3 {
-    margin-bottom: $space-2;
+    margin: 0;
     font-size: 1.12rem;
     color: var(--color-heading);
   }
@@ -104,5 +106,12 @@
   .team-page-intro__grid,
   .team-values__grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team-value-card {
+    transform: none !important;
+    opacity: 1 !important;
   }
 }

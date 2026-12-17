@@ -1,14 +1,23 @@
+import type { IconName } from '../../types';
 import { heroImages } from '../../data/site';
 import { Button } from '../ui/Button';
 import { Counter } from '../ui/Counter';
+import { Icon } from '../ui/Icon';
 import { Reveal } from '../ui/Reveal';
 import './ImpactBand.scss';
 
-const kpis = [
-  { target: 700, label: 'Projets Réalisés', prefix: '+' },
-  { target: 150, label: 'Clients Heureux', prefix: '+' },
-  { target: 75, label: 'Experts & Talents', prefix: '+' },
-  { target: 4.9, label: 'Évaluations Clients', decimals: 1, suffix: '/5' }
+const kpis: Array<{
+  target: number;
+  label: string;
+  prefix?: string;
+  decimals?: number;
+  suffix?: string;
+  icon: IconName;
+}> = [
+  { target: 700, label: 'Projets Réalisés', prefix: '+', icon: 'layers' },
+  { target: 150, label: 'Clients Heureux', prefix: '+', icon: 'users' },
+  { target: 75, label: 'Experts & Talents', prefix: '+', icon: 'award' },
+  { target: 4.9, label: 'Évaluations Clients', decimals: 1, suffix: '/5', icon: 'star' }
 ];
 
 export function ImpactBand() {
@@ -40,7 +49,12 @@ export function ImpactBand() {
                 <Counter target={kpi.target} decimals={kpi.decimals ?? 0} />
                 {kpi.suffix && <span className="kpi-suffix">{kpi.suffix}</span>}
               </div>
-              <div className="kpi-card__label">{kpi.label}</div>
+              <div className="kpi-card__label">
+                <span className="kpi-card__icon" aria-hidden="true">
+                  <Icon name={kpi.icon} size={16} />
+                </span>
+                {kpi.label}
+              </div>
             </div>
           ))}
         </Reveal>

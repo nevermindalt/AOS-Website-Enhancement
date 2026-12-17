@@ -89,18 +89,15 @@
   background: var(--color-bg-elevated);
   border: 1px solid var(--color-border);
   border-radius: $radius-md;
-  box-shadow: var(--shadow-soft);
 }
 
 @mixin hover-lift($lift: -6px) {
   transition:
     transform $transition-base,
-    box-shadow $transition-base,
     border-color $transition-base;
 
   &:hover {
     transform: translateY($lift);
-    box-shadow: var(--shadow-deep);
   }
 }
 

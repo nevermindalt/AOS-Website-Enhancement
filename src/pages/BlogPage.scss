@@ -41,12 +41,10 @@
     overflow: hidden;
     transition:
       border-color $transition-base,
-      box-shadow $transition-base,
       transform $transition-base;
 
     &:hover {
       border-color: var(--color-border-strong);
-      box-shadow: var(--shadow-card);
       transform: translateY(-4px);
 
       .blog-featured__media img {
@@ -141,13 +139,11 @@
     overflow: hidden;
     transition:
       transform $transition-base,
-      border-color $transition-base,
-      box-shadow $transition-base;
+      border-color $transition-base;
 
     &:hover {
       transform: translateY(-5px);
       border-color: var(--color-border-strong);
-      box-shadow: var(--shadow-card);
 
       .blog-card__media img {
         transform: scale(1.05);

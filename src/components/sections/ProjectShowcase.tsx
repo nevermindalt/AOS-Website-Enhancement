@@ -7,7 +7,7 @@ import './ProjectShowcase.scss';
 
 interface ProjectShowcaseProps {
   /** The project grid the dots morph into (below the map). */
-  gridRef: RefObject<HTMLDivElement | null>;
+  gridRef: RefObject<HTMLElement | null>;
 }
 
 export function ProjectShowcase({ gridRef }: ProjectShowcaseProps) {

@@ -19,20 +19,20 @@
 .services-page-stats {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
-  border: 1px solid var(--color-border);
-  border-radius: $radius-md;
-  background: var(--color-border);
-  overflow: hidden;
+  gap: $space-6 $space-5;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
 }
 
 .services-page-stat {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
-  min-height: 138px;
-  padding: $space-5;
-  background: var(--color-bg-elevated);
+  min-height: 0;
+  padding: 0;
+  background: transparent;
 
   strong {
     font-family: $font-display;
@@ -43,10 +43,19 @@
     color: var(--color-accent);
   }
 
-  span {
+  &__label {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 0.45rem;
     color: var(--color-text-muted);
     font-size: 0.72rem;
     line-height: 1.55;
+
+    svg {
+      flex: none;
+      margin-top: 0.15rem;
+      color: var(--color-gold);
+    }
   }
 }
 
@@ -73,15 +82,14 @@
   overflow: hidden;
   transition:
     transform $transition-base,
-    border-color $transition-base,
-    box-shadow $transition-base;
+    border-color $transition-base;
 
   &::after {
     content: '';
     position: absolute;
     inset: auto 0 0;
     height: 2px;
-    background: var(--gradient-gold);
+    background: var(--color-gold);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform $transition-slow;
@@ -90,7 +98,6 @@
   &:hover {
     transform: translateY(-5px);
     border-color: var(--color-border-strong);
-    box-shadow: var(--shadow-card);
 
     &::after {
       transform: scaleX(1);

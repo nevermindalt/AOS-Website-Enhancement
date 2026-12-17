@@ -43,7 +43,7 @@
   background-repeat: repeat;
   background-position: 0 0;
   filter: grayscale(1) contrast(1.1);
-  opacity: 0.22;
+  opacity: 0.07;
   pointer-events: none;
   transition: opacity 0.35s ease, filter 0.35s ease;
 }
@@ -75,7 +75,6 @@
 .app-main .services-page-intro,
 .app-main .services-page-list,
 .app-main .team-page-intro,
-.app-main .team-page-quote,
 .app-main .faq-section {
   background: transparent;
 }
@@ -207,16 +206,6 @@
   object-position: center;
 }
 
-.app-main .page-hero__overlay {
-  background: linear-gradient(
-    90deg,
-    #150b05 0%,
-    #150b05 30%,
-    rgba(21, 11, 5, 0.82) 46%,
-    rgba(21, 11, 5, 0) 78%
-  );
-}
-
 .app-main .page-hero__inner {
   padding-inline: clamp(28px, 4.6vw, 72px);
 }
@@ -251,7 +240,6 @@
 .app-main .tcard,
 .app-main .glass,
 .app-main .service-catalog__item,
-.app-main .services-page-stat,
 .app-main .contact-form-wrap,
 .app-main .contact-location__details,
 .app-main .project-facts,
@@ -261,7 +249,7 @@
   border: 1px solid var(--color-border-subtle);
   border-radius: 22px;
   background: var(--color-bg-elevated);
-  box-shadow: var(--shadow-soft);
+  box-shadow: none;
 }
 
 [data-theme='dark'] .app-main .why-card,
@@ -271,7 +259,6 @@
 [data-theme='dark'] .app-main .team-value-card,
 [data-theme='dark'] .app-main .glass,
 [data-theme='dark'] .app-main .service-catalog__item,
-[data-theme='dark'] .app-main .services-page-stat,
 [data-theme='dark'] .app-main .contact-form-wrap,
 [data-theme='dark'] .app-main .contact-location__details,
 [data-theme='dark'] .app-main .project-facts,
@@ -286,17 +273,13 @@
 .app-main .project-card,
 .app-main .blog-card,
 .app-main .award-item,
-.app-main .testimonial-shell,
-.app-main .kpi-card {
+.app-main .testimonial-shell {
   border-radius: 22px;
 }
 
-.app-main .service-card:hover,
-.app-main .pole-card:hover,
 .app-main .project-card:hover,
 .app-main .blog-card:hover,
-.app-main .service-catalog__item:hover,
-.app-main .team-value-card:hover {
+.app-main .service-catalog__item:hover {
   transform: translateY(-6px);
 }
 
@@ -372,7 +355,7 @@
   border: 0;
   border-radius: 24px;
   background: var(--color-bg-elevated);
-  box-shadow: var(--shadow-deep);
+  box-shadow: none;
 }
 
 .app-main .contact-location__grid {
@@ -410,18 +393,13 @@
     padding-bottom: 56px;
   }
 
-  .app-main .page-hero__media,
-  .app-main .page-hero__overlay {
+  .app-main .page-hero__media {
     border-radius: 0;
   }
 
   .app-main .page-hero__media img {
     width: 100%;
     height: 62%;
-  }
-
-  .app-main .page-hero__overlay {
-    background: linear-gradient(180deg, rgba(21, 11, 5, 0.1) 0%, rgba(21, 11, 5, 0.7) 40%, #150b05 70%);
   }
 
   .app-main .page-hero__inner {

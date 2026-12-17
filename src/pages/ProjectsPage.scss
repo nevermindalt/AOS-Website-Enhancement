@@ -3,6 +3,8 @@
 
 /* Portfolio header card that sits above the Africa map. */
 .projects-intro {
+  position: relative;
+  z-index: 2;
   padding: clamp(40px, 5vw, 72px) 0 0;
 }
 
@@ -49,6 +51,14 @@
 
   &__count {
     font-size: 0.82rem;
+    color: var(--color-text-muted);
+  }
+
+  &__text {
+    margin: 0;
+    max-width: 58ch;
+    font-size: 0.88rem;
+    line-height: 1.6;
     color: var(--color-text-muted);
   }
 }
@@ -98,31 +108,5 @@
     min-height: 0;
     padding: 22px 18px;
     border-radius: 22px;
-  }
-}
-
-.projects-listing {
-  overflow: visible;
-}
-
-.projects-page-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: $space-5;
-  /* The dots morph into the cards: scroll choreography fades them in as the
-     dots land (defaults to visible for reduced-motion / low-end paths). */
-  opacity: var(--grid-cv, 1);
-
-  > .reveal {
-    min-width: 0;
-    height: 100%;
-  }
-
-  @include respond(lg) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  @include respond(sm) {
-    grid-template-columns: 1fr;
   }
 }

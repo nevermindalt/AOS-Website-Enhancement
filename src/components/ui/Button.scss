@@ -79,12 +79,12 @@
 }
 
 .btn--gold {
-  background: var(--gradient-gold);
+  background: var(--color-gold);
   color: #1b1008;
   box-shadow: 0 10px 26px rgba(195, 172, 126, 0.22);
 
   &:hover {
-    filter: brightness(1.06);
+    background: var(--color-copper);
     box-shadow: 0 16px 36px rgba(195, 172, 126, 0.32);
   }
 }

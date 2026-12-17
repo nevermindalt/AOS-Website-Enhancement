@@ -102,7 +102,6 @@
     border-radius: $radius-md;
     overflow: hidden;
     background: var(--color-surface);
-    box-shadow: var(--shadow-soft);
 
     img {
       width: 100%;
@@ -127,7 +126,6 @@
   background:
     radial-gradient(circle at 100% 0%, var(--color-gold-soft), transparent 48%),
     var(--color-bg-elevated);
-  box-shadow: var(--shadow-soft);
 
   .eyebrow {
     font-size: 0.62rem;

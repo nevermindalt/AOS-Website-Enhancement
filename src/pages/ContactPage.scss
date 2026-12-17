@@ -43,7 +43,6 @@
     linear-gradient(135deg, rgba(195, 172, 126, 0.14), transparent 52%),
     var(--color-bg-elevated);
   overflow: hidden;
-  box-shadow: var(--shadow-soft);
 
   &__grid {
     position: absolute;
@@ -120,7 +119,6 @@
     border: 1px solid var(--color-border);
     border-radius: $radius-sm;
     background: var(--color-bg);
-    box-shadow: var(--shadow-card);
     transform: translateX(-50%);
 
     strong {

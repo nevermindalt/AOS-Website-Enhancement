@@ -1,6 +1,10 @@
 @use '../../styles/variables' as *;
 @use '../../styles/mixins' as *;
 
+.services-section {
+  overflow: hidden;
+}
+
 .services-layout {
   display: grid;
   grid-template-columns: 0.86fr 1.34fr;
@@ -22,7 +26,6 @@
   margin-block: $space-6;
   border: 1px solid var(--color-border);
   border-radius: $radius-md;
-  box-shadow: var(--shadow-soft);
 
   img {
     width: 100%;
@@ -36,6 +39,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: $space-4;
+  min-width: 0;
 }
 
 .service-card {
@@ -48,34 +52,6 @@
   border-radius: $radius-md;
   background: var(--color-bg-elevated);
   overflow: hidden;
-  transition:
-    transform $transition-base,
-    box-shadow $transition-base,
-    border-color $transition-base,
-    background-color $transition-base;
-
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0 auto auto 0;
-    width: 100%;
-    height: 2px;
-    background: var(--gradient-gold);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform $transition-slow;
-  }
-
-  &:hover {
-    transform: translateY(-5px);
-    border-color: var(--color-border-strong);
-    box-shadow: var(--shadow-card);
-    background: var(--color-bg);
-
-    &::before {
-      transform: scaleX(1);
-    }
-  }
 
   &__num {
     position: absolute;
@@ -90,11 +66,6 @@
     transition: color $transition-base;
   }
 
-  &:hover &__num {
-    color: var(--color-gold);
-    opacity: 0.35;
-  }
-
   &__icon {
     display: inline-flex;
     align-items: center;
@@ -107,11 +78,6 @@
     transition: background-color $transition-base, color $transition-base;
   }
 
-  &:hover &__icon {
-    background: var(--color-accent);
-    color: var(--color-white);
-  }
-
   &__body {
     h3 {
       margin-bottom: 0.5rem;
@@ -120,6 +86,7 @@
       font-weight: 600;
       letter-spacing: -0.01em;
       color: var(--color-heading);
+      transition: color $transition-base;
     }
 
     p {
@@ -130,6 +97,20 @@
     }
   }
 
+  &:hover &__icon {
+    background: var(--color-accent);
+    color: var(--color-white);
+  }
+
+  &:hover &__num {
+    color: var(--color-gold);
+    opacity: 0.35;
+  }
+
+  &:hover &__body h3 {
+    color: var(--color-accent);
+  }
+
   &--wide {
     grid-column: span 2;
     flex-direction: row;
@@ -138,6 +119,13 @@
     .service-card__body {
       padding-top: 0.15rem;
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-card {
+    transform: none !important;
+    opacity: 1 !important;
   }
 }
 

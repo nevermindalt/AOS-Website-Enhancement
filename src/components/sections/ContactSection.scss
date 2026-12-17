@@ -17,7 +17,6 @@
   border: 1px solid var(--color-border);
   border-radius: $radius-lg;
   background: var(--color-bg-elevated);
-  box-shadow: var(--shadow-soft);
   overflow: hidden;
 }
 
@@ -168,9 +167,11 @@
   flex-direction: column;
   gap: $space-5;
 
-  > .btn {
+  > .btn,
+  > .btn:hover {
     align-self: flex-start;
     margin-top: $space-2;
+    box-shadow: none;
   }
 }
 

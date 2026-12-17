@@ -8,13 +8,15 @@ import { Button } from '../components/ui/Button';
 import { heroImages } from '../data/site';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { ServicesOrbit } from '../components/sections/ServicesOrbit';
+import { Icon } from '../components/ui/Icon';
+import type { IconName } from '../types';
 import './ServicesPage.scss';
 
-const serviceStats = [
-  { value: '09', label: 'expertises complémentaires' },
-  { value: '360°', label: 'de la stratégie au terrain' },
-  { value: '15+', label: 'années d’expérience' },
-  { value: '700+', label: 'projets réalisés' }
+const serviceStats: Array<{ value: string; label: string; icon: IconName }> = [
+  { value: '09', label: 'expertises complémentaires', icon: 'layers' },
+  { value: '360°', label: 'de la stratégie au terrain', icon: 'target' },
+  { value: '15+', label: 'années d’expérience', icon: 'clock' },
+  { value: '700+', label: 'projets réalisés', icon: 'award' }
 ];
 
 export default function ServicesPage() {
@@ -68,7 +70,10 @@ export default function ServicesPage() {
             {serviceStats.map((stat) => (
               <div className="services-page-stat" key={stat.label}>
                 <strong>{stat.value}</strong>
-                <span>{stat.label}</span>
+                <span className="services-page-stat__label">
+                  <Icon name={stat.icon} size={16} />
+                  {stat.label}
+                </span>
               </div>
             ))}
           </Reveal>

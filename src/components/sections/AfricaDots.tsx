@@ -10,7 +10,7 @@ import { AFRICA_ASPECT, AFRICA_BOUNDS, insideAfrica } from './africaGeometry';
  *
  * The map itself is pinned by CSS (sticky), the canvas is fixed, and both
  * the map origin and the card targets are read from their live rectangles on
- * every frame, so the dots stay glued to them in both scroll directions.
+ * every frame, so the squares stay glued to them in both scroll directions.
  */
 
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
@@ -286,10 +286,16 @@ export function AfricaDots({ mapZoneRef, stageRef, gridRef }: AfricaDotsProps) {
 
       const cardBoxes = cardEls.map((el) => {
         const rect = el.getBoundingClientRect();
-        return { top: rect.top, width: rect.width, height: rect.height };
+        const step = el.closest<HTMLElement>('.project-step');
+        // Use the untransformed grid-item offset to identify the first row
+        // even while the staircase scroll transforms are active.
+        const layoutTop = step ? step.offsetTop : rect.top;
+        return { top: rect.top, layoutTop, width: rect.width, height: rect.height };
       });
-      const firstRowTop = Math.min(...cardBoxes.map((box) => box.top));
-      const targetBoxes = cardBoxes.filter((box) => box.top - firstRowTop < 8 && box.width > 0);
+      const firstRowTop = Math.min(...cardBoxes.map((box) => box.layoutTop));
+      const targetBoxes = cardBoxes.filter(
+        (box) => Math.abs(box.layoutTop - firstRowTop) < 8 && box.width > 0
+      );
       if (!targetBoxes.length) return;
 
       const targetCards = targetBoxes.length;
@@ -390,6 +396,12 @@ export function AfricaDots({ mapZoneRef, stageRef, gridRef }: AfricaDotsProps) {
     const resizeObserver = new ResizeObserver(scheduleBuild);
     resizeObserver.observe(stage);
     resizeObserver.observe(grid);
+
+    // Filter changes swap the project cards inside the grid; rebuild the
+    // morph targets so the dots always land on the current first row.
+    const gridObserver = new MutationObserver(scheduleBuild);
+    gridObserver.observe(grid, { childList: true, subtree: true });
+
     themeObserver.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ['data-theme', 'class']
@@ -408,6 +420,7 @@ export function AfricaDots({ mapZoneRef, stageRef, gridRef }: AfricaDotsProps) {
       if (raf) window.cancelAnimationFrame(raf);
       if (rebuildRaf) window.cancelAnimationFrame(rebuildRaf);
       resizeObserver.disconnect();
+      gridObserver.disconnect();
       themeObserver.disconnect();
       grid.removeAttribute('inert');
       grid.style.removeProperty('--grid-cv');

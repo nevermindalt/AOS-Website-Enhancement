@@ -39,31 +39,6 @@
     }
   }
 
-  &__overlay {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    background: var(--gradient-hero);
-  }
-
-  /* Progressive fade of the whole hero image into the site background. */
-  &__fade {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 0;
-    height: 30%;
-    pointer-events: none;
-    background: linear-gradient(
-      180deg,
-      rgba(var(--test8-bg-rgb), 0) 0%,
-      rgba(var(--test8-bg-rgb), 0.25) 45%,
-      rgba(var(--test8-bg-rgb), 0.68) 75%,
-      rgb(var(--test8-bg-rgb)) 100%
-    );
-  }
-
   &--image {
     color: var(--color-white);
 

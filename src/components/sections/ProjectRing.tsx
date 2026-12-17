@@ -25,8 +25,6 @@ export function ProjectRing() {
   const ringProjects = projects.slice(0, 9);
   const stageRef = useRef<HTMLDivElement>(null);
   const spinRef = useRef<HTMLDivElement>(null);
-  const [caption, setCaption] = useState('Survolez un projet');
-  const [captionActive, setCaptionActive] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const prefersReducedMotion = usePrefersReducedMotion();
 
@@ -84,13 +82,25 @@ export function ProjectRing() {
         const pxToDeg = 57.3 / (getNum(stage, '--R') * getNum(stage, '--k'));
         const d = dx * pxToDeg;
         ang -= d;
-        vel = -d / 16;
+        vel = -d / 220;
       }
     };
     const onPointerUp = () => {
       if (!drag) return;
       drag = false;
       setIsDragging(false);
+      leaveAt = performance.now();
+    };
+    const onWheel = (e: WheelEvent) => {
+      const absX = Math.abs(e.deltaX);
+      const absY = Math.abs(e.deltaY);
+      if (absX <= absY || absX < 1) return;
+      e.preventDefault();
+      const factor = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1;
+      const pxToDeg = 57.3 / (getNum(stage, '--R') * getNum(stage, '--k'));
+      const d = e.deltaX * factor * pxToDeg * 0.7;
+      ang -= d;
+      vel = -d / 220;
       leaveAt = performance.now();
     };
     const onClickCapture = (e: MouseEvent) => {
@@ -107,6 +117,8 @@ export function ProjectRing() {
     stage.addEventListener('pointerdown', onPointerDown);
     window.addEventListener('pointermove', onPointerMove);
     window.addEventListener('pointerup', onPointerUp);
+    window.addEventListener('pointercancel', onPointerUp);
+    stage.addEventListener('wheel', onWheel, { passive: false });
     stage.addEventListener('click', onClickCapture, true);
 
     const speed = 360 / 70000;
@@ -141,19 +153,11 @@ export function ProjectRing() {
       stage.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('pointercancel', onPointerUp);
+      stage.removeEventListener('wheel', onWheel);
       stage.removeEventListener('click', onClickCapture, true);
     };
   }, [prefersReducedMotion]);
-
-  const handleSetCaption = (title: string) => {
-    setCaption(title);
-    setCaptionActive(true);
-  };
-
-  const handleResetCaption = () => {
-    setCaption('Survolez un projet');
-    setCaptionActive(false);
-  };
 
   return (
     <section id="realisations" className="dk-sec dk-work project-ring-section" aria-label="Réalisations en rotation 3D">
@@ -178,12 +182,13 @@ export function ProjectRing() {
         </div>
       </div>
 
-      <div
-        ref={stageRef}
-        className={`ring${isDragging ? ' drag' : ''}`}
-        style={{ '--n': 54 } as CSSProperties}
-      >
-        <div ref={spinRef} className="ring-spin">
+      <div className="ring-stage">
+        <div
+          ref={stageRef}
+          className={`ring${isDragging ? ' drag' : ''}`}
+          style={{ '--n': 54 } as CSSProperties}
+        >
+          <div ref={spinRef} className="ring-spin">
           {ringProjects.map((project, index) => {
             const ringName = ringImages[project.id] ?? 'roch';
             return (
@@ -196,13 +201,10 @@ export function ProjectRing() {
                 style={
                   {
                     '--img': `url(/test-8/img/ring/${ringName}-p.jpg)`,
-                    '--gimg': `url(/test-8/img/ring/${ringName}-pg.jpg)`
+                    '--gimg': `url(/test-8/img/ring/${ringName}-pg.jpg)`,
+                    '--fa': `${(index * CARD_STEP_DEG + ((SLICES_PER_CARD - 1) * SLICE_STEP_DEG) / 2).toFixed(4)}deg`
                   } as CSSProperties
                 }
-                onPointerOver={() => handleSetCaption(project.title)}
-                onPointerOut={handleResetCaption}
-                onFocus={() => handleSetCaption(project.title)}
-                onBlur={handleResetCaption}
               >
                 {Array.from({ length: SLICES_PER_CARD }, (_, j) => (
                   <i
@@ -216,10 +218,15 @@ export function ProjectRing() {
                     }
                   />
                 ))}
+                <span className="rp-face" aria-hidden="true">
+                  <span className="rp-face__title">{project.title}</span>
+                </span>
               </Link>
             );
           })}
+          </div>
         </div>
+
       </div>
 
       <ul className="rp-list">
@@ -236,12 +243,6 @@ export function ProjectRing() {
         })}
       </ul>
 
-      <p className={`ring-cap${captionActive ? ' on' : ''}`} aria-live="polite">
-        <b>{caption}</b>
-        <span>
-          Voir le projet <Icon name="arrow-right" size={16} />
-        </span>
-      </p>
     </section>
   );
 }

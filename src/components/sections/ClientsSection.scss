@@ -52,7 +52,6 @@
   background:
     url('/test-8/img/motif-dark.png') 0 0 / 780px,
     linear-gradient(165deg, #3c1d0b, #2b1407);
-  box-shadow: 0 24px 50px -24px rgba(60, 29, 11, 0.48);
 
   .eyebrow {
     color: var(--color-gold);
@@ -72,7 +71,6 @@
   background:
     url('/test-8/img/motif-light.png') 0 0 / 780px,
     #f9f7f5;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
 
   .eyebrow {
     color: #a5603c;
@@ -87,5 +85,83 @@
 
   p {
     color: #6f5f53;
+  }
+}
+
+/* Plain variant (home + portfolio pages): no panel background or shadow,
+   text and logos follow the page theme directly. */
+.brands--plain {
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+[data-theme='light'] .brands.brands--plain {
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+
+  .eyebrow {
+    color: var(--color-accent);
+  }
+
+  h2 {
+    color: var(--color-heading);
+  }
+
+  p {
+    color: var(--color-text-muted);
+  }
+
+  .logo-marquee__item img {
+    filter: grayscale(1) brightness(0) opacity(0.62);
+
+    &.opq {
+      filter: grayscale(1) opacity(0.72);
+    }
+  }
+
+  .logo-marquee__item:hover img {
+    filter: grayscale(0) opacity(1);
+    background: none;
+    padding: 0;
+    border-radius: 0;
+    max-width: 72%;
+    max-height: 52%;
+    box-shadow: none;
+  }
+}
+
+[data-theme='dark'] .brands.brands--plain {
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+
+  .eyebrow {
+    color: var(--color-accent);
+  }
+
+  h2 {
+    background: none;
+    color: var(--color-heading);
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+  }
+
+  p {
+    color: var(--color-text-muted);
+  }
+
+  .logo-marquee__item img {
+    filter: grayscale(1) opacity(0.58);
+
+    &.opq {
+      filter: grayscale(1) opacity(0.58);
+    }
+  }
+
+  .logo-marquee__item:hover img {
+    filter: grayscale(0) opacity(1);
   }
 }

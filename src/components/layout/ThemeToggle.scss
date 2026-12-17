@@ -6,19 +6,17 @@
   align-items: center;
   gap: 0.55rem;
   padding: 0.35rem 0.55rem 0.35rem 0.35rem;
-  border: 1px solid var(--color-border);
+  border: 0;
   border-radius: $radius-pill;
+  background: transparent;
   color: var(--color-text-muted);
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.04em;
-  transition:
-    border-color $transition-base,
-    color $transition-base;
+  transition: color $transition-base;
 
   &:hover {
-    border-color: var(--color-gold);
-    color: var(--color-text);
+    color: var(--color-heading);
   }
 
   &:focus-visible {
@@ -44,7 +42,7 @@
     width: 18px;
     height: 18px;
     border-radius: 50%;
-    background: var(--gradient-gold);
+    background: var(--color-gold);
     color: #21140b;
     transition: transform $transition-base;
   }

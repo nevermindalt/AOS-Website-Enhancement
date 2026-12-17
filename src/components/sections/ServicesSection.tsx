@@ -1,12 +1,65 @@
+import { useEffect, useRef } from 'react';
 import { heroImages } from '../../data/site';
 import { services } from '../../data/services';
 import { cn } from '../../utils/cn';
+import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
+import { useScrollFrame } from '../../hooks/useScrollFrame';
 import { Button } from '../ui/Button';
 import { Icon } from '../ui/Icon';
 import { Reveal } from '../ui/Reveal';
 import './ServicesSection.scss';
 
+const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
+
 export function ServicesSection() {
+  const gridRef = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = usePrefersReducedMotion();
+
+  useScrollFrame(() => {
+    const grid = gridRef.current;
+    if (!grid) return;
+
+    const cards = grid.querySelectorAll<HTMLElement>('.service-card');
+    const isDesktop = window.matchMedia('(min-width: 900px)').matches;
+
+    if (!isDesktop) {
+      cards.forEach((card) => {
+        card.style.removeProperty('transform');
+        card.style.removeProperty('opacity');
+      });
+      return;
+    }
+
+    const vh = window.innerHeight;
+    const start = vh * 0.96;
+    const end = vh * 0.52;
+    const travel = Math.max(1, start - end);
+    const fromX = Math.min(240, window.innerWidth * 0.2);
+    const stagger = 0.16;
+
+    cards.forEach((card, index) => {
+      const rect = card.getBoundingClientRect();
+      const raw = clamp01((start - rect.top) / travel);
+      // Two cards per row enter left→right with a time gap between them;
+      // later rows follow naturally as each row reaches the viewport band.
+      const col = index % 2;
+      const progress = clamp01((raw - col * stagger) / (1 - stagger));
+      const eased = progress * progress * (3 - 2 * progress);
+      const x = (1 - eased) * fromX;
+
+      card.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
+      card.style.opacity = (0.14 + 0.86 * eased).toFixed(3);
+    });
+  }, !prefersReducedMotion);
+
+  useEffect(() => {
+    if (!prefersReducedMotion) return;
+    gridRef.current?.querySelectorAll<HTMLElement>('.service-card').forEach((card) => {
+      card.style.removeProperty('transform');
+      card.style.removeProperty('opacity');
+    });
+  }, [prefersReducedMotion]);
+
   return (
     <section id="metiers" className="section section--surface services-section">
       <div className="container services-layout">
@@ -31,12 +84,10 @@ export function ServicesSection() {
           </Button>
         </Reveal>
 
-        <div className="services-grid">
-          {services.map((service, index) => (
-            <Reveal
-              as="article"
+        <div className="services-grid" ref={gridRef}>
+          {services.map((service) => (
+            <article
               className={cn('service-card', service.wide && 'service-card--wide')}
-              delay={index * 55}
               key={service.id}
             >
               <span className="service-card__num">{service.number}</span>
@@ -47,7 +98,7 @@ export function ServicesSection() {
                 <h3>{service.title}</h3>
                 <p>{service.description}</p>
               </div>
-            </Reveal>
+            </article>
           ))}
         </div>
       </div>

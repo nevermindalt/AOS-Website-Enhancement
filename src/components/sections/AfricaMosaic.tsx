@@ -7,8 +7,8 @@ import { AFRICA_CLIP_PATH } from './africaGeometry';
  * The project-image mosaic that sits inside the Africa silhouette, reused
  * from the original Test-8 map (full-colour project crops clipped to the
  * continent). The tiles live on their original 100-unit grid, scaled to
- * cover the map stage, and the mosaic is masked by the dot grid so each
- * project crop is only visible inside a circular dot (no square tiles).
+ * cover the map stage, and the mosaic is masked by the small square grid so
+ * each project crop is only visible inside a square (no tile blocks or seams).
  */
 export function AfricaMosaic() {
   return (

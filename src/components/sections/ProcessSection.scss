@@ -17,6 +17,7 @@
   border: 1px solid var(--color-border);
   border-radius: $radius-md;
   background: var(--color-bg-elevated);
+  will-change: transform, opacity;
 
   &__number {
     display: block;
@@ -53,5 +54,12 @@
 @include respond(md) {
   .process-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .process-step {
+    transform: none !important;
+    opacity: 1 !important;
   }
 }

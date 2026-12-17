@@ -29,7 +29,7 @@ export default function HomePage() {
       <ServicesSection />
       <ProjectRing />
       <TeamAwardsSection />
-      <ClientsSection />
+      <ClientsSection plain />
       <TestimonialSlider />
       <CtaBanner />
       <FaqSection limit={6} />
