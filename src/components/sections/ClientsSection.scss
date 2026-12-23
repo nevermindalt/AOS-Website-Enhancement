@@ -6,6 +6,10 @@
   &--compact {
     padding-block: clamp(16px, 2vw, 28px);
   }
+
+  &--home {
+    padding-bottom: clamp(8px, 1vw, 14px);
+  }
 }
 
 .brands {
@@ -15,7 +19,24 @@
   max-width: 1360px;
   padding: clamp(44px, 5vw, 72px) 0;
   overflow: hidden;
+  isolation: isolate;
   transition: background-color 0.35s ease, color 0.35s ease;
+
+  &:not(.brands--plain)::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-repeat: repeat;
+    background-size: 780px auto;
+    opacity: var(--test8-motif-opacity, 0.07);
+    pointer-events: none;
+  }
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
 
   &__header {
     text-align: center;
@@ -49,9 +70,11 @@
 
 /* Light theme: dark brown Test-8 brand banner */
 [data-theme='light'] .brands {
-  background:
-    url('/test-8/img/motif-dark.png') 0 0 / 780px,
-    linear-gradient(165deg, #3c1d0b, #2b1407);
+  background: linear-gradient(165deg, #3c1d0b, #2b1407);
+
+  &:not(.brands--plain)::before {
+    background-image: url('/test-8/img/motif-dark.png');
+  }
 
   .eyebrow {
     color: var(--color-gold);
@@ -68,9 +91,11 @@
 
 /* Dark theme: warm cream Test-8 brand panel */
 [data-theme='dark'] .brands {
-  background:
-    url('/test-8/img/motif-light.png') 0 0 / 780px,
-    #f9f7f5;
+  background: #f9f7f5;
+
+  &:not(.brands--plain)::before {
+    background-image: url('/test-8/img/motif-light.png');
+  }
 
   .eyebrow {
     color: #a5603c;

@@ -9,7 +9,7 @@
     margin-bottom: $space-4;
     border-radius: $radius-sm;
     overflow: hidden;
-    background: rgba(255, 255, 255, 0.06);
+    background: var(--color-surface-strong);
 
     img {
       width: 100%;
@@ -28,12 +28,12 @@
       font-family: $font-display;
       font-size: 1.02rem;
       font-weight: 600;
-      color: var(--color-white);
+      color: var(--color-heading);
     }
 
     p {
       margin: 0;
-      color: var(--color-gold);
+      color: var(--color-accent);
       font-size: 0.7rem;
       font-weight: 600;
       letter-spacing: 0.07em;

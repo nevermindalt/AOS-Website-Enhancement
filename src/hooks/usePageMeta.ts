@@ -10,7 +10,7 @@ export function usePageMeta(title?: string, description?: string) {
       ?.getAttribute('content');
 
     if (title) {
-      document.title = title.includes(SITE_NAME) ? title : `${title} — ${SITE_NAME}`;
+      document.title = title.includes(SITE_NAME) ? title : `${title} -- ${SITE_NAME}`;
     }
 
     if (description) {

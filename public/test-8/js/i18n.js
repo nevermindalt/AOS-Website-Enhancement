@@ -1,4 +1,4 @@
-/* Traduction intégrée (FR par défaut · EN / PT / ES) — aucun service externe, fonctionne hors ligne.
+/* Traduction intégrée (FR par défaut · EN / PT / ES) -- aucun service externe, fonctionne hors ligne.
    Les textes d'origine sont français ; le dictionnaire (i18n-data.js) donne la traduction de chaque fragment. */
 (() => {
   const LANGS = ['fr', 'en', 'pt', 'es'];

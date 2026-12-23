@@ -3,158 +3,160 @@
 
 .services-section {
   overflow: hidden;
-}
 
-.services-layout {
-  display: grid;
-  grid-template-columns: 0.86fr 1.34fr;
-  align-items: start;
-  gap: clamp(2.5rem, 5vw, 5rem);
-}
+  .services-layout {
+    display: grid;
+    grid-template-columns: 0.86fr 1.34fr;
+    align-items: start;
+    gap: clamp(2.5rem, 5vw, 5rem);
 
-.services-sticky {
-  position: sticky;
-  top: calc(#{$header-height-compact} + 2rem);
-  align-self: start;
+    .services-sticky {
+      position: sticky;
+      top: calc(#{$header-height-compact} + 2rem);
+      align-self: start;
 
-  .btn {
-    margin-top: $space-3;
-  }
-}
+      .btn {
+        margin-top: $space-3;
+      }
 
-.services-banner {
-  margin-block: $space-6;
-  border: 1px solid var(--color-border);
-  border-radius: $radius-md;
+      .services-banner {
+        margin-block: $space-6;
+        border: 1px solid var(--color-border);
+        border-radius: $radius-md;
 
-  img {
-    width: 100%;
-    height: 100%;
-    aspect-ratio: 16 / 11;
-    object-fit: cover;
-  }
-}
-
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: $space-4;
-  min-width: 0;
-}
-
-.service-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: $space-4;
-  padding: $space-6;
-  border: 1px solid var(--color-border);
-  border-radius: $radius-md;
-  background: var(--color-bg-elevated);
-  overflow: hidden;
-
-  &__num {
-    position: absolute;
-    top: 0.8rem;
-    right: 1rem;
-    font-family: $font-display;
-    font-size: 2.2rem;
-    font-weight: 700;
-    line-height: 1;
-    color: var(--color-border);
-    opacity: 0.7;
-    transition: color $transition-base;
-  }
-
-  &__icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    background: var(--color-gold-soft);
-    color: var(--color-accent);
-    transition: background-color $transition-base, color $transition-base;
-  }
-
-  &__body {
-    h3 {
-      margin-bottom: 0.5rem;
-      font-family: $font-display;
-      font-size: 1rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      color: var(--color-heading);
-      transition: color $transition-base;
+        img {
+          width: 100%;
+          height: 100%;
+          aspect-ratio: 16 / 11;
+          object-fit: cover;
+        }
+      }
     }
 
-    p {
-      margin: 0;
-      color: var(--color-text-muted);
-      font-size: 0.82rem;
-      line-height: 1.62;
-    }
-  }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: $space-4;
+      min-width: 0;
 
-  &:hover &__icon {
-    background: var(--color-accent);
-    color: var(--color-white);
-  }
+      .service-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: $space-4;
+        padding: $space-6;
+        border: 1px solid var(--color-border);
+        border-radius: $radius-md;
+        background: var(--color-bg-elevated);
+        overflow: hidden;
 
-  &:hover &__num {
-    color: var(--color-gold);
-    opacity: 0.35;
-  }
+        &__num {
+          position: absolute;
+          top: 0.8rem;
+          right: 1rem;
+          font-family: $font-display;
+          font-size: 2.2rem;
+          font-weight: 700;
+          line-height: 1;
+          color: var(--color-border);
+          opacity: 0.7;
+          transition: color $transition-base;
+        }
 
-  &:hover &__body h3 {
-    color: var(--color-accent);
-  }
+        &__icon {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 46px;
+          height: 46px;
+          border-radius: 50%;
+          background: var(--color-gold-soft);
+          color: var(--color-accent);
+          transition: background-color $transition-base, color $transition-base;
+        }
 
-  &--wide {
-    grid-column: span 2;
-    flex-direction: row;
-    align-items: flex-start;
+        &__body {
+          h3 {
+            margin-bottom: 0.5rem;
+            font-family: $font-display;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: var(--color-heading);
+            transition: color $transition-base;
+          }
 
-    .service-card__body {
-      padding-top: 0.15rem;
+          p {
+            margin: 0;
+            color: var(--color-text-muted);
+            font-size: 0.82rem;
+            line-height: 1.62;
+          }
+        }
+
+        &:hover {
+          .service-card__icon {
+            background: var(--color-accent);
+            color: var(--color-white);
+          }
+
+          .service-card__num {
+            color: var(--color-gold);
+            opacity: 0.35;
+          }
+
+          .service-card__body h3 {
+            color: var(--color-accent);
+          }
+        }
+
+        &--wide {
+          grid-column: span 2;
+          flex-direction: row;
+          align-items: flex-start;
+
+          .service-card__body {
+            padding-top: 0.15rem;
+          }
+        }
+      }
     }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .service-card {
+  .services-section .services-layout .services-grid .service-card {
     transform: none !important;
     opacity: 1 !important;
   }
 }
 
 @include respond(lg) {
-  .services-layout {
+  .services-section .services-layout {
     grid-template-columns: 1fr;
-  }
 
-  .services-sticky {
-    position: static;
-    max-width: 720px;
+    .services-sticky {
+      position: static;
+      max-width: 720px;
 
-    .services-banner {
-      max-width: 520px;
+      .services-banner {
+        max-width: 520px;
+      }
     }
   }
 }
 
 @include respond(sm) {
-  .services-grid {
+  .services-section .services-layout .services-grid {
     grid-template-columns: 1fr;
-  }
 
-  .service-card {
-    padding: $space-5;
+    .service-card {
+      padding: $space-5;
 
-    &--wide {
-      grid-column: span 1;
-      flex-direction: column;
+      &--wide {
+        grid-column: span 1;
+        flex-direction: column;
+      }
     }
   }
 }

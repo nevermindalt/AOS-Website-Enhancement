@@ -3,159 +3,173 @@
 
 .team-awards-section {
   overflow: hidden;
-}
+  background: var(--color-bg-alt);
+  color: var(--color-text);
 
-.awards-block {
-  padding-bottom: $section-pad-sm;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.awards-header {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  align-items: end;
-  gap: $space-8;
-  margin-bottom: $space-8;
-
-  .section-title {
-    margin-bottom: 0;
-  }
-
-  @include respond(md) {
-    grid-template-columns: 1fr;
-    gap: $space-4;
-  }
-}
-
-.awards-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: $space-3;
-}
-
-.award-item {
-  display: flex;
-  flex-direction: column;
-  min-height: 146px;
-  padding: $space-5;
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  border-radius: $radius-sm;
-  background: rgba(255, 255, 255, 0.045);
-  transform-origin: center;
-  will-change: transform;
-  transition:
-    background-color $transition-base,
-    border-color $transition-base;
-
-  &:hover {
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(195, 172, 126, 0.4);
-  }
-
-  &__icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    margin-bottom: $space-4;
-    border-radius: 50%;
-    background: rgba(195, 172, 126, 0.14);
-    color: var(--color-gold);
-  }
-
-  &__year {
-    margin-bottom: 0.35rem;
-    font-family: $font-display;
-    font-size: 0.84rem;
-    font-weight: 700;
-    letter-spacing: 0.01em;
-    color: var(--color-gold);
-  }
-
-  p {
-    margin: 0;
-    color: rgba(255, 255, 255, 0.68);
-    font-size: 0.76rem;
-    line-height: 1.55;
-  }
-}
-
-.team-block {
-  padding-top: $section-pad-sm;
-
-  &__header {
-    display: grid;
-    grid-template-columns: 1fr 0.9fr;
-    align-items: end;
-    gap: $space-8;
-    margin-bottom: $space-8;
-  }
-
-  &__aside {
-    .btn {
-      margin-top: $space-4;
+  &.section--espresso {
+    h1,
+    h2,
+    h3 {
+      color: var(--color-heading);
     }
   }
 
-  @include respond(md) {
+  .awards-block {
+    padding-bottom: $section-pad-sm;
+    border-bottom: 1px solid var(--color-border-subtle);
+
+    .awards-header {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: end;
+      gap: $space-8;
+      margin-bottom: $space-8;
+
+      .section-title {
+        margin-bottom: 0;
+      }
+
+      @include respond(md) {
+        grid-template-columns: 1fr;
+        gap: $space-4;
+      }
+    }
+
+    .awards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: $space-3;
+
+      .award-item {
+        display: flex;
+        flex-direction: column;
+        min-height: 146px;
+        padding: $space-5;
+        border: 1px solid var(--color-border-subtle);
+        border-radius: $radius-sm;
+        background: var(--color-bg-elevated);
+        transform-origin: center;
+        will-change: transform;
+        transition: background-color $transition-base;
+
+        &:hover {
+          background: var(--color-surface-strong);
+        }
+
+        &__head {
+          display: flex;
+          align-items: center;
+          gap: $space-3;
+          margin-bottom: $space-3;
+        }
+
+        &__icon {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          flex: none;
+          width: 32px;
+          height: 32px;
+          border-radius: 50%;
+          background: var(--color-gold-soft);
+          color: var(--color-accent);
+        }
+
+        &__year {
+          font-family: $font-display;
+          font-size: 0.95rem;
+          font-weight: 700;
+          line-height: 1;
+          letter-spacing: 0.01em;
+          color: var(--color-accent);
+        }
+
+        p {
+          margin: 0;
+          color: var(--color-text-muted);
+          font-size: 0.92rem;
+          line-height: 1.5;
+        }
+      }
+    }
+  }
+
+  .team-block {
+    padding-top: $section-pad-sm;
+
     &__header {
-      grid-template-columns: 1fr;
-      gap: $space-4;
+      display: grid;
+      grid-template-columns: 1fr 0.9fr;
+      align-items: end;
+      gap: $space-8;
+      margin-bottom: $space-8;
     }
-  }
-}
 
-.team-grid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: $space-4;
+    &__aside {
+      .btn {
+        margin-top: $space-4;
+      }
+    }
 
-  &__item {
-    min-width: 0;
-    will-change: transform;
-  }
+    @include respond(md) {
+      &__header {
+        grid-template-columns: 1fr;
+        gap: $space-4;
+      }
+    }
 
-  @include respond(lg) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    row-gap: $space-8;
-  }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: $space-4;
 
-  @include respond(sm) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+      &__item {
+        min-width: 0;
+        will-change: transform;
+      }
 
-  @include respond(xs) {
-    grid-template-columns: 1fr;
+      @include respond(lg) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        row-gap: $space-8;
+      }
+
+      @include respond(sm) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      @include respond(xs) {
+        grid-template-columns: 1fr;
+      }
+    }
   }
 }
 
 @include respond(lg) {
-  .awards-grid {
+  .team-awards-section .awards-block .awards-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 @include respond(sm) {
-  .awards-grid {
+  .team-awards-section .awards-block .awards-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .award-item {
+  .team-awards-section .awards-block .awards-grid .award-item {
     min-height: 132px;
     padding: $space-4;
   }
 }
 
 @include respond(xs) {
-  .awards-grid {
+  .team-awards-section .awards-block .awards-grid {
     grid-template-columns: 1fr;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .award-item,
-  .team-grid__item {
+  .team-awards-section .awards-block .awards-grid .award-item,
+  .team-awards-section .team-block .team-grid__item {
     transform: none !important;
     opacity: 1 !important;
   }

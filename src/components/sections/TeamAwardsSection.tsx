@@ -4,6 +4,7 @@ import { team } from '../../data/team';
 import { cn } from '../../utils/cn';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { useScrollFrame } from '../../hooks/useScrollFrame';
+import { applyStairReveal } from '../../utils/stairReveal';
 import { Button } from '../ui/Button';
 import { Icon } from '../ui/Icon';
 import { Reveal } from '../ui/Reveal';
@@ -37,76 +38,47 @@ export function TeamAwardsSection({
   useScrollFrame(() => {
     const vh = window.innerHeight;
 
-    // Awards: cards begin as a rotated, stacked pile and align as the grid
-    // rises through the viewport. Reverses naturally on scroll up.
+    // Awards: cards rise line by line (boustrophedon order) as each grid line
+    // reaches the viewport. Reverses naturally on scroll up.
     const awardsGrid = awardsGridRef.current;
     if (awardsGrid) {
       const items = Array.from(awardsGrid.querySelectorAll<HTMLElement>('.award-item'));
-      items.forEach((item) => {
-        item.style.transform = '';
-        item.style.opacity = '';
-      });
-
       if (items.length) {
-        const gridRect = awardsGrid.getBoundingClientRect();
-        const start = vh * 0.94;
-        const end = vh * 0.42;
-        const progress = clamp01((start - gridRect.top) / Math.max(1, start - end));
-        const stagger = 0.065;
-        const denom = Math.max(0.15, 1 - (items.length - 1) * stagger);
-
-        const centers = items.map((item) => {
-          const rect = item.getBoundingClientRect();
-          return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
-        });
-
-        const gridCx = gridRect.left + gridRect.width / 2;
-        const gridCy = gridRect.top + gridRect.height / 2;
-
-        items.forEach((item, index) => {
-          const itemProgress = clamp01((progress - index * stagger) / denom);
-          const eased = easeInOut(itemProgress);
-          const center = centers[index];
-          const stackX = gridCx - center.x;
-          const stackY = gridCy - center.y;
-          const jitterX = Math.sin(index * 1.7) * 16;
-          const jitterY = Math.cos(index * 1.3) * 12;
-          const rotation = (index % 2 === 0 ? -1 : 1) * (6 + ((index * 5) % 11));
-
-          const x = (stackX + jitterX) * (1 - eased);
-          const y = (stackY + jitterY) * (1 - eased);
-          const angle = rotation * (1 - eased);
-          const scale = 0.9 + 0.1 * eased;
-
-          item.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${angle.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
-          item.style.opacity = (0.4 + 0.6 * eased).toFixed(3);
-        });
+        applyStairReveal(awardsGrid, items, { startRatio: 0.94, endRatio: 0.56 });
       }
     }
 
-    // Team: each portrait card slides in from the left, reversing on scroll up.
+    // Team: each portrait card slides in from the right, with a per-card delay
+    // across the row. Reverses naturally on scroll up.
     const teamGrid = teamGridRef.current;
     if (teamGrid) {
       const items = Array.from(teamGrid.querySelectorAll<HTMLElement>('.team-grid__item'));
-      items.forEach((item) => {
-        item.style.transform = '';
-        item.style.opacity = '';
-      });
-
-      const gridRect = teamGrid.getBoundingClientRect();
       const start = vh * 0.96;
       const end = vh * 0.42;
-      const progress = clamp01((start - gridRect.top) / Math.max(1, start - end));
-      const stagger = 0.075;
-      const denom = Math.max(0.15, 1 - (items.length - 1) * stagger);
+      const travel = Math.max(1, start - end);
 
-      items.forEach((item, index) => {
-        const itemProgress = clamp01((progress - index * stagger) / denom);
-        const eased = easeInOut(itemProgress);
-        const x = (1 - eased) * (190 + (index % 5) * 18);
+      // Group cards by row (offsetTop is unaffected by the transform we apply)
+      // so each row staggers left-to-right independently.
+      const rows = new Map<number, HTMLElement[]>();
+      items.forEach((item) => {
+        const row = rows.get(item.offsetTop);
+        if (row) row.push(item);
+        else rows.set(item.offsetTop, [item]);
+      });
 
-        item.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
-        item.style.opacity = (0.1 + 0.9 * eased).toFixed(3);
+      rows.forEach((row) => {
+        row.sort((a, b) => a.offsetLeft - b.offsetLeft);
+        row.forEach((item, column) => {
+          const rect = item.getBoundingClientRect();
+          const delay = Math.min(column * 110, travel * 0.55);
+          const span = Math.max(1, travel - delay);
+          const itemProgress = clamp01((start - delay - rect.top) / span);
+          const eased = easeInOut(itemProgress);
+          const x = (1 - eased) * (190 + column * 22);
+
+          item.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
+          item.style.opacity = (0.08 + 0.92 * eased).toFixed(3);
+        });
       });
     }
   }, !prefersReducedMotion);
@@ -126,9 +98,9 @@ export function TeamAwardsSection({
         {showAwards && (
           <div className="awards-block">
             <Reveal className="awards-header">
-              <span className="eyebrow eyebrow--gold">Distinctions</span>
-              <h2 className="section-title section-title--white">Une agence primée à l’échelle africaine</h2>
-              <p className="section-subtitle section-subtitle--light">
+              <span className="eyebrow">Distinctions</span>
+              <h2 className="section-title">Une agence primée à l’échelle africaine</h2>
+              <p className="section-subtitle">
                 Depuis plus de quinze ans, notre travail est reconnu par les instances les plus
                 exigeantes de la communication africaine.
               </p>
@@ -137,10 +109,12 @@ export function TeamAwardsSection({
             <div className="awards-grid" ref={awardsGridRef}>
               {awards.map((award) => (
                 <article className="award-item" key={`${award.year}-${award.title}`}>
-                  <span className="award-item__icon" aria-hidden="true">
-                    <Icon name="award" size={18} />
-                  </span>
-                  <span className="award-item__year">{award.year}</span>
+                  <div className="award-item__head">
+                    <span className="award-item__icon" aria-hidden="true">
+                      <Icon name="award" size={18} />
+                    </span>
+                    <span className="award-item__year">{award.year}</span>
+                  </div>
                   <p>{award.title}</p>
                 </article>
               ))}
@@ -152,15 +126,15 @@ export function TeamAwardsSection({
           <div className="team-block">
             <div className="team-block__header">
               <Reveal>
-                <span className="eyebrow eyebrow--gold">Découvrez notre équipe</span>
-                <h2 className="section-title section-title--white">Nos dirigeants intrépides</h2>
+                <span className="eyebrow">Découvrez notre équipe</span>
+                <h2 className="section-title">Nos dirigeants intrépides</h2>
               </Reveal>
               <Reveal delay={80} className="team-block__aside">
-                <p className="section-subtitle section-subtitle--light">
+                <p className="section-subtitle">
                   « Il faut deux silex pour faire du feu. » Une équipe dirigeante complémentaire qui
                   allie vision stratégique, maîtrise financière et audace créative.
                 </p>
-                <Button to="/equipe" variant="light" size="sm" icon="arrow-right" cursorLabel="Équipe">
+                <Button to="/equipe" variant="gold" size="sm" icon="arrow-right" cursorLabel="Équipe">
                   Toute l’équipe
                 </Button>
               </Reveal>

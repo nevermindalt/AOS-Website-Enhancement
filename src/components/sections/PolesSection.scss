@@ -3,104 +3,117 @@
 
 .poles-section {
   overflow: hidden;
-}
+  background: var(--color-bg-alt) !important;
 
-.poles-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: $space-4;
-}
+  :where(&) {
+    .poles-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(1.25rem, 2vw, 2rem);
 
-.pole-card-wrap {
-  min-width: 0;
-  height: 100%;
-  will-change: transform;
-}
+      @media (max-width: 1200px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
 
-.pole-card {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  min-height: 540px;
-  height: 100%;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: $radius-md;
-  background: var(--color-obsidian);
-  overflow: hidden;
-  transition: border-color $transition-base;
-
-  &__media {
-    position: absolute;
-    inset: 0;
-
-    img {
+    .pole-card-wrap {
+      min-width: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      filter: saturate(0.82);
+      will-change: transform;
+      justify-self: stretch;
     }
-  }
 
-  &__overlay {
-    position: absolute;
-    inset: 0;
-    background:
-      linear-gradient(180deg, rgba(4, 4, 5, 0.04) 0%, rgba(4, 4, 5, 0.24) 42%, rgba(4, 4, 5, 0.94) 100%);
-  }
+    .pole-card {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      min-height: 540px;
+      height: 100%;
+      width: 100%;
+      max-width: 350px;
+      min-width: 0;
+      margin-inline: auto;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: $radius-md;
+      background: var(--color-obsidian);
+      overflow: hidden;
+      transition: border-color $transition-base;
 
-  &__content {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    padding: $space-5;
-  }
+      &__media {
+        position: absolute;
+        inset: 0;
 
-  h3 {
-    margin-bottom: 0.25rem;
-    font-size: 1.45rem;
-    color: var(--color-white);
-  }
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          filter: saturate(0.82);
+        }
+      }
 
-  &__role {
-    margin-bottom: $space-3;
-    color: var(--color-gold);
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
+      &__overlay {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(180deg, rgba(4, 4, 5, 0.04) 0%, rgba(4, 4, 5, 0.24) 42%, rgba(4, 4, 5, 0.94) 100%);
+      }
 
-  &__desc {
-    margin: 0;
-    color: rgba(255, 255, 255, 0.68);
-    font-size: 0.8rem;
-    line-height: 1.62;
-  }
+      &__content {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        padding: $space-5;
+      }
 
-  &:hover {
-    border-color: rgba(195, 172, 126, 0.48);
-  }
-}
+      h3 {
+        margin-bottom: 0.25rem;
+        font-size: 1.45rem;
+        color: var(--color-white);
+      }
 
-@include respond(lg) {
-  .poles-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
+      &__role {
+        margin-bottom: $space-3;
+        color: var(--color-gold);
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
 
-@include respond(sm) {
-  .poles-grid {
-    grid-template-columns: 1fr;
-  }
+      &__desc {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.68);
+        font-size: 0.8rem;
+        line-height: 1.62;
+      }
 
-  .pole-card {
-    min-height: 420px;
-  }
-}
+      &:hover {
+        border-color: rgba(195, 172, 126, 0.48);
+      }
+    }
 
-@media (prefers-reduced-motion: reduce) {
-  .pole-card-wrap {
-    transform: none !important;
-    opacity: 1 !important;
+    @include respond(lg) {
+      .poles-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @include respond(sm) {
+      .poles-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pole-card {
+        min-height: 420px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pole-card-wrap {
+        transform: none !important;
+        opacity: 1 !important;
+      }
+    }
   }
 }

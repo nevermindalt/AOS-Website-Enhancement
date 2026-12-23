@@ -27,15 +27,13 @@ export function FaqSection({ id = 'faq', limit, variant = 'default', className }
     >
       <div className="container faq-layout">
         <div className="faq-main">
-          <SectionHeader
-            eyebrow="Questions fréquentes"
-            title={variant === 'page' ? 'Toutes les réponses à vos questions' : 'Foire aux questions'}
-            subtitle={
-              variant === 'page'
-                ? 'Bienvenue dans notre section FAQ. Si vous ne trouvez pas votre réponse, notre équipe est disponible pour échanger avec vous.'
-                : 'Tout ce qu’il faut savoir sur notre agence, nos méthodes et nos services.'
-            }
-          />
+          {variant !== 'page' && (
+            <SectionHeader
+              eyebrow="Questions fréquentes"
+              title="Foire aux questions"
+              subtitle="Tout ce qu’il faut savoir sur notre agence, nos méthodes et nos services."
+            />
+          )}
 
           <Accordion items={visibleFaqs} initialOpen={0} />
 

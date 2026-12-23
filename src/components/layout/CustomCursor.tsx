@@ -8,35 +8,23 @@ const CURSOR_EFFECT = {
   colorA: '#ffbe85',
   colorB: '#ff8b85',
   mergeMode: CURSOR_MERGE_MODE,
-  size: 40,
+  pageBlend: 'difference',
+  size: 41,
   tail: 0,
-  length: 25,
+  length: 21,
   fade: 1,
-  opacity: 88,
+  opacity: 100,
   glow: 0,
-  density: 50,
-  dustSpeed: 0.2,
   borderWidth: 0,
   borderColor: '#e0694f',
-  grain: 36,
+  grain: 0,
   follow: 100,
 };
 
 type Point = { x: number; y: number };
 type TrailPoint = Point & { age: number };
 type Color = [number, number, number];
-type Particle = {
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-  r: number;
-  life: number;
-  max: number;
-  color: Color;
-  alpha: number;
-  drag: number;
-};
+const WHITE: Color = [255, 255, 255];
 
 const random = (min: number, max: number) => min + Math.random() * (max - min);
 const toColor = (hex: string): Color => [
@@ -64,15 +52,15 @@ export function CustomCursor() {
     const ctx = canvas?.getContext('2d');
     if (!canvas || !ctx) return;
 
+    canvas.style.mixBlendMode = CURSOR_EFFECT.pageBlend;
+
     let width = 0;
     let height = 0;
     let dpr = 1;
     let frameId: number | null = null;
     let lastFrame = 0;
     let lastPoint: Point | null = null;
-    let emit = 0;
     const trail: TrailPoint[] = [];
-    const particles: Particle[] = [];
     const pointer = { x: 0, y: 0, tx: 0, ty: 0, vx: 0, vy: 0, positioned: false };
 
     const grain = document.createElement('canvas');
@@ -122,59 +110,12 @@ export function CustomCursor() {
       if (trail.length > 400) trail.length = 400;
     };
 
-    const spawnDust = () => {
-      const speed = Math.hypot(pointer.vx, pointer.vy);
-      emit += Math.min(2.8, speed * 0.075) * (CURSOR_EFFECT.density / 50);
-      const colorA = toColor(CURSOR_EFFECT.colorA);
-      const colorB = toColor(CURSOR_EFFECT.colorB);
-
-      while (emit >= 1) {
-        emit--;
-        const angle = Math.atan2(pointer.vy, pointer.vx) + Math.PI + random(-0.95, 0.95);
-        const outwardSpeed = (random(0.25, 1.5) + speed * 0.035) * CURSOR_EFFECT.dustSpeed;
-        particles.push({
-          x: pointer.x + random(-3, 3),
-          y: pointer.y + random(-3, 3),
-          vx: Math.cos(angle) * outwardSpeed + pointer.vx * 0.035,
-          vy: Math.sin(angle) * outwardSpeed + pointer.vy * 0.035,
-          r: random(0.5, 1.8) * (0.6 + CURSOR_EFFECT.size / 20),
-          life: random(28, 72),
-          max: 72,
-          color: mix(colorA, colorB, Math.random()),
-          alpha: random(0.2, 0.6),
-          drag: random(0.968, 0.99),
-        });
-      }
-      if (particles.length > 600) particles.splice(0, particles.length - 600);
-    };
-
-    const drawDust = (dt: number) => {
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const particle = particles[i];
-        particle.life -= dt * CURSOR_EFFECT.fade;
-        particle.x += particle.vx * dt;
-        particle.y += particle.vy * dt;
-        particle.vx *= particle.drag;
-        particle.vy *= particle.drag;
-        if (particle.life <= 0) {
-          particles.splice(i, 1);
-          continue;
-        }
-        ctx.fillStyle = rgba(
-          particle.color,
-          particle.alpha * (particle.life / particle.max) * (CURSOR_EFFECT.opacity / 100)
-        );
-        ctx.beginPath();
-        ctx.arc(particle.x, particle.y, particle.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    };
-
     const drawRibbon = () => {
       if (trail.length < 2) return;
-      const colorA = toColor(CURSOR_EFFECT.colorA);
-      const colorB = toColor(CURSOR_EFFECT.colorB);
-      const borderColor = toColor(CURSOR_EFFECT.borderColor);
+      const isDifference = CURSOR_EFFECT.pageBlend === 'difference';
+      const colorA = isDifference ? WHITE : toColor(CURSOR_EFFECT.colorA);
+      const colorB = isDifference ? WHITE : toColor(CURSOR_EFFECT.colorB);
+      const borderColor = isDifference ? WHITE : toColor(CURSOR_EFFECT.borderColor);
       const segments: {
         from: TrailPoint;
         to: TrailPoint;
@@ -266,12 +207,10 @@ export function CustomCursor() {
       ctx.globalCompositeOperation = 'source-over';
       ctx.globalAlpha = 1;
       updateTrail(dt);
-      spawnDust();
-      drawDust(dt);
       drawRibbon();
       drawGrain();
 
-      if (trail.length > 0 || particles.length > 0) {
+      if (trail.length > 0) {
         frameId = window.requestAnimationFrame(frame);
       } else {
         frameId = null;

@@ -8,8 +8,8 @@
   padding: 0.35rem 0.55rem 0.35rem 0.35rem;
   border: 0;
   border-radius: $radius-pill;
-  background: transparent;
-  color: var(--color-text-muted);
+  background: var(--color-bg);
+  color: var(--color-surface-inverse) !important;
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.04em;

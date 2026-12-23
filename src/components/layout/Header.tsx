@@ -28,8 +28,17 @@ export function Header() {
     setIsDrawerOpen(false);
   }, [pathname]);
 
-  const isHome = pathname === '/';
-  const isTransparent = isHome && !isScrolled && !isDrawerOpen;
+  useEffect(() => {
+    const desktopQuery = window.matchMedia('(min-width: 1141px)');
+    const handleDesktopChange = (event: MediaQueryListEvent) => {
+      if (event.matches) setIsDrawerOpen(false);
+    };
+
+    desktopQuery.addEventListener('change', handleDesktopChange);
+    return () => desktopQuery.removeEventListener('change', handleDesktopChange);
+  }, []);
+
+  const isTransparent = !isScrolled && !isDrawerOpen;
 
   return (
     <>
@@ -44,10 +53,6 @@ export function Header() {
         <div className="container header-inner">
           <Link to="/" className="brand-logo">
             <img src={site.logos.mark} alt="Logo AOS Africa" width="50" height="50" />
-            <span className="brand-logo__text">
-              <strong>AOS AFRICA</strong>
-              <small>{site.tagline}</small>
-            </span>
           </Link>
 
           <nav className="main-nav" aria-label="Navigation principale">
@@ -66,16 +71,6 @@ export function Header() {
           <div className="header-actions">
             <LanguageSwitcher />
             <ThemeToggle />
-            <Button
-              to="/contact"
-              variant="gold"
-              size="sm"
-              icon="arrow-right"
-              cursorLabel="Parlons"
-              className="header-cta"
-            >
-              Consultation Gratuite
-            </Button>
             <button
               className={cn('nav-toggle', isDrawerOpen && 'is-active')}
               id="navToggle"
@@ -92,9 +87,16 @@ export function Header() {
           </div>
         </div>
 
+        <MobileDrawer open={isDrawerOpen} onClose={() => setIsDrawerOpen(false)} />
       </header>
 
-      <MobileDrawer open={isDrawerOpen} onClose={() => setIsDrawerOpen(false)} />
+      {isDrawerOpen && (
+        <div
+          className="header-backdrop"
+          onClick={() => setIsDrawerOpen(false)}
+          aria-hidden="true"
+        />
+      )}
     </>
   );
 }

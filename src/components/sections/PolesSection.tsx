@@ -65,7 +65,7 @@ export function PolesSection() {
                 data-cursor={pole.cursorLabel}
               >
                 <div className="pole-card__media">
-                  <img src={pole.image} alt={`${pole.name} — ${pole.role}`} loading="lazy" />
+                  <img src={pole.image} alt={`${pole.name} - ${pole.role}`} loading="lazy" />
                 </div>
                 <div className="pole-card__overlay" />
                 <div className="pole-card__content">

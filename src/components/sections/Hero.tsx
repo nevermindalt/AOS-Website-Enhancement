@@ -76,13 +76,6 @@ export function Hero() {
           </div>
         </div>
       </div>
-
-      <a href="#agence" className="scroll-cue" aria-label="Scroll — aller à la section agence">
-        <span className="scroll-cue__mouse">
-          <span />
-        </span>
-        <span className="scroll-cue__text">Scroll</span>
-      </a>
     </section>
   );
 }

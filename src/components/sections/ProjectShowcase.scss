@@ -2,25 +2,12 @@
 @use '../../styles/mixins' as *;
 
 /* =========================================================
-   RÉALISATIONS — DOT-MATRIX MAP ⇄ PROJECT GRID
+   RÉALISATIONS -- DOT-MATRIX MAP ⇄ PROJECT GRID
    ========================================================= */
 
 // The dot field is fixed to the viewport but scoped to this section's
 // stacking context, so it can rise before the map itself is on screen
 // without ever painting over the hero or the listing.
-.af-canvas-layer {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-
-  canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-}
-
 .projects-morph {
   position: relative;
   isolation: isolate;
@@ -32,148 +19,368 @@
     margin: 0 auto;
     padding: 0 clamp(18px, 4.5vw, 64px);
   }
-}
 
-/* ---------------------------------------------
-   Map stage & square project mosaic
-   --------------------------------------------- */
+  .af-canvas-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
 
-.af-pin {
-  position: sticky;
-  top: 0;
-  display: grid;
-  place-items: center;
-  box-sizing: border-box;
-  height: 100vh;
-  padding-top: $header-height;
-}
-
-@supports (height: 100svh) {
-  .af-pin {
-    height: 100svh;
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
   }
-}
 
-.af-mapstage {
-  position: relative;
-  width: var(--af-map-w, min(88vw, 640px));
-  aspect-ratio: 69.7 / 72.5;
-}
+  // ---------------------------------------------
+  // Map stage & square project mosaic
+  // ---------------------------------------------
 
-.af-mosaic {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  overflow: clip;
-  container-type: inline-size;
-  background: var(--color-heading);
-  background: color-mix(in srgb, var(--color-heading) 60%, rgb(var(--test8-bg-rgb)));
-  clip-path: url(#africa-shape-clip);
-  -webkit-mask-image:
-    linear-gradient(90deg, #000 var(--af-square-size, 2.6px), transparent var(--af-square-size, 2.6px)),
-    linear-gradient(180deg, #000 var(--af-square-size, 2.6px), transparent var(--af-square-size, 2.6px));
-  mask-image:
-    linear-gradient(90deg, #000 var(--af-square-size, 2.6px), transparent var(--af-square-size, 2.6px)),
-    linear-gradient(180deg, #000 var(--af-square-size, 2.6px), transparent var(--af-square-size, 2.6px));
-  -webkit-mask-size: var(--af-square-gap, 8px) var(--af-square-gap, 8px);
-  mask-size: var(--af-square-gap, 8px) var(--af-square-gap, 8px);
-  -webkit-mask-position: 0 0;
-  mask-position: 0 0;
-  -webkit-mask-repeat: repeat;
-  mask-repeat: repeat;
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
-  opacity: var(--map-cv, 0);
-  transition: opacity 180ms linear;
-}
+  .af-mapzone {
+    position: relative;
+    z-index: 1;
+    min-height: 130vh;
+    padding: calc(#{$header-height} + clamp(1.5rem, 4vh, 3rem))
+      clamp(18px, 4.5vw, 64px) 0;
 
-.af-clip-defs {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-}
+    @supports (height: 100svh) {
+      min-height: 130svh;
+    }
 
-.af-grid {
-  position: absolute;
-  top: -9.5%;
-  left: -9.5%;
-  width: 119%;
-  height: 119%;
-  transform-origin: 50%;
-  transform: scaleY(1.04);
-  container-type: inline-size;
-}
+    &.is-map-ready .af-tile {
+      pointer-events: auto;
+      cursor: pointer;
+    }
 
-.af-region {
-  position: absolute;
-  inset: 0;
-  display: block;
-  pointer-events: none;
-}
+    .af-pin {
+      position: sticky;
+      top: 0;
+      display: grid;
+      place-items: center;
+      box-sizing: border-box;
+      height: 100vh;
+      padding-top: $header-height;
 
-.af-tile {
-  position: absolute;
-  display: block;
-  width: 3.62cqw;
-  height: 3.62cqw;
-  border-radius: 0;
-  background-image: var(--c);
-  background-position: var(--bp);
-  background-repeat: no-repeat;
-  background-size: var(--bs);
-  opacity: 0.88;
-  transition: opacity 0.35s ease;
+      @supports (height: 100svh) {
+        height: 100svh;
+      }
 
-  &::after {
-    content: '';
+      .af-mapstage {
+        position: relative;
+        width: var(--af-map-w, min(88vw, 640px));
+        aspect-ratio: 69.7 / 72.5;
+      }
+    }
+  }
+
+  .af-mosaic {
     position: absolute;
     inset: 0;
-    border-radius: inherit;
-    background-image: var(--c);
-    background-position: var(--bp);
-    background-repeat: no-repeat;
-    background-size: var(--bs);
-    opacity: 0;
-    transition: opacity 0.35s ease;
+    overflow: hidden;
+    overflow: clip;
+    container-type: inline-size;
+    background: var(--color-heading);
+    background: color-mix(in srgb, var(--color-heading) 60%, rgb(var(--test8-bg-rgb)));
+    clip-path: url(#africa-shape-clip);
+    -webkit-mask-image:
+      linear-gradient(90deg, #000 var(--af-square-size, 2.6px), transparent var(--af-square-size, 2.6px)),
+      linear-gradient(180deg, #000 var(--af-square-size, 2.6px), transparent var(--af-square-size, 2.6px));
+    mask-image:
+      linear-gradient(90deg, #000 var(--af-square-size, 2.6px), transparent var(--af-square-size, 2.6px)),
+      linear-gradient(180deg, #000 var(--af-square-size, 2.6px), transparent var(--af-square-size, 2.6px));
+    -webkit-mask-size: var(--af-square-gap, 8px) var(--af-square-gap, 8px);
+    mask-size: var(--af-square-gap, 8px) var(--af-square-gap, 8px);
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+    -webkit-mask-repeat: repeat;
+    mask-repeat: repeat;
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+    opacity: var(--map-cv, 0);
+    transition: opacity 180ms linear;
+
+    .af-clip-defs {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+    }
+
+    .af-grid {
+      position: absolute;
+      top: -9.5%;
+      left: -9.5%;
+      width: 119%;
+      height: 119%;
+      transform-origin: 50%;
+      transform: scaleY(1.04);
+      container-type: inline-size;
+
+      .af-region {
+        position: absolute;
+        inset: 0;
+        display: block;
+        pointer-events: none;
+
+        &:focus-visible {
+          outline: none;
+        }
+
+        .af-tile {
+          position: absolute;
+          display: block;
+          width: 3.62cqw;
+          height: 3.62cqw;
+          border-radius: 0;
+          background-image: var(--c);
+          background-position: var(--bp);
+          background-repeat: no-repeat;
+          background-size: var(--bs);
+          opacity: 0.88;
+          transition: opacity 0.35s ease;
+
+          &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background-image: var(--c);
+            background-position: var(--bp);
+            background-repeat: no-repeat;
+            background-size: var(--bs);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+          }
+        }
+
+        // Flat hover state: show a project crop clearly with no tilt/lift (no 3D).
+        &:hover .af-tile,
+        &:focus-visible .af-tile {
+          opacity: 1;
+        }
+
+        &:hover .af-tile::after,
+        &:focus-visible .af-tile::after {
+          opacity: 1;
+        }
+      }
+    }
+
+    &:has(.af-region:hover) .af-region:not(:hover) .af-tile {
+      opacity: 0.42;
+    }
   }
-}
 
-.af-mapzone.is-map-ready .af-tile {
-  pointer-events: auto;
-  cursor: pointer;
-}
+  // ---------------------------------------------
+  // Map zone
+  // ---------------------------------------------
 
-.af-region:focus-visible {
-  outline: none;
-}
+  .morph-head {
+    position: sticky;
+    top: calc(#{$header-height} + 14px);
+    z-index: 2;
+    max-width: min(474px, 100%);
+    padding: clamp(13px, 1.5vw, 18px) clamp(15px, 1.7vw, 21px);
+    border-radius: clamp(14px, 1.6vw, 20px);
+    background: rgba(var(--test8-bg-rgb), 0.86);
+    text-align: left;
+    opacity: var(--head-cv, 1);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
 
-/* Flat hover state: show a project crop clearly with no tilt/lift (no 3D). */
-.af-region:hover .af-tile,
-.af-region:focus-visible .af-tile {
-  opacity: 1;
-}
+    .eyebrow {
+      justify-content: flex-start;
+    }
 
-.af-region:hover .af-tile::after,
-.af-region:focus-visible .af-tile::after {
-  opacity: 1;
-}
+    .section-title {
+      margin: 0.3rem 0 0;
+      font-size: clamp(1.75rem, 3.1vw, 2.5rem);
+      line-height: 1.08;
+    }
 
-.af-mosaic:has(.af-region:hover) .af-region:not(:hover) .af-tile {
-  opacity: 0.42;
-}
+    .body-text {
+      margin: 12px 0 0;
+      max-width: 430px;
+      font-size: clamp(0.84rem, 1vw, 0.94rem);
+      line-height: 1.6;
+    }
+  }
 
-.projects-morph.is-static .af-static-stage {
-  position: relative;
-  width: min(100%, 620px);
-  margin: 0 auto;
-  aspect-ratio: 69.7 / 72.5;
-  --af-square-gap: 7px;
-  --af-square-size: 3.8px;
-}
+  // ---------------------------------------------
+  // Card grid
+  // ---------------------------------------------
 
-.projects-morph.is-static .af-mosaic {
-  opacity: 1;
+  .af-gridzone {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: clamp(40px, 8vh, 88px) 0;
+
+    @supports (height: 100svh) {
+      min-height: 100svh;
+    }
+  }
+
+  .morph-cardgrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(3, clamp(112px, 21vh, 190px));
+    gap: clamp(8px, 1.2vw, 14px);
+    width: min(1100px, 100%);
+    opacity: var(--cv, 0);
+
+    &:not([inert]) .morph-card:hover img {
+      transform: scale(1.045);
+    }
+
+    .morph-card {
+      position: relative;
+      display: block;
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      border-radius: clamp(12px, 1.6vw, 20px);
+      background: var(--color-bg-elevated);
+      isolation: isolate;
+
+      &:focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 3px;
+      }
+
+      img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 900ms $ease-out-expo;
+      }
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: auto 0 0;
+        height: 66%;
+        background: linear-gradient(180deg, transparent, rgba(10, 6, 3, 0.84));
+        pointer-events: none;
+      }
+
+      &__body {
+        position: absolute;
+        inset: auto 0 0;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+        padding: clamp(10px, 1.4vw, 18px);
+        color: #fff;
+
+        strong {
+          display: -webkit-box;
+          -webkit-line-clamp: 2;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+          font-family: $font-display;
+          font-size: clamp(0.74rem, 1.05vw, 1rem);
+          font-weight: 600;
+          line-height: 1.2;
+          text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
+        }
+      }
+
+      &__meta {
+        overflow: hidden;
+        color: var(--test8-copper, #ca865f);
+        font-size: 0.56rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-overflow: ellipsis;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      &__more {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 0.2rem;
+        font-size: 0.64rem;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.76);
+      }
+    }
+  }
+
+  // ---------------------------------------------
+  // Reduced motion: still map
+  // ---------------------------------------------
+
+  &.is-static {
+    padding: 0 0 clamp(48px, 6vw, 92px);
+
+    .af-static-stage {
+      position: relative;
+      width: min(100%, 620px);
+      margin: 0 auto;
+      aspect-ratio: 69.7 / 72.5;
+      --af-square-gap: 7px;
+      --af-square-size: 3.8px;
+    }
+
+    .af-mosaic {
+      opacity: 1;
+    }
+
+    .morph-head {
+      position: static;
+      top: auto;
+      max-width: 760px;
+      margin: 0 auto clamp(24px, 3.4vw, 44px);
+      padding: 0;
+      background: none;
+      box-shadow: none;
+      opacity: 1;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      text-align: center;
+
+      .eyebrow {
+        justify-content: center;
+      }
+
+      .body-text {
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+  }
+
+  .af-static-map {
+    width: min(100%, 560px);
+    margin: 0 auto;
+    aspect-ratio: 0.96;
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .morph-caption {
+    margin: clamp(16px, 2.4vw, 24px) 0 0;
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
 }
 
 @media (max-width: 768px) {
@@ -183,226 +390,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .af-tile,
-  .af-tile::after {
+  .projects-morph .af-mosaic .af-grid .af-region .af-tile,
+  .projects-morph .af-mosaic .af-grid .af-region .af-tile::after {
     transition: none;
   }
-}
-
-.af-mapzone,
-.af-gridzone {
-  position: relative;
-  z-index: 1;
-}
-
-/* ---------------------------------------------
-   Map zone
-   --------------------------------------------- */
-
-.af-mapzone {
-  position: relative;
-  min-height: 130vh;
-  padding: calc(#{$header-height} + clamp(1.5rem, 4vh, 3rem))
-    clamp(18px, 4.5vw, 64px) 0;
-}
-
-@supports (height: 100svh) {
-  .af-mapzone {
-    min-height: 130svh;
-  }
-}
-
-.morph-head {
-  position: sticky;
-  top: calc(#{$header-height} + 14px);
-  z-index: 2;
-  max-width: min(474px, 100%);
-  padding: clamp(13px, 1.5vw, 18px) clamp(15px, 1.7vw, 21px);
-  border-radius: clamp(14px, 1.6vw, 20px);
-  background: rgba(var(--test8-bg-rgb), 0.86);
-  text-align: left;
-  opacity: var(--head-cv, 1);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-
-  .eyebrow {
-    justify-content: flex-start;
-  }
-
-  .section-title {
-    margin: 0.3rem 0 0;
-    font-size: clamp(1.75rem, 3.1vw, 2.5rem);
-    line-height: 1.08;
-  }
-
-  .body-text {
-    margin: 12px 0 0;
-    max-width: 430px;
-    font-size: clamp(0.84rem, 1vw, 0.94rem);
-    line-height: 1.6;
-  }
-}
-
-/* ---------------------------------------------
-   Card grid
-   --------------------------------------------- */
-
-.af-gridzone {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 100vh;
-  padding: clamp(40px, 8vh, 88px) 0;
-}
-
-@supports (height: 100svh) {
-  .af-gridzone {
-    min-height: 100svh;
-  }
-}
-
-.morph-cardgrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: repeat(3, clamp(112px, 21vh, 190px));
-  gap: clamp(8px, 1.2vw, 14px);
-  width: min(1100px, 100%);
-  opacity: var(--cv, 0);
-
-  &:not([inert]) .morph-card:hover img {
-    transform: scale(1.045);
-  }
-}
-
-.morph-card {
-  position: relative;
-  display: block;
-  min-width: 0;
-  overflow: hidden;
-  border: 1px solid var(--color-border);
-  border-radius: clamp(12px, 1.6vw, 20px);
-  background: var(--color-bg-elevated);
-  isolation: isolate;
-
-  &:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 3px;
-  }
-
-  img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 900ms $ease-out-expo;
-  }
-
-  &::after {
-    content: '';
-    position: absolute;
-    inset: auto 0 0;
-    height: 66%;
-    background: linear-gradient(180deg, transparent, rgba(10, 6, 3, 0.84));
-    pointer-events: none;
-  }
-}
-
-.morph-card__body {
-  position: absolute;
-  inset: auto 0 0;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  padding: clamp(10px, 1.4vw, 18px);
-  color: #fff;
-
-  strong {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    font-family: $font-display;
-    font-size: clamp(0.74rem, 1.05vw, 1rem);
-    font-weight: 600;
-    line-height: 1.2;
-    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
-  }
-}
-
-.morph-card__meta {
-  overflow: hidden;
-  color: var(--test8-copper, #ca865f);
-  font-size: 0.56rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-overflow: ellipsis;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.morph-card__more {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 0.2rem;
-  font-size: 0.64rem;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.76);
-}
-
-/* ---------------------------------------------
-   Reduced motion: still map
-   --------------------------------------------- */
-
-.projects-morph.is-static {
-  padding: 0 0 clamp(48px, 6vw, 92px);
-
-  .morph-head {
-    position: static;
-    top: auto;
-    max-width: 760px;
-    margin: 0 auto clamp(24px, 3.4vw, 44px);
-    padding: 0;
-    background: none;
-    box-shadow: none;
-    opacity: 1;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    text-align: center;
-
-    .eyebrow {
-      justify-content: center;
-    }
-
-    .body-text {
-      margin-left: auto;
-      margin-right: auto;
-    }
-  }
-}
-
-.af-static-map {
-  width: min(100%, 560px);
-  margin: 0 auto;
-  aspect-ratio: 0.96;
-
-  canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-}
-
-.morph-caption {
-  margin: clamp(16px, 2.4vw, 24px) 0 0;
-  text-align: center;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-accent);
 }
 
 /* ---------------------------------------------
@@ -410,18 +401,18 @@
    --------------------------------------------- */
 
 @include respond(lg) {
-  .morph-cardgrid {
+  .projects-morph .morph-cardgrid {
     width: 100%;
     gap: 10px;
   }
 }
 
 @include respond(md) {
-  .af-mapzone {
+  .projects-morph .af-mapzone {
     padding-top: calc(#{$header-height-sm} + 12px);
   }
 
-  .morph-head {
+  .projects-morph .morph-head {
     top: calc(#{$header-height-sm} + 10px);
 
     .body-text {
@@ -429,12 +420,12 @@
     }
   }
 
-  .morph-cardgrid {
+  .projects-morph .morph-cardgrid {
     grid-template-rows: repeat(3, clamp(108px, 19vh, 170px));
     gap: 8px;
   }
 
-  .morph-card__body {
+  .projects-morph .morph-cardgrid .morph-card__body {
     padding: 9px;
 
     strong {
@@ -443,26 +434,26 @@
     }
   }
 
-  .morph-card__meta,
-  .morph-card__more {
+  .projects-morph .morph-cardgrid .morph-card__meta,
+  .projects-morph .morph-cardgrid .morph-card__more {
     display: none;
   }
 }
 
 @include respond(sm) {
-  .af-gridzone {
+  .projects-morph .af-gridzone {
     padding: 36px 0;
   }
 
-  .morph-cardgrid {
+  .projects-morph .morph-cardgrid {
     gap: 7px;
   }
 
-  .morph-card {
+  .projects-morph .morph-cardgrid .morph-card {
     border-radius: 11px;
   }
 
-  .morph-card__body {
+  .projects-morph .morph-cardgrid .morph-card__body {
     padding: 7px;
 
     strong {
@@ -472,11 +463,11 @@
 }
 
 @media (max-height: 620px) {
-  .af-mapzone {
+  .projects-morph .af-mapzone {
     padding-top: calc(#{$header-height-compact} + 10px);
   }
 
-  .morph-head {
+  .projects-morph .morph-head {
     top: calc(#{$header-height-compact} + 8px);
 
     .eyebrow,
@@ -489,19 +480,19 @@
     }
   }
 
-  .af-gridzone {
+  .projects-morph .af-gridzone {
     align-items: flex-start;
     padding: calc(#{$header-height-compact} + 10px) 0 16px;
   }
 
-  .morph-cardgrid {
+  .projects-morph .morph-cardgrid {
     grid-template-rows: repeat(3, clamp(74px, 17vh, 120px));
     gap: 8px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .morph-card img {
+  .projects-morph .morph-cardgrid .morph-card img {
     transition: none;
   }
 }

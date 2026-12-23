@@ -15,7 +15,7 @@ import { usePageMeta } from '../hooks/usePageMeta';
 
 export default function HomePage() {
   usePageMeta(
-    'AOS Africa — Agence Conseil en Communication & Événementiel',
+    'AOS Africa - Agence Conseil en Communication & Événementiel',
     'AOS Africa (CACE Sarl) est une agence de communication intégrée 360° basée à Abidjan : stratégie, identité visuelle, digital, événementiel et production audiovisuelle.'
   );
 
@@ -29,7 +29,7 @@ export default function HomePage() {
       <ServicesSection />
       <ProjectRing />
       <TeamAwardsSection />
-      <ClientsSection plain />
+      <ClientsSection plain className="dk-brands--home" />
       <TestimonialSlider />
       <CtaBanner />
       <FaqSection limit={6} />

@@ -1,3 +1,4 @@
+import { flushSync } from 'react-dom';
 import {
   useCallback,
   useEffect,
@@ -18,18 +19,15 @@ import './ProjectHeroSlider.scss';
 interface ProjectHeroSliderProps {
   projects: Project[];
   sliderRef?: RefObject<HTMLElement | null>;
-  activeCategoryLabel?: string;
 }
 
 const AUTOPLAY_DURATION = 5000;
 const VISIBLE_CARDS = 3;
 
-const formatIndex = (index: number) => String(index + 1).padStart(2, '0');
 
 export function ProjectHeroSlider({
   projects,
-  sliderRef,
-  activeCategoryLabel
+  sliderRef
 }: ProjectHeroSliderProps) {
   const prefersReducedMotion = usePrefersReducedMotion();
   const total = projects.length;
@@ -43,19 +41,16 @@ export function ProjectHeroSlider({
     projects[0] ? [projects[0].id] : []
   );
   const [isDetailOpen, setIsDetailOpen] = useState(false);
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [kenBurnsKey, setKenBurnsKey] = useState(0);
+  const [cardsRevealed, setCardsRevealed] = useState(false);
 
   const sectionRef = useRef<HTMLElement | null>(null);
   const bgStageRef = useRef<HTMLDivElement>(null);
   const bgCurrentRef = useRef<HTMLDivElement>(null);
   const bgNextRef = useRef<HTMLDivElement>(null);
   const cardsTrackRef = useRef<HTMLDivElement>(null);
-  const topProgressRef = useRef<HTMLDivElement>(null);
   const bottomProgressRef = useRef<HTMLDivElement>(null);
-  const searchInputRef = useRef<HTMLInputElement>(null);
 
   const isAnimatingRef = useRef(false);
   const isPausedRef = useRef(false);
@@ -65,7 +60,7 @@ export function ProjectHeroSlider({
   const morphTimerRef = useRef<number | null>(null);
   const touchStartXRef = useRef(0);
 
-  useLockBodyScroll(isDetailOpen || isSearchOpen);
+  useLockBodyScroll(isDetailOpen);
 
   const setCombinedRef = useCallback(
     (node: HTMLElement | null) => {
@@ -101,7 +96,6 @@ export function ProjectHeroSlider({
     setKenBurnsKey((k) => k + 1);
     elapsedBeforePauseRef.current = 0;
     cycleStartTimeRef.current = performance.now();
-    if (topProgressRef.current) topProgressRef.current.style.width = '0%';
     if (bottomProgressRef.current) bottomProgressRef.current.style.width = '0%';
     if (bgCurrentRef.current && projects[0]) {
       bgCurrentRef.current.style.backgroundImage = `url('${projects[0].image}')`;
@@ -110,7 +104,7 @@ export function ProjectHeroSlider({
       bgNextRef.current.style.transition = 'none';
       bgNextRef.current.style.opacity = '0';
     }
-    bgStageRef.current?.querySelectorAll('.morph-clone').forEach((el) => el.remove());
+    sectionRef.current?.querySelectorAll('.morph-clone').forEach((el) => el.remove());
   }, [projects]);
 
   // Preload project images for flicker-free morphing
@@ -120,6 +114,23 @@ export function ProjectHeroSlider({
       img.src = p.image;
     });
   }, [projects]);
+
+  useEffect(() => {
+    const track = cardsTrackRef.current;
+    if (!track || !('IntersectionObserver' in window)) {
+      setCardsRevealed(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry?.isIntersecting) {
+        setCardsRevealed(true);
+        observer.disconnect();
+      }
+    }, { threshold: 0.15 });
+    observer.observe(track);
+    return () => observer.disconnect();
+  }, []);
 
   const showToast = useCallback((msg: string) => {
     setToastMessage(msg);
@@ -153,20 +164,26 @@ export function ProjectHeroSlider({
   const activeProject = projects[heroIndex] ?? projects[0];
   const bgProject = projects[bgIndex] ?? projects[0];
 
-  // Render 3 visible cards + up to 3 buffered incoming cards clipped on the right so they glide smoothly into place
+  // Render the 3 upcoming cards (excluding the active project) plus up to
+  // 3 buffered incoming cards clipped on the right so they glide smoothly
+  // into place.
   const upcomingCards = useMemo(() => {
     if (total <= 1) return [];
     const count = Math.min(VISIBLE_CARDS + 3, total - 1);
     const items: Array<{ project: Project; index: number; slotOffset: number }> = [];
-    for (let offset = 1; offset <= count; offset += 1) {
-      const idx = (trackBaseIndex + offset) % total;
-      items.push({ project: projects[idx], index: idx, slotOffset: offset - 1 });
+    for (let offset = 0; offset < count; offset += 1) {
+      const idx = (trackBaseIndex + 1 + offset) % total;
+      items.push({ project: projects[idx], index: idx, slotOffset: offset });
     }
     return items;
   }, [projects, total, trackBaseIndex]);
 
   const goToSlide = useCallback(
-    (targetIndex: number, sourceCardEl: HTMLElement | null = null) => {
+    (
+      targetIndex: number,
+      sourceCardEl: HTMLElement | null = null,
+      direction: 'forward' | 'reverse' | 'auto' = 'auto'
+    ) => {
       if (isAnimatingRef.current || targetIndex === heroIndex || total <= 1) return;
       const nextProj = projects[targetIndex];
       if (!nextProj) return;
@@ -179,8 +196,7 @@ export function ProjectHeroSlider({
       // Reset timer progress immediately
       elapsedBeforePauseRef.current = 0;
       cycleStartTimeRef.current = performance.now();
-      if (topProgressRef.current) topProgressRef.current.style.width = '0%';
-      if (bottomProgressRef.current) bottomProgressRef.current.style.width = '0%';
+        if (bottomProgressRef.current) bottomProgressRef.current.style.width = '0%';
 
       if (prefersReducedMotion || !bgStage || !bgCurrent || !bgNext) {
         setHeroIndex(targetIndex);
@@ -193,6 +209,124 @@ export function ProjectHeroSlider({
       }
 
       isAnimatingRef.current = true;
+
+      const morphDirection =
+        direction === 'auto'
+          ? (() => {
+              const sourceRect = sourceCardEl?.getBoundingClientRect();
+              if (sourceRect) {
+                const stageRect = bgStage.getBoundingClientRect();
+                const sourceCenter = sourceRect.left + sourceRect.width / 2;
+                const stageCenter = stageRect.left + stageRect.width / 2;
+                return sourceCenter < stageCenter ? 'reverse' : 'forward';
+              }
+              return targetIndex > heroIndex ? 'forward' : 'reverse';
+            })()
+          : direction;
+
+      if (morphDirection === 'reverse') {
+        const currentImage = activeProject.image;
+        const currentBgTransform = bgCurrent
+          ? window.getComputedStyle(bgCurrent).transform
+          : 'none';
+
+        // Render the previous project as the active slide *before* the closing
+        // clone shrinks. The revealed background and the first card then both
+        // show the previous project while the current one collapses into its
+        // card slot, avoiding a duplicate image during the morph.
+        flushSync(() => {
+          setHeroIndex(targetIndex);
+          setBgIndex(targetIndex);
+          setTrackBaseIndex(targetIndex);
+          setStaggerKey((key) => key + 1);
+          setKenBurnsKey((key) => key + 1);
+        });
+
+        const cardsTrackEl = cardsTrackRef.current;
+        const destinationCard =
+          cardsTrackEl?.querySelector<HTMLElement>(
+            `.preview-card[data-index="${heroIndex}"]`
+          ) ??
+          cardsTrackEl?.querySelector<HTMLElement>('.preview-card') ??
+          null;
+
+        if (!cardsTrackEl || !destinationCard) {
+          isAnimatingRef.current = false;
+          return;
+        }
+
+        const destinationRect = destinationCard.getBoundingClientRect();
+        const stageRect = bgStage.getBoundingClientRect();
+        const computedRadius = window.getComputedStyle(destinationCard).borderRadius || '16px';
+        const captionEl = destinationCard.querySelector('.preview-card__caption');
+        const captionHTML = captionEl ? captionEl.outerHTML : '';
+
+        const clone = document.createElement('div');
+        clone.className = 'morph-clone morph-clone--reverse';
+        clone.style.top = '0px';
+        clone.style.left = '0px';
+        clone.style.width = '100%';
+        clone.style.height = '100%';
+        clone.style.borderRadius = '0px';
+        clone.style.transform = 'none';
+        clone.innerHTML = `
+          <img src="${currentImage}" alt="" class="morph-clone-img" />
+          <div class="morph-clone-overlay"></div>
+          ${captionHTML ? `<div class="morph-clone-caption">${captionHTML}</div>` : ''}
+        `;
+        const cloneCaption = clone.querySelector<HTMLElement>('.morph-clone-caption');
+        const cloneOverlay = clone.querySelector<HTMLElement>('.morph-clone-overlay');
+        const cloneImg = clone.querySelector<HTMLImageElement>('.morph-clone-img');
+        const hasBgTransform = Boolean(currentBgTransform && currentBgTransform !== 'none');
+        if (cloneCaption) cloneCaption.style.opacity = '0';
+        if (cloneOverlay) cloneOverlay.style.opacity = '0';
+        if (cloneImg && hasBgTransform) cloneImg.style.transform = currentBgTransform;
+
+        // Keep the destination slot empty while the outgoing image shrinks
+        // into it; the card is revealed once the clone lands.
+        destinationCard.style.transition = 'none';
+        destinationCard.style.opacity = '0';
+        destinationCard.style.pointerEvents = 'none';
+
+        bgStage.appendChild(clone);
+
+        void clone.offsetHeight;
+
+        clone.style.top = `${destinationRect.top - stageRect.top}px`;
+        clone.style.left = `${destinationRect.left - stageRect.left}px`;
+        clone.style.width = `${destinationRect.width}px`;
+        clone.style.height = `${destinationRect.height}px`;
+        clone.style.borderRadius = computedRadius;
+
+        // Ease the current background's Ken Burns zoom back to its card scale
+        // so the hand-off from the full-bleed background is seamless.
+        if (cloneImg && hasBgTransform) {
+          cloneImg.style.transition = 'transform 0.9s cubic-bezier(0.76, 0, 0.24, 1)';
+          cloneImg.style.transform = 'scale(1)';
+        }
+
+        // Fade the card overlay in while the clone shrinks so its starting
+        // appearance matches the full-bleed background and its final
+        // appearance matches the destination card.
+        if (cloneOverlay) {
+          cloneOverlay.style.transition = 'opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1)';
+          cloneOverlay.style.opacity = '1';
+        }
+
+        window.setTimeout(() => {
+          if (cloneCaption) cloneCaption.style.opacity = '1';
+        }, 520);
+
+        morphTimerRef.current = window.setTimeout(() => {
+          destinationCard.style.opacity = '';
+          destinationCard.style.pointerEvents = '';
+          void destinationCard.offsetWidth;
+          destinationCard.style.transition = '';
+          clone.remove();
+          isAnimatingRef.current = false;
+        }, 920);
+        return;
+      }
 
       const resolvedSource =
         sourceCardEl ??
@@ -303,13 +437,13 @@ export function ProjectHeroSlider({
     if (total <= 1) return;
     const nextIdx = (heroIndex + 1) % total;
     const firstCard = cardsTrackRef.current?.querySelector<HTMLElement>('.preview-card') ?? null;
-    goToSlide(nextIdx, firstCard);
+    goToSlide(nextIdx, firstCard, 'forward');
   }, [goToSlide, heroIndex, total]);
 
   const prevSlide = useCallback(() => {
     if (total <= 1) return;
     const prevIdx = (heroIndex - 1 + total) % total;
-    goToSlide(prevIdx, null);
+    goToSlide(prevIdx, null, 'reverse');
   }, [goToSlide, heroIndex, total]);
 
   // 60fps Auto-Play Progress Loop
@@ -320,12 +454,11 @@ export function ProjectHeroSlider({
     let rafId = 0;
 
     const animateProgress = (now: number) => {
-      if (!isPausedRef.current && !isDetailOpen && !isSearchOpen) {
+      if (!isPausedRef.current && !isDetailOpen) {
         const currentElapsed = elapsedBeforePauseRef.current + (now - cycleStartTimeRef.current);
         const ratio = Math.min(currentElapsed / AUTOPLAY_DURATION, 1);
         const pct = `${(ratio * 100).toFixed(2)}%`;
 
-        if (topProgressRef.current) topProgressRef.current.style.width = pct;
         if (bottomProgressRef.current) bottomProgressRef.current.style.width = pct;
 
         if (ratio >= 1 && !isAnimatingRef.current) {
@@ -337,18 +470,11 @@ export function ProjectHeroSlider({
 
     rafId = window.requestAnimationFrame(animateProgress);
     return () => window.cancelAnimationFrame(rafId);
-  }, [isDetailOpen, isSearchOpen, nextSlide, prefersReducedMotion, total]);
+  }, [isDetailOpen, nextSlide, prefersReducedMotion, total]);
 
   // Keyboard navigation when modals open or section is focused/in view
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (isSearchOpen) {
-        if (e.key === 'Escape') {
-          setIsSearchOpen(false);
-          resumeTimer();
-        }
-        return;
-      }
       if (isDetailOpen) {
         if (e.key === 'Escape') {
           setIsDetailOpen(false);
@@ -369,7 +495,7 @@ export function ProjectHeroSlider({
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isDetailOpen, isSearchOpen, nextSlide, prevSlide, resumeTimer]);
+  }, [isDetailOpen, nextSlide, prevSlide, resumeTimer]);
 
   const toggleBookmark = (project: Project) => {
     setBookmarkedIds((prev) => {
@@ -384,19 +510,6 @@ export function ProjectHeroSlider({
     });
   };
 
-  const filteredSearchProjects = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    if (!q) return projects;
-    return projects.filter(
-      (p) =>
-        p.title.toLowerCase().includes(q) ||
-        p.service.toLowerCase().includes(q) ||
-        p.country.toLowerCase().includes(q) ||
-        p.client.toLowerCase().includes(q) ||
-        p.excerpt.toLowerCase().includes(q)
-    );
-  }, [projects, searchQuery]);
-
   if (!activeProject) return null;
 
   const isSaved = bookmarkedIds.includes(activeProject.id);
@@ -404,13 +517,14 @@ export function ProjectHeroSlider({
   return (
     <section
       ref={setCombinedRef}
+      id="realisations-slider"
       className="projects-hero-slider"
       aria-label="Explorateur immersif des réalisations AOS Africa"
       onTouchStart={(e) => {
         touchStartXRef.current = e.changedTouches[0]?.screenX ?? 0;
       }}
       onTouchEnd={(e) => {
-        if (isDetailOpen || isSearchOpen) return;
+        if (isDetailOpen) return;
         const endX = e.changedTouches[0]?.screenX ?? 0;
         const deltaX = endX - touchStartXRef.current;
         if (Math.abs(deltaX) > 50) {
@@ -419,11 +533,6 @@ export function ProjectHeroSlider({
         }
       }}
     >
-      {/* Top Amber Auto-Play Progress Line */}
-      <div className="phs-top-progress" aria-hidden="true">
-        <div ref={topProgressRef} className="phs-top-progress__bar" />
-      </div>
-
       {/* Fullscreen Dynamic Background Stage */}
       <div ref={bgStageRef} className="phs-bg-stage">
         <div
@@ -440,63 +549,13 @@ export function ProjectHeroSlider({
 
       {/* Main 100vh x 100vw Shell */}
       <div className="phs-shell">
-        {/* Top Utility Bar */}
-        <div className="phs-topbar">
-          <div className="phs-topbar__tag">
-            <span className="phs-topbar__dot" />
-            <span>
-              {activeCategoryLabel || 'Toutes les réalisations'} &middot;{' '}
-              {formatIndex(heroIndex)} / {formatIndex(total - 1)}
-            </span>
-          </div>
-
-          <div className="phs-topbar__actions">
-            <button
-              type="button"
-              className="phs-icon-btn"
-              aria-label="Rechercher une réalisation"
-              onClick={() => {
-                setIsSearchOpen(true);
-                pauseTimer();
-                setSearchQuery('');
-                window.setTimeout(() => searchInputRef.current?.focus(), 60);
-              }}
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                <circle cx="11" cy="11" r="8" />
-                <line x1="21" y1="21" x2="16.65" y2="16.65" />
-              </svg>
-            </button>
-
-            <button
-              type="button"
-              className="phs-icon-btn"
-              aria-label="Réalisations enregistrées"
-              onClick={() =>
-                showToast(
-                  bookmarkedIds.length === 1
-                    ? '1 réalisation enregistrée dans votre sélection.'
-                    : `${bookmarkedIds.length} réalisations enregistrées dans votre sélection.`
-                )
-              }
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
-              </svg>
-              {bookmarkedIds.length > 0 && (
-                <span className="phs-saved-badge">{bookmarkedIds.length}</span>
-              )}
-            </button>
-          </div>
-        </div>
-
         {/* Main Hero Split Content (Left Text + Right Lower Carousel) */}
         <div className="phs-main">
           {/* Left Column: Active Project Typography & CTAs */}
           <div className="phs-hero-text" key={`hero-${staggerKey}`}>
             <div className="phs-accent-bar animate-stagger-1" />
             <p className="phs-region animate-stagger-2">
-              {activeProject.service} &mdash; {activeProject.country} ({activeProject.year})
+              {activeProject.service} - {activeProject.country} ({activeProject.year})
             </p>
             <h2 className="phs-title animate-stagger-3">{activeProject.title}</h2>
             <p className="phs-description animate-stagger-4">
@@ -504,23 +563,6 @@ export function ProjectHeroSlider({
             </p>
 
             <div className="phs-cta-row animate-stagger-5">
-              <button
-                type="button"
-                aria-label="Enregistrer ce projet"
-                title="Enregistrer ce projet"
-                className={cn('phs-bookmark-btn', isSaved && 'is-saved')}
-                onClick={() => toggleBookmark(activeProject)}
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill={isSaved ? 'currentColor' : 'none'}
-                  stroke="currentColor"
-                  strokeWidth="2"
-                >
-                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
-                </svg>
-              </button>
-
               <button
                 type="button"
                 className="phs-discover-btn"
@@ -536,7 +578,7 @@ export function ProjectHeroSlider({
 
           {/* Right / Bottom-Right Quadrant: Fixed 3-Card Viewport & Carousel Controls */}
           <div
-            className="phs-carousel-zone"
+            className={cn('phs-carousel-zone', cardsRevealed && 'is-scroll-revealed')}
             onMouseEnter={pauseTimer}
             onMouseLeave={resumeTimer}
           >
@@ -550,20 +592,21 @@ export function ProjectHeroSlider({
                       slotOffset < VISIBLE_CARDS && 'project-tile'
                     )}
                     data-index={index}
+                    style={{ '--card-entry-index': slotOffset } as CSSProperties}
                     role="button"
                     tabIndex={slotOffset < VISIBLE_CARDS ? 0 : -1}
                     aria-hidden={slotOffset >= VISIBLE_CARDS || undefined}
                     aria-label={`Découvrir ${project.title} (${project.country})`}
                     onClick={(e) => {
                       if (!isAnimatingRef.current) {
-                        goToSlide(index, e.currentTarget);
+                        goToSlide(index, e.currentTarget, 'forward');
                       }
                     }}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' || e.key === ' ') {
                         e.preventDefault();
                         if (!isAnimatingRef.current) {
-                          goToSlide(index, e.currentTarget);
+                          goToSlide(index, e.currentTarget, 'forward');
                         }
                       }
                     }}
@@ -615,88 +658,10 @@ export function ProjectHeroSlider({
               <div className="phs-controls__progress">
                 <div ref={bottomProgressRef} className="phs-controls__progress-fill" />
               </div>
-
-              <div className="phs-controls__counter">
-                <span>{formatIndex(heroIndex)}</span>
-              </div>
             </div>
           </div>
         </div>
       </div>
-
-      {/* Quick Search Overlay Modal */}
-      {isSearchOpen && (
-        <div
-          className="phs-modal-backdrop phs-modal-backdrop--search"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) {
-              setIsSearchOpen(false);
-              resumeTimer();
-            }
-          }}
-        >
-          <div className="phs-search-modal" role="dialog" aria-modal="true" aria-label="Rechercher un projet">
-            <div className="phs-search-modal__bar">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <circle cx="11" cy="11" r="8" />
-                <line x1="21" y1="21" x2="16.65" y2="16.65" />
-              </svg>
-              <input
-                ref={searchInputRef}
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Rechercher un projet, client, pays ou service..."
-              />
-              <button
-                type="button"
-                className="phs-esc-btn"
-                onClick={() => {
-                  setIsSearchOpen(false);
-                  resumeTimer();
-                }}
-              >
-                ESC
-              </button>
-            </div>
-
-            <div className="phs-search-modal__results custom-scroll">
-              {filteredSearchProjects.length === 0 ? (
-                <p className="phs-search-modal__empty">
-                  Aucun projet trouvé pour &ldquo;{searchQuery}&rdquo;
-                </p>
-              ) : (
-                filteredSearchProjects.map((item) => {
-                  const originalIdx = projects.findIndex((p) => p.id === item.id);
-                  return (
-                    <button
-                      type="button"
-                      key={item.id}
-                      className="phs-search-item"
-                      onClick={() => {
-                        setIsSearchOpen(false);
-                        resumeTimer();
-                        if (originalIdx >= 0) goToSlide(originalIdx, null);
-                      }}
-                    >
-                      <div className="phs-search-item__left">
-                        <img src={item.image} alt={item.title} />
-                        <div>
-                          <p className="phs-search-item__meta">
-                            {item.service} &middot; {item.country}
-                          </p>
-                          <p className="phs-search-item__title">{item.title}</p>
-                        </div>
-                      </div>
-                      <span className="phs-search-item__num">{formatIndex(originalIdx)}</span>
-                    </button>
-                  );
-                })
-              )}
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Glassmorphic Project Detail Modal */}
       {isDetailOpen && (

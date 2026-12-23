@@ -27,11 +27,9 @@ export default function BlogPostPage() {
   return (
     <article className="blog-post">
       <PageHero
-        eyebrow={`${post.category} — ${post.dateLabel}`}
         title={post.title}
         subtitle={post.excerpt}
         image={post.image}
-        breadcrumb="Blog"
       />
 
       <section className="section blog-post__body">

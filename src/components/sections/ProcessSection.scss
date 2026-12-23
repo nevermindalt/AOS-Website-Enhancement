@@ -3,63 +3,66 @@
 
 .process-section {
   overflow: hidden;
-}
 
-.process-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: $space-6;
-}
+  :where(&) {
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: $space-6;
+      background: transparent;
+    }
 
-.process-step {
-  position: relative;
-  padding: $space-6;
-  border: 1px solid var(--color-border);
-  border-radius: $radius-md;
-  background: var(--color-bg-elevated);
-  will-change: transform, opacity;
+    .process-step {
+      position: relative;
+      padding: $space-6;
+      border: 1px solid var(--color-border);
+      border-radius: $radius-md;
+      background: var(--color-bg-elevated);
+      will-change: transform, opacity;
 
-  &__number {
-    display: block;
-    margin-bottom: $space-4;
-    font-family: $font-display;
-    font-size: clamp(2.5rem, 4vw, 3.4rem);
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.05em;
-    color: var(--color-gold);
-  }
+      &__number {
+        display: block;
+        margin-bottom: $space-4;
+        font-family: $font-display;
+        font-size: clamp(2.5rem, 4vw, 3.4rem);
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.05em;
+        color: var(--color-gold);
+      }
 
-  &__line {
-    width: 42px;
-    height: 2px;
-    margin-bottom: $space-5;
-    background: var(--color-border);
-  }
+      &__line {
+        width: 42px;
+        height: 2px;
+        margin-bottom: $space-5;
+        background: var(--color-border);
+      }
 
-  h3 {
-    margin-bottom: $space-2;
-    font-size: 1.15rem;
-    color: var(--color-heading);
-  }
+      h3 {
+        margin-bottom: $space-2;
+        font-size: 1.15rem;
+        color: var(--color-heading);
+      }
 
-  p {
-    margin: 0;
-    color: var(--color-text-muted);
-    font-size: 0.86rem;
-    line-height: 1.7;
-  }
-}
+      p {
+        margin: 0;
+        color: var(--color-text-muted);
+        font-size: 0.86rem;
+        line-height: 1.7;
+      }
+    }
 
-@include respond(md) {
-  .process-grid {
-    grid-template-columns: 1fr;
-  }
-}
+    @include respond(md) {
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+    }
 
-@media (prefers-reduced-motion: reduce) {
-  .process-step {
-    transform: none !important;
-    opacity: 1 !important;
+    @media (prefers-reduced-motion: reduce) {
+      .process-step {
+        transform: none !important;
+        opacity: 1 !important;
+      }
+    }
   }
 }

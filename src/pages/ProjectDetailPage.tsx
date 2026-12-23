@@ -31,11 +31,9 @@ export default function ProjectDetailPage() {
   return (
     <article className="project-detail">
       <PageHero
-        eyebrow={`${project.service} — ${project.year}`}
         title={project.title}
         subtitle={project.excerpt}
         image={project.image}
-        breadcrumb="Réalisations"
       >
         <div className="project-hero-meta">
           <span>
@@ -94,7 +92,7 @@ export default function ProjectDetailPage() {
                       onClick={() => setLightboxIndex(index)}
                       aria-label={`Ouvrir ${project.title}, visuel ${index + 1}`}
                     >
-                      <img src={image} alt={`${project.title} — visuel ${index + 1}`} loading="lazy" />
+                      <img src={image} alt={`${project.title} - visuel ${index + 1}`} loading="lazy" />
                     </button>
                   </Reveal>
                 ))}

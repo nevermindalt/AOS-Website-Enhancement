@@ -25,61 +25,61 @@
     &:hover {
       border-color: var(--color-gold);
     }
-  }
 
-  &__number {
-    position: absolute;
-    top: 14px;
-    right: 16px;
-    color: rgba(60, 29, 11, 0.14);
-    font-size: 1.8rem;
-    font-weight: 700;
-  }
+    .services-orbit__number {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      color: rgba(60, 29, 11, 0.14);
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
 
-  &__head {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 10px;
-    padding-right: 34px;
-  }
+    .services-orbit__head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      padding-right: 34px;
 
-  &__icon {
-    display: grid;
-    place-items: center;
-    flex: none;
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
-    background: var(--color-gold-soft);
-    color: var(--color-accent);
-  }
+      .services-orbit__icon {
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: var(--color-gold-soft);
+        color: var(--color-accent);
+      }
 
-  h3 {
-    margin: 0;
-    color: var(--color-heading);
-    font-size: 1rem;
-    line-height: 1.25;
-  }
+      h3 {
+        margin: 0;
+        color: var(--color-heading);
+        font-size: 1rem;
+        line-height: 1.25;
+      }
+    }
 
-  p {
-    margin: 0;
-    color: var(--color-text-muted);
-    font-size: 0.76rem;
-    line-height: 1.45;
-  }
+    p {
+      margin: 0;
+      color: var(--color-text-muted);
+      font-size: 0.76rem;
+      line-height: 1.45;
+    }
 
-  &__arrow {
-    position: absolute;
-    right: 16px;
-    bottom: 16px;
-    display: grid;
-    place-items: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background: #f77a0b;
-    color: #fff;
+    .services-orbit__arrow {
+      position: absolute;
+      right: 16px;
+      bottom: 16px;
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #f77a0b;
+      color: #fff;
+    }
   }
 }
 

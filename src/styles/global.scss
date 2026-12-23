@@ -15,7 +15,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(#{$header-height} + 1.5rem);
+  scroll-padding-top: calc(#{$header-height} + 2.25rem);
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
 }

@@ -9,13 +9,13 @@ export const site = {
   url: 'https://www.aos.africa',
   address: {
     line1: 'Villa AOS, 276 Rue les Cassolettes',
-    line2: '00214, Cocody — District d’Abidjan',
+    line2: '00214, Cocody - District d’Abidjan',
     line3: 'Côte d’Ivoire'
   },
   phones: ['+225 27 22 59 13 05', '+225 01 71 69 69 35'],
   phoneHrefs: ['tel:+2252722591305', 'tel:+2250171696935'],
   emails: ['abidjan@aos.africa', 'ouagadougou@aos.africa', 'info@aos.africa'],
-  hours: 'Lundi — Vendredi, 08h30 — 18h00',
+  hours: 'Lundi - Vendredi, 08h30 - 18h00',
   logos: {
     mark: '/assets/images/elementor/thumbs/AOS-AFRICA-qm4spv6c6xjtknogn3st04ua9b7p4pjbxyhdxiwz5s.png',
     full: '/assets/images/elementor/thumbs/Aos-logo-1-qm4spqh58rdp7qenae1iukqhi0069gltoq8rn9p62o.png'
@@ -28,8 +28,8 @@ export const navigation: NavItem[] = [
   { label: 'Métiers', to: '/services' },
   { label: 'Réalisations', to: '/realisations' },
   { label: 'Équipe', to: '/equipe' },
-  { label: 'Blog', to: '/blog' },
-  { label: 'FAQ', to: '/faq' }
+  { label: 'FAQ', to: '/faq' },
+  { label: 'Contact', to: '/contact' }
 ];
 
 export const footerColumns: FooterColumn[] = [

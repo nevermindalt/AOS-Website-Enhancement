@@ -109,7 +109,7 @@ export function TestimonialSlider() {
                       className={cn('testimonial-dot', index === activeIndex && 'is-active')}
                       role="tab"
                       aria-selected={index === activeIndex}
-                      aria-label={`Témoignage ${index + 1} — ${testimonial.author}`}
+                      aria-label={`Témoignage ${index + 1} - ${testimonial.author}`}
                       onClick={() => goTo(index)}
                     />
                   ))}

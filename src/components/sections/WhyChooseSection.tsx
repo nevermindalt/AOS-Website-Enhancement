@@ -1,6 +1,10 @@
+import { useEffect, useRef } from 'react';
 import { Icon } from '../ui/Icon';
 import { Reveal } from '../ui/Reveal';
 import { Button } from '../ui/Button';
+import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
+import { useScrollFrame } from '../../hooks/useScrollFrame';
+import { applyStairReveal } from '../../utils/stairReveal';
 import './WhyChooseSection.scss';
 
 const strengths = [
@@ -17,6 +21,27 @@ const strengths = [
 ];
 
 export function WhyChooseSection() {
+  const whyGridRef = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = usePrefersReducedMotion();
+
+  useScrollFrame(() => {
+    const grid = whyGridRef.current;
+    if (!grid) return;
+
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>('.strength-item'));
+    if (!cards.length) return;
+
+    applyStairReveal(grid, cards, { startRatio: 0.95, endRatio: 0.58 });
+  }, !prefersReducedMotion);
+
+  useEffect(() => {
+    if (!prefersReducedMotion) return;
+    whyGridRef.current?.querySelectorAll<HTMLElement>('.strength-item').forEach((card) => {
+      card.style.removeProperty('transform');
+      card.style.removeProperty('opacity');
+    });
+  }, [prefersReducedMotion]);
+
   return (
     <section className="section why-choose-section">
       <div className="container">
@@ -43,7 +68,7 @@ export function WhyChooseSection() {
               </p>
             </div>
 
-            <div className="why2">
+            <div className="why2" ref={whyGridRef}>
               {strengths.map((item) => (
                 <div className="glass strength-item" key={item.title}>
                   <span className="strength-item__icon" aria-hidden="true">

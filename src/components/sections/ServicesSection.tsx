@@ -23,9 +23,21 @@ export function ServicesSection() {
     const isDesktop = window.matchMedia('(min-width: 900px)').matches;
 
     if (!isDesktop) {
-      cards.forEach((card) => {
-        card.style.removeProperty('transform');
-        card.style.removeProperty('opacity');
+      const vh = window.innerHeight;
+      const start = vh * 0.96;
+      const end = vh * 0.52;
+      const travel = Math.max(1, start - end);
+      const fromX = Math.min(140, window.innerWidth * 0.24);
+
+      cards.forEach((card, index) => {
+        const rect = card.getBoundingClientRect();
+        const progress = clamp01((start - rect.top) / travel);
+        const eased = progress * progress * (3 - 2 * progress);
+        const direction = index % 2 === 0 ? -1 : 1;
+        const x = direction * (1 - eased) * fromX;
+
+        card.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
+        card.style.opacity = (0.14 + 0.86 * eased).toFixed(3);
       });
       return;
     }

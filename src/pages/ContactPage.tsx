@@ -19,11 +19,9 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        eyebrow="Contact"
         title="Nous sommes là pour vous."
         subtitle="Une question, un projet, une ambition ? Notre équipe vous répond et vous accompagne dans la construction de votre prochaine étape."
         image={heroImages.agencyMain}
-        breadcrumb="Contact"
         actions={
           <Button href={site.phoneHrefs[1]} variant="gold" icon="phone" iconPosition="left">
             {site.phones[1]}
@@ -80,7 +78,7 @@ export default function ContactPage() {
               <Icon name="map-pin" size={28} />
             </div>
             <div className="contact-map__card">
-              <strong>AOS Africa — Siège</strong>
+              <strong>AOS Africa - Siège</strong>
               <span>276 Rue les Cassolettes, Cocody</span>
               <small>Abidjan, Côte d’Ivoire</small>
             </div>

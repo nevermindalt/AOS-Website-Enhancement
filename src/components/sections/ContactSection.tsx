@@ -87,7 +87,7 @@ export function ContactSection({ id = 'contact', variant = 'default', className 
       values.message
     ].join('\n');
 
-    window.location.href = `mailto:${site.emails[0]}?subject=${encodeURIComponent(`Contact depuis le site — ${values.subject}`)}&body=${encodeURIComponent(mailBody)}`;
+    window.location.href = `mailto:${site.emails[0]}?subject=${encodeURIComponent(`Contact depuis le site - ${values.subject}`)}&body=${encodeURIComponent(mailBody)}`;
     setSubmitted(true);
   };
 
@@ -117,7 +117,7 @@ export function ContactSection({ id = 'contact', variant = 'default', className 
 
         <div className="contact-card">
           <aside className="contact-info">
-            <span className="eyebrow">AOS Africa — Abidjan</span>
+            <span className="eyebrow">AOS Africa - Abidjan</span>
             <h2>Nous sommes là pour vous.</h2>
             <p className="contact-info__intro">
               Une équipe disponible, à l’écoute de vos réalités, pour vous proposer une réponse claire

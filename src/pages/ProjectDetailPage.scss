@@ -1,6 +1,38 @@
 @use '../styles/variables' as *;
 @use '../styles/mixins' as *;
 
+.project-detail {
+  &__body {
+    background: var(--color-bg);
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1.35fr 0.65fr;
+    align-items: start;
+    gap: clamp(2.5rem, 5vw, 5rem);
+  }
+
+  &__aside {
+    position: sticky;
+    top: calc(#{$header-height-compact} + 2rem);
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+  }
+
+  @include respond(lg) {
+    &__grid {
+      grid-template-columns: 1fr;
+    }
+
+    &__aside {
+      position: static;
+      max-width: 560px;
+    }
+  }
+}
+
 .project-hero-meta {
   display: flex;
   flex-wrap: wrap;
@@ -25,17 +57,10 @@
     letter-spacing: 0.12em;
     text-transform: uppercase;
   }
-}
 
-.project-detail__body {
-  background: var(--color-bg);
-}
-
-.project-detail__grid {
-  display: grid;
-  grid-template-columns: 1.35fr 0.65fr;
-  align-items: start;
-  gap: clamp(2.5rem, 5vw, 5rem);
+  @include respond(sm) {
+    gap: $space-4;
+  }
 }
 
 .project-facts {
@@ -70,6 +95,14 @@
     font-weight: 600;
     line-height: 1.45;
   }
+
+  @include respond(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include respond(sm) {
+    grid-template-columns: 1fr;
+  }
 }
 
 .project-narrative {
@@ -86,10 +119,16 @@
     color: var(--color-text-muted);
     font-size: 0.96rem;
     line-height: 1.85;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
   }
 
-  p:last-child {
-    margin-bottom: 0;
+  @include respond(sm) {
+    p {
+      font-size: 0.9rem;
+    }
   }
 }
 
@@ -111,21 +150,11 @@
   }
 }
 
-.project-detail__aside {
-  position: sticky;
-  top: calc(#{$header-height-compact} + 2rem);
-  display: flex;
-  flex-direction: column;
-  gap: $space-4;
-}
-
 .project-side-card {
   padding: $space-6;
   border: 1px solid var(--color-border);
   border-radius: $radius-md;
-  background:
-    radial-gradient(circle at 100% 0%, var(--color-gold-soft), transparent 48%),
-    var(--color-bg-elevated);
+  background: var(--color-bg-elevated);
 
   .eyebrow {
     font-size: 0.62rem;
@@ -263,36 +292,5 @@
     @include respond(sm) {
       grid-template-columns: 1fr;
     }
-  }
-}
-
-@include respond(lg) {
-  .project-detail__grid {
-    grid-template-columns: 1fr;
-  }
-
-  .project-detail__aside {
-    position: static;
-    max-width: 560px;
-  }
-}
-
-@include respond(md) {
-  .project-facts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@include respond(sm) {
-  .project-hero-meta {
-    gap: $space-4;
-  }
-
-  .project-facts {
-    grid-template-columns: 1fr;
-  }
-
-  .project-narrative p {
-    font-size: 0.9rem;
   }
 }

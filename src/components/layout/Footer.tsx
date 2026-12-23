@@ -12,13 +12,19 @@ export function Footer() {
         <div className="footer-brand">
           <img
             src={site.logos.full}
-            alt="AOS Africa — Unleashing Africa’s Potential"
-            className="footer-brand__logo"
+            alt="AOS Africa - Unleashing Africa’s Potential"
+            className="footer-brand__logo footer-brand__logo--dark"
+            loading="lazy"
+          />
+          <img
+            src={site.logos.mark}
+            alt="AOS Africa"
+            className="footer-brand__logo footer-brand__logo--light"
             loading="lazy"
           />
           <p className="footer-brand__legal">
             <strong>AOS AFRICA</strong> est la dénomination commerciale de <strong>CACE Sarl</strong>{' '}
-            (Compagnie Africaine de Communication et d’Événementiel) — {site.address.line1},{' '}
+            (Compagnie Africaine de Communication et d’Événementiel) - {site.address.line1},{' '}
             {site.address.line2.replace('00214, ', '00214 ')}, {site.address.line3}.
           </p>
           <div className="social-links" aria-label="Réseaux sociaux AOS Africa">
@@ -71,7 +77,7 @@ export function Footer() {
 
       <div className="container footer-bottom">
         <p>
-          Copyright &copy; {year} AOS AFRICA By CACE Sarl — Tous droits réservés.
+          Copyright &copy; {year} AOS AFRICA By CACE Sarl - Tous droits réservés.
         </p>
         <p>{site.tagline}</p>
       </div>

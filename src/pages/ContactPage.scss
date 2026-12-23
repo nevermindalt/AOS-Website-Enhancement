@@ -16,6 +16,9 @@
     flex-direction: column;
     gap: $space-4;
     margin-block: $space-6;
+    padding: $space-5;
+    border-radius: $radius-md;
+    background: var(--color-bg-elevated);
 
     > div {
       display: flex;
@@ -30,6 +33,16 @@
         margin-top: 0.12rem;
         color: var(--color-accent);
       }
+    }
+  }
+
+  @include respond(lg) {
+    &__grid {
+      grid-template-columns: 1fr;
+    }
+
+    &__copy {
+      max-width: 680px;
     }
   }
 }
@@ -156,6 +169,14 @@
       bottom: 11%;
     }
   }
+
+  @include respond(lg) {
+    min-height: 400px;
+  }
+
+  @include respond(sm) {
+    min-height: 340px;
+  }
 }
 
 @keyframes map-pulse {
@@ -168,25 +189,5 @@
   100% {
     transform: scale(1.7);
     opacity: 0;
-  }
-}
-
-@include respond(lg) {
-  .contact-location__grid {
-    grid-template-columns: 1fr;
-  }
-
-  .contact-location__copy {
-    max-width: 680px;
-  }
-
-  .contact-map {
-    min-height: 400px;
-  }
-}
-
-@include respond(sm) {
-  .contact-map {
-    min-height: 340px;
   }
 }

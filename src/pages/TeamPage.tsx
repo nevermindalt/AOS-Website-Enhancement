@@ -82,11 +82,9 @@ export default function TeamPage() {
   return (
     <>
       <PageHero
-        eyebrow="Notre équipe"
         title="Des talents complémentaires, une même exigence."
         subtitle="Vision stratégique, maîtrise financière, direction de clientèle et audace créative : notre équipe dirigeante fait dialoguer les expertises pour servir vos ambitions."
         image="/assets/images/2023/12/aos8-min.jpg"
-        breadcrumb="Équipe"
         actions={
           <Button to="/contact" variant="gold" icon="arrow-right" cursorLabel="Candidature">
             Rejoindre l’équipe
@@ -118,7 +116,7 @@ export default function TeamPage() {
               Nous avons créé un espace où la créativité se fond harmonieusement avec la stratégie.
               Plus qu’une accroche, cela résume l’essence de notre approche.
             </p>
-            <span className="team-page-quote__signature">AOS Africa — Notre ADN</span>
+            <span className="team-page-quote__signature">AOS Africa - Notre ADN</span>
           </Reveal>
         </div>
       </section>

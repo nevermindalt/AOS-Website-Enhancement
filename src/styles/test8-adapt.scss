@@ -1,5 +1,5 @@
 /* =========================================================
-   TEST-8 ADAPTATION — MOTIF LAYER, THEME HARMONY & SHARED POLISH
+   TEST-8 ADAPTATION -- MOTIF LAYER, THEME HARMONY & SHARED POLISH
    ========================================================= */
 
 :root {
@@ -12,6 +12,7 @@
   --test8-bg-rgb: 253, 246, 241;
   --test8-text: #2a201b;
   --test8-muted: #6f5f53;
+  --test8-motif-opacity: 0.07;
 }
 
 [data-theme='dark'] {
@@ -24,13 +25,13 @@
 .app-shell .app-main {
   position: relative;
   isolation: isolate;
-  background-color: var(--test8-cream);
+  background-color: var(--color-bg);
   color: var(--test8-text);
   transition: background-color 0.35s ease, color 0.35s ease;
 }
 
 [data-theme='dark'] .app-shell .app-main {
-  background-color: var(--test8-brown-deep);
+  background-color: var(--color-bg);
 }
 
 .app-shell .app-main::before {
@@ -43,7 +44,7 @@
   background-repeat: repeat;
   background-position: 0 0;
   filter: grayscale(1) contrast(1.1);
-  opacity: 0.07;
+  opacity: var(--test8-motif-opacity);
   pointer-events: none;
   transition: opacity 0.35s ease, filter 0.35s ease;
 }
@@ -51,7 +52,7 @@
 [data-theme='dark'] .app-shell .app-main::before {
   background-image: url('/test-8/img/motif-dark.png');
   filter: grayscale(1) brightness(1.85);
-  opacity: 0.16;
+  opacity: var(--test8-motif-opacity);
 }
 
 .app-main > * {
@@ -80,10 +81,9 @@
 }
 
 /* Dark signature sections stay rich espresso with subtle B&W motif texture */
-.app-main .section--espresso,
+.app-main .section--espresso:not(.team-awards-section),
 .app-main .impact-band,
-.app-main .poles-section,
-.app-main .team-awards-section {
+.app-main .poles-section {
   position: relative;
   background:
     radial-gradient(700px 520px at 88% 8%, rgba(202, 134, 95, 0.14), transparent 65%),
@@ -91,9 +91,8 @@
   color: #efe6db;
 }
 
-.app-main .section--espresso::before,
-.app-main .poles-section::before,
-.app-main .team-awards-section::before {
+.app-main .section--espresso:not(.team-awards-section)::before,
+.app-main .poles-section::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -102,15 +101,19 @@
   background-size: 780px auto;
   background-repeat: repeat;
   filter: grayscale(1) brightness(1.85);
-  opacity: 0.12;
+  opacity: var(--test8-motif-opacity);
   pointer-events: none;
 }
 
-.app-main .section--espresso > *,
-.app-main .poles-section > *,
-.app-main .team-awards-section > * {
+.app-main .section--espresso:not(.team-awards-section) > *,
+.app-main .poles-section > * {
   position: relative;
   z-index: 1;
+}
+
+.app-main .section.team-awards-section {
+  background: var(--color-bg-alt);
+  color: var(--color-text);
 }
 
 /* Typography & Eyebrows */
@@ -138,8 +141,10 @@
 
 .app-main .eyebrow::before {
   content: '';
-  width: 34px;
-  height: 2px;
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
   background: var(--test8-copper);
 }
 
@@ -149,26 +154,22 @@
   font-style: italic;
 }
 
-.app-main .section--espresso p,
-.app-main .section--espresso .section-subtitle,
+.app-main .section--espresso:not(.team-awards-section) p,
+.app-main .section--espresso:not(.team-awards-section) .section-subtitle,
 .app-main .impact-band p,
-.app-main .poles-section p,
-.app-main .team-awards-section p {
+.app-main .poles-section p {
   color: #c2b2a3;
 }
 
-.app-main .section--espresso h1,
-.app-main .section--espresso h2,
-.app-main .section--espresso h3,
+.app-main .section--espresso:not(.team-awards-section) h1,
+.app-main .section--espresso:not(.team-awards-section) h2,
+.app-main .section--espresso:not(.team-awards-section) h3,
 .app-main .impact-band h1,
 .app-main .impact-band h2,
 .app-main .impact-band h3,
 .app-main .poles-section h1,
 .app-main .poles-section h2,
-.app-main .poles-section h3,
-.app-main .team-awards-section h1,
-.app-main .team-awards-section h2,
-.app-main .team-awards-section h3 {
+.app-main .poles-section h3 {
   color: #ffffff;
 }
 
@@ -178,57 +179,6 @@
 .app-main .filter-btn.active,
 .app-main .testimonial-dot.is-active {
   border-radius: 999px;
-}
-
-/* Page Hero — full-viewport (matches the home hero) */
-.app-main .page-hero {
-  width: 100vw;
-  min-height: 100vh;
-  margin: 0;
-  border-radius: 0;
-  align-items: center;
-  background: var(--test8-brown-deep);
-  padding-top: calc(88px + clamp(24px, 4.6vw, 64px));
-  padding-bottom: clamp(24px, 4.6vw, 64px);
-}
-
-.app-main .page-hero::after {
-  display: none;
-}
-
-.app-main .page-hero__media {
-  inset: 0;
-}
-
-.app-main .page-hero__media img {
-  width: 68%;
-  margin-left: auto;
-  object-position: center;
-}
-
-.app-main .page-hero__inner {
-  padding-inline: clamp(28px, 4.6vw, 72px);
-}
-
-.app-main .page-hero__title {
-  max-width: 12.5em;
-  font-size: clamp(2rem, 3.9vw, 3.5rem);
-  line-height: 1.1;
-  font-weight: 500;
-}
-
-.app-main .page-hero__subtitle {
-  max-width: 30em;
-  color: #c2b2a3;
-  font-size: clamp(15px, 1.35vw, 20px);
-  line-height: 1.55;
-}
-
-.app-main .page-hero__breadcrumb {
-  color: #cbbcae;
-  text-transform: uppercase;
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
 }
 
 /* Elevated Theme-Aware Cards */
@@ -254,15 +204,9 @@
 
 [data-theme='dark'] .app-main .why-card,
 [data-theme='dark'] .app-main .pillar-panel,
-[data-theme='dark'] .app-main .strength-item,
-[data-theme='dark'] .app-main .process-step,
-[data-theme='dark'] .app-main .team-value-card,
-[data-theme='dark'] .app-main .glass,
 [data-theme='dark'] .app-main .service-catalog__item,
 [data-theme='dark'] .app-main .contact-form-wrap,
-[data-theme='dark'] .app-main .contact-location__details,
 [data-theme='dark'] .app-main .project-facts,
-[data-theme='dark'] .app-main .project-side-card,
 [data-theme='dark'] .app-main .blog-side-card {
   background: rgba(42, 22, 10, 0.88);
   border-color: rgba(255, 255, 255, 0.09);
@@ -382,38 +326,4 @@
 .app-main .not-found p,
 .app-main .not-found a {
   color: #efe6db;
-}
-
-@media (max-width: 800px) {
-  .app-main .page-hero {
-    min-height: 100vh;
-    align-items: flex-end;
-    border-radius: 0;
-    padding-top: calc(76px + 24px);
-    padding-bottom: 56px;
-  }
-
-  .app-main .page-hero__media {
-    border-radius: 0;
-  }
-
-  .app-main .page-hero__media img {
-    width: 100%;
-    height: 62%;
-  }
-
-  .app-main .page-hero__inner {
-    padding-inline: 24px;
-  }
-
-  .app-main .page-hero__actions,
-  .app-main .page-hero__actions .btn {
-    width: 100%;
-  }
-}
-
-@media (max-width: 620px) {
-  .app-main .page-hero {
-    width: 100vw;
-  }
 }

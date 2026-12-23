@@ -4,6 +4,7 @@
 .btn {
   position: relative;
   display: inline-flex;
+  max-width: fit-content;
   align-items: center;
   justify-content: center;
   gap: 0.65rem;
@@ -67,13 +68,12 @@
 
 .btn--primary {
   background: var(--color-espresso);
-  border-color: rgba(195, 172, 126, 0.28);
+  border: 0;
   color: var(--color-white);
   box-shadow: 0 10px 26px rgba(60, 29, 11, 0.22);
 
   &:hover {
     background: var(--color-espresso-soft);
-    border-color: var(--color-gold);
     box-shadow: 0 16px 34px rgba(60, 29, 11, 0.32);
   }
 }
@@ -114,13 +114,12 @@
 
 .btn--light {
   background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.34);
+  border: 0;
   color: var(--color-white);
   backdrop-filter: blur(10px);
 
   &:hover {
     background: var(--color-white);
-    border-color: var(--color-white);
     color: var(--color-espresso);
   }
 }

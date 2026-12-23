@@ -12,11 +12,9 @@ export default function FaqPage() {
   return (
     <>
       <PageHero
-        eyebrow="Foire aux questions"
         title="Les réponses avant de commencer."
         subtitle="Bienvenue dans notre section FAQ. Nous répondons ici aux questions les plus fréquentes sur l’agence, nos services et notre approche. Si vous ne trouvez pas votre réponse, contactez-nous."
         image="/assets/images/2023/12/cheerful-confident-mature-african-american-businessman-in-glasses-and-casual-working-on-laptop-in.jpg"
-        breadcrumb="FAQ"
       />
 
       <FaqSection variant="page" />

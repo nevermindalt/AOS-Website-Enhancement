@@ -24,7 +24,6 @@ export default function ProjectsPage() {
 
   const visibleProjects =
     activeFilter === 'all' ? projects : projects.filter((project) => project.category === activeFilter);
-  const activeCategory = projectCategories.find((category) => category.id === activeFilter);
 
   // Re-evaluate the AfricaDots morph targets when a filter swaps visible projects.
   useEffect(() => {
@@ -37,11 +36,9 @@ export default function ProjectsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Portfolio AOS Africa"
         title="Des idées qui laissent une empreinte."
         subtitle="Campagnes 360°, identités visuelles, dispositifs institutionnels et activations terrain : voici comment nous libérons le potentiel des marques."
         image={heroImages.agencySecondary}
-        breadcrumb="Réalisations"
         actions={
           <Button to="/contact" variant="gold" icon="arrow-right" cursorLabel="Parlons">
             Imaginer votre prochain projet
@@ -49,7 +46,7 @@ export default function ProjectsPage() {
         }
       />
 
-      <section className="projects-intro">
+      <section id="projets" className="projects-intro">
         <div className="container">
           <Reveal className="af-morph-card">
             <div className="af-morph-card__meta">
@@ -82,13 +79,7 @@ export default function ProjectsPage() {
 
       <ProjectShowcase gridRef={gridRef} />
 
-      <ProjectHeroSlider
-        projects={visibleProjects}
-        sliderRef={gridRef}
-        activeCategoryLabel={
-          activeFilter === 'all' ? 'Toutes les réalisations' : activeCategory?.label
-        }
-      />
+      <ProjectHeroSlider projects={visibleProjects} sliderRef={gridRef} />
 
       <ClientsSection compact plain />
       <CtaBanner

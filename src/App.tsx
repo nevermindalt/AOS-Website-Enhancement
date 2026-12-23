@@ -6,12 +6,11 @@ import ServicesPage from './pages/ServicesPage';
 import ProjectsPage from './pages/ProjectsPage';
 import ProjectDetailPage from './pages/ProjectDetailPage';
 import TeamPage from './pages/TeamPage';
-import BlogPage from './pages/BlogPage';
-import BlogPostPage from './pages/BlogPostPage';
 import ContactPage from './pages/ContactPage';
 import FaqPage from './pages/FaqPage';
 import NotFoundPage from './pages/NotFoundPage';
 import './styles/test8-adapt.scss';
+import './styles/theme.scss';
 
 export default function App() {
   return (
@@ -25,8 +24,8 @@ export default function App() {
         <Route path="realisations/:slug" element={<ProjectDetailPage />} />
         <Route path="equipe" element={<TeamPage />} />
         <Route path="team" element={<Navigate to="/equipe" replace />} />
-        <Route path="blog" element={<BlogPage />} />
-        <Route path="blog/:slug" element={<BlogPostPage />} />
+        <Route path="blog" element={<Navigate to="/" replace />} />
+        <Route path="blog/:slug" element={<Navigate to="/" replace />} />
         <Route path="contact" element={<ContactPage />} />
         <Route path="faq" element={<FaqPage />} />
         <Route path="*" element={<NotFoundPage />} />

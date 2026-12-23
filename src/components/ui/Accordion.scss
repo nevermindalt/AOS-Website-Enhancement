@@ -2,10 +2,25 @@
 @use '../../styles/mixins' as *;
 
 .accordion {
-  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
 
   &__item {
-    border-bottom: 1px solid var(--color-border);
+    border: 1px solid var(--color-border);
+    border-radius: $radius-md;
+
+    &.is-open {
+      .accordion__panel {
+        grid-template-rows: 1fr;
+      }
+
+      .accordion__icon {
+        transform: rotate(180deg);
+        border-color: var(--color-accent);
+        color: var(--color-accent);
+      }
+    }
   }
 
   &__heading {
@@ -17,7 +32,7 @@
     align-items: flex-start;
     gap: $space-4;
     width: 100%;
-    padding: $space-5 0;
+    padding: $space-4 $space-5;
     text-align: left;
     color: var(--color-heading);
     transition: color $transition-fast;
@@ -84,34 +99,21 @@
     p {
       max-width: 76ch;
       margin: 0;
-      padding: 0 0 $space-5 calc(2ch + #{$space-4});
+      padding: 0 $space-5 $space-5 calc(#{$space-5} + 2ch + #{$space-4});
       color: var(--color-text-muted);
       font-size: 0.92rem;
       line-height: 1.75;
     }
   }
 
-  &__item.is-open {
-    .accordion__panel {
-      grid-template-rows: 1fr;
-    }
-
-    .accordion__icon {
-      transform: rotate(180deg);
-      border-color: var(--color-accent);
-      color: var(--color-accent);
-    }
-  }
-
   @include respond(sm) {
     &__trigger {
       gap: $space-3;
-      padding: $space-4 0;
+      padding: $space-4;
     }
 
     &__panel-inner p {
-      padding-left: 0;
-      padding-bottom: $space-4;
+      padding: 0 $space-4 $space-4;
     }
   }
 }

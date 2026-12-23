@@ -28,11 +28,9 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero
-        eyebrow="Nos métiers"
         title="Un mix d’expertises 360°."
         subtitle="Notre vrai métier : trouver les idées qui apportent des solutions. Nous maîtrisons tous les supports de communication pour couvrir l’ensemble des problématiques média, hors-média et terrain."
         image={heroImages.agencySecondary}
-        breadcrumb="Métiers"
         actions={
           <>
             <Button to="/contact" variant="gold" icon="arrow-right" cursorLabel="Parlons">

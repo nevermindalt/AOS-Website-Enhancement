@@ -10,6 +10,7 @@ interface ClientsSectionProps {
   compact?: boolean;
   /** Removes the panel background and border (used on the portfolio page). */
   plain?: boolean;
+  className?: string;
 }
 
 export function ClientsSection({
@@ -17,10 +18,17 @@ export function ClientsSection({
   title = 'Plus de 150 marques et organisations de renommée nous font confiance',
   subtitle = 'Des institutions publiques aux marques internationales, nous construisons des partenariats durables fondés sur la confiance et les résultats.',
   compact = false,
-  plain = false
+  plain = false,
+  className
 }: ClientsSectionProps) {
   return (
-    <div className={compact ? 'dk-brands dk-brands--compact' : 'dk-brands'}>
+    <div
+      className={cn(
+        'dk-brands',
+        compact && 'dk-brands--compact',
+        className
+      )}
+    >
       <section
         className={cn('brands', 'clients-section', plain && 'brands--plain')}
         aria-label="Marques partenaires"

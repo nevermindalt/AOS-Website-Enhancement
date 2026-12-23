@@ -28,11 +28,9 @@ export default function BlogPage() {
   return (
     <>
       <PageHero
-        eyebrow="News & Insights"
         title="Comprendre les marques, décoder les usages."
         subtitle="Nos regards sur la communication, le marketing, le digital et les dynamiques culturelles qui transforment les marchés africains."
         image={featuredPost.image}
-        breadcrumb="Blog"
       />
 
       <section className="section blog-listing">

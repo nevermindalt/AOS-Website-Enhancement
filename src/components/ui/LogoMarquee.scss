@@ -40,11 +40,38 @@
       object-fit: contain;
       filter: grayscale(1) opacity(0.58);
       transition: filter 0.35s ease;
+
+      /* Light theme: dark espresso brand band with crisp inverted white logos -> colored brand on hover (no scale) */
+      [data-theme='light'] .brands & {
+        filter: grayscale(1) brightness(0) invert(1) opacity(0.65);
+
+        &.opq {
+          filter: grayscale(1) opacity(0.72);
+          border-radius: 12px;
+        }
+      }
+
+      /* Dark theme: warm cream brand band with muted grayscale logos -> colored brand on hover (no scale) */
+      [data-theme='dark'] .brands & {
+        filter: grayscale(1) opacity(0.58);
+
+        &.opq {
+          filter: grayscale(1) opacity(0.58);
+        }
+      }
     }
 
-    /* No scale on hover — black & white to colored brand only */
+    /* No scale on hover -- black & white to colored brand only */
     &:hover img {
       filter: grayscale(0) opacity(1);
+
+      [data-theme='light'] .brands & {
+        filter: none;
+      }
+
+      [data-theme='dark'] .brands & {
+        filter: grayscale(0) opacity(1);
+      }
     }
   }
 
@@ -60,33 +87,6 @@
       display: none;
     }
   }
-}
-
-/* Light theme: dark espresso brand band with crisp inverted white logos -> colored brand on hover (no scale) */
-[data-theme='light'] .brands .logo-marquee__item img {
-  filter: grayscale(1) brightness(0) invert(1) opacity(0.65);
-
-  &.opq {
-    filter: grayscale(1) opacity(0.72);
-    border-radius: 12px;
-  }
-}
-
-[data-theme='light'] .brands .logo-marquee__item:hover img {
-  filter: none;
-}
-
-/* Dark theme: warm cream brand band with muted grayscale logos -> colored brand on hover (no scale) */
-[data-theme='dark'] .brands .logo-marquee__item img {
-  filter: grayscale(1) opacity(0.58);
-
-  &.opq {
-    filter: grayscale(1) opacity(0.58);
-  }
-}
-
-[data-theme='dark'] .brands .logo-marquee__item:hover img {
-  filter: grayscale(0) opacity(1);
 }
 
 @keyframes logo-marquee-left {

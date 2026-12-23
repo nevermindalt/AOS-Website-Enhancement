@@ -49,6 +49,6 @@ export const faqs: FaqItem[] = [
   {
     question: 'Où puis-je suivre vos actualités et vos études de cas ?',
     answer:
-      'Retrouvez nos projets dans la section Réalisations, nos articles dans le Blog et nos coulisses sur nos réseaux sociaux. Vous pouvez également vous abonner à notre newsletter depuis le pied de page.'
+      'Retrouvez nos projets dans la section Réalisations et nos coulisses sur nos réseaux sociaux. Vous pouvez également nous écrire directement depuis la page Contact.'
   }
 ];

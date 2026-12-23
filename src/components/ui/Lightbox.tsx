@@ -57,7 +57,7 @@ export function Lightbox({ images, initialIndex, title, onClose }: LightboxProps
       className="lightbox"
       role="dialog"
       aria-modal="true"
-      aria-label={`Galerie photo — ${title}`}
+      aria-label={`Galerie photo - ${title}`}
       ref={dialogRef}
       onPointerDown={(event) => { pointerStart = event.clientX; }}
       onPointerUp={(event) => {
@@ -74,7 +74,7 @@ export function Lightbox({ images, initialIndex, title, onClose }: LightboxProps
         <Icon name="chevron-left" size={24} />
       </button>
       <figure className="lightbox__figure">
-        <img src={images[index]} alt={`${title} — visuel ${index + 1}`} />
+        <img src={images[index]} alt={`${title} - visuel ${index + 1}`} />
         <figcaption>{index + 1} / {images.length}</figcaption>
       </figure>
       <button className="lightbox__nav lightbox__nav--next" type="button" onClick={() => show(index + 1)} aria-label="Image suivante">

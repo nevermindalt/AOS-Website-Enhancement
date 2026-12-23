@@ -51,7 +51,7 @@
     $('.form-msg').textContent = 'Votre messagerie s’ouvre pour envoyer le message.';
   });
 
-  // Sélecteur de langue : français (défaut), anglais, portugais, espagnol — traduction intégrée (i18n.js)
+  // Sélecteur de langue : français (défaut), anglais, portugais, espagnol -- traduction intégrée (i18n.js)
   const select = $('.lang select'), flag = $('.lang .flag');
   const cur = window.AOS_getLang ? window.AOS_getLang() : 'fr';
   select.value = cur; flag.dataset.l = cur;

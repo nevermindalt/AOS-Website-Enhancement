@@ -30,7 +30,7 @@ export function ImpactBand() {
 
       <div className="container impact-band__inner">
         <Reveal className="impact-band__intro">
-          <span className="eyebrow eyebrow--gold">AOS AFRICA — Source d’idées originales</span>
+          <span className="eyebrow eyebrow--gold">AOS AFRICA - Source d’idées originales</span>
           <h2>Des expériences cross-média exceptionnelles et impactantes</h2>
           <p>
             Notre équipe met à votre service son expérience et ses idées novatrices pour faire vivre
